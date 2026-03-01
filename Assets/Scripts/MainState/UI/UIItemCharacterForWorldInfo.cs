@@ -39,8 +39,8 @@ public class UIItemCharacterForWorldInfo : UIItemBase
         if (data != null)
         {
             GameUtil.SetSprite(headIcon, data.roleData.headicon);
-            sldHP.value = (float)data.propData.hp / data.propData.MaxHP;
-            txtHP.text = data.propData.hp + "/" + data.propData.MaxHP;
+            sldHP.value = (float)data.propData.HP / data.propData.MaxHP;
+            txtHP.text = data.propData.HP + "/" + data.propData.MaxHP;
             if (data.state == ECharacterForRaidState.Dying)
             {
                 sldHP.targetGraphic.color = colorDying;

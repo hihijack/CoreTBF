@@ -8,7 +8,7 @@ using System.Collections.Generic;
 /// </summary>
 public class FightSkillProcChangeProp : FightSkillActiveableProcBase
 {
-    string m_prop;
+    EPropCode m_prop;
     int m_valAdd;
     float m_valMul;
 
@@ -24,60 +24,22 @@ public class FightSkillProcChangeProp : FightSkillActiveableProcBase
     public override SkillProcResult Proc(ActionContent content)
     {
         var target = owner.GetOwnerCharacter();
-        switch (m_prop)
-        {
-            case PropType.DEF:
-                //指定防御类型参数A增加add值,参数B增加mul值
-                target.propData.defParamAdd += m_valAdd;
-                target.propData.defParamMul *= m_valMul;
-                break;
-            case PropType.ATK:
-                target.propData.atkParamAdd += m_valAdd;
-                target.propData.atkParmaMul *= m_valMul;
-                break;
-            case PropType.TOUGHNESS:
-                target.propData.toughnessParamAdd += m_valAdd;
-                target.propData.toughnessParamMul *= m_valMul;
-                break;
-            case PropType.HURTEDMUL:
-                target.propData.dmgHurtedMul *= m_valMul;
-                break;
-            default:
-                break;
-        }
+        target.propData.ModifyPropAddVal(m_prop, m_valAdd);
+        target.propData.ModifyPropMulVal(m_prop, m_valMul);
         return new SkillProcResult();
     }
 
     public override SkillProcResult UnProc(ActionContent content)
     {
         var target = owner.GetOwnerCharacter();
-        switch (m_prop)
-        {
-            case PropType.DEF:
-                //指定防御类型参数A增加add值,参数B增加mul值
-                target.propData.defParamAdd -= m_valAdd;
-                target.propData.defParamMul /= m_valMul;
-                break;
-            case PropType.ATK:
-                target.propData.atkParamAdd -= m_valAdd;
-                target.propData.atkParmaMul /= m_valMul;
-                break;
-            case PropType.TOUGHNESS:
-                target.propData.toughnessParamAdd -= m_valAdd;
-                target.propData.toughnessParamMul /= m_valMul;
-                break;
-            case PropType.HURTEDMUL:
-                target.propData.dmgHurtedMul /= m_valMul;
-                break;
-            default:
-                break;
-        }
+        target.propData.ModifyPropAddVal(m_prop, -m_valAdd);
+        target.propData.ModifyPropMulVal(m_prop, -m_valMul);
         return new SkillProcResult();
     }
 
     protected override void ParseFrom(JSONNode jsonData)
     {
-        m_prop = jsonData["prop"];
+        m_prop = (EPropCode)jsonData["prop"].AsInt;
         var tValAdd = jsonData["val_add"];
         var tValMul = jsonData["val_mul"];
 

@@ -24,9 +24,9 @@ public class FightSkillProcHealTarget : FightSkillProcessorBase
             bool isHit = IsHitTarget(content, target);
             if (isHit)
             {
-                int oriHP = target.propData.hp;
+                int oriHP = target.propData.HP;
                 var result = selfCharacter.HealTarget(target, skillBaseData.dmg);
-                FightState.Inst.eventRecorder.CacheEvent(new FightEventHPHeal(target, oriHP, target.propData.hp, result));
+                FightState.Inst.eventRecorder.CacheEvent(new FightEventHPHeal(target, oriHP, target.propData.HP, result));
                 target.HandleHPState(content);
             }
             else

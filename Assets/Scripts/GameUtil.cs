@@ -194,4 +194,52 @@ public static class GameUtil
         }
         return newList;
     }
+
+    internal static bool IsHitOdds(float critRate)
+    {
+        if(critRate <= 0)
+        {
+            return false;
+        }
+        //是否命中概率
+        return Random.Range(0f, 1f) <= critRate;
+    }
+
+    /// <summary>
+    /// 根据伤害属性类型获取对应的抗性属性code
+    /// </summary>
+    /// <param name="dmgPropType">伤害属性类型</param>
+    /// <returns>对应的抗性属性code</returns>
+    internal static EPropCode GetResTypeCodeByDmgPropType(EDmgPropType dmgPropType)
+    {
+        return dmgPropType switch
+        {
+            EDmgPropType.Phy => EPropCode.ARMOR,
+            EDmgPropType.Fire => EPropCode.FIRE_RESIST,
+            EDmgPropType.Thunder => EPropCode.THUNDER_RESIST,
+            EDmgPropType.Ice => EPropCode.ICE_RESIST,
+            EDmgPropType.Poison => EPropCode.POISON_RESIST,
+            EDmgPropType.Magic => EPropCode.MAGIC_RESIST,
+            _ => EPropCode.ARMOR,
+        };
+    }
+
+    /// <summary>
+    /// 根据伤害类型获取对应的无视抗性属性code
+    /// </summary>
+    /// <param name="dmgPropType">伤害属性类型</param>
+    /// <returns>对应的无视抗性属性code</returns>
+    internal static EPropCode GetResIgnoreTypeCodeByDmgPropType(EDmgPropType dmgPropType)
+    {
+        return dmgPropType switch
+        {
+            EDmgPropType.Phy => EPropCode.ARMOR_PENETRATE,
+            EDmgPropType.Fire => EPropCode.FIRE_PENETRATE,
+            EDmgPropType.Thunder => EPropCode.THUNDER_PENETRATE,
+            EDmgPropType.Ice => EPropCode.ICE_PENETRATE,
+            EDmgPropType.Poison => EPropCode.POISON_PENETRATE,
+            EDmgPropType.Magic => EPropCode.MAGIC_PENETRATE,
+            _ => EPropCode.ARMOR_PENETRATE,
+        };
+    }
 }

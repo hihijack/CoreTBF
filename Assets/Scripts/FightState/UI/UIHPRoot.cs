@@ -72,7 +72,7 @@ public class UIHPRoot : UIBase
 
     public void RefreshMP()
     {
-        RefreshMPWithVal(PlayerRolePropDataMgr.Inst.propData.mp);
+        RefreshMPWithVal(PlayerRolePropDataMgr.Inst.propData.MP);
     }
 
     public void RefreshMPWithVal(int val)

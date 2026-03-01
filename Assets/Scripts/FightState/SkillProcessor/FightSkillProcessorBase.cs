@@ -11,6 +11,27 @@ public static class FightSkillProcKey
     public const string TIRS = "tris";
 }
 
+public static class FightDmgKey
+{
+    public const string PROP_TYPE = "prop_type";
+    public const string IGNORE_DEF = "ignore_def";//无视防御/抗性
+    public const string IGNORE_THOUGHNESS = "ignore_thoughness";//无视强韧度
+    public const string ENABLE_CRIT = "enable_crit"; //允许暴击
+}
+
+/// <summary>
+/// 伤害属性
+/// </summary>
+public enum EDmgPropType
+{
+    Phy = 0,
+    Fire = 1,
+    Thunder =2,
+    Ice = 3,
+    Poison = 4,
+    Magic = 5
+}
+
 public static class FightSkillProcVal
 {
     public const string EFFECT_NONE = "none";

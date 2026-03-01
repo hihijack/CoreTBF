@@ -21,11 +21,9 @@ public class CharacterForRaid
     {
        roleData = RoleDataer.Inst.Get(tid);
        propData = new PropData();
-       propData.MaxHP = roleData.hp;
-       propData.hp = propData.MaxHP;
+       propData.Init(roleData);
 
        lstSkill = new List<SkillBaseData>(8);
-        //设置初始技能
         for (int i = 0; i < GameCfg.CHARA_SKILL_COUNT; i++)
         {
             if (i < roleData.skills.Length)

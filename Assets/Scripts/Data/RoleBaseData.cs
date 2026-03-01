@@ -7,6 +7,33 @@ using UnityEngine;
 
 namespace Data
 {
+    /// <summary>
+    /// RoleBaseData 表列索引枚举
+    /// 新增字段时只需在此处添加，后续索引会自动调整
+    /// </summary>
+    public enum RoleBaseColumn
+    {
+        ID = 0,
+        Name,
+        JobID,
+        Model,
+        HeadIcon,
+        HP,
+        Atk,
+        Def,
+        ResFire,
+        ResThunder,
+        ResIce,
+        ResPoison,
+        ResMagic,
+        Tenacity,
+        Toughness,
+        Speed,
+        TenClearStiff,
+        Skills,
+        AiSkillIndexs,
+        Dodge
+    }
 
     public class RoleBaseData
     {
@@ -21,7 +48,8 @@ namespace Data
         public int def;
         public int resFire;
         public int resThunder;
-        public int resDark;
+        public int resIce;
+        public int resPoison;
         public int resMagic;
         public float speed;
         public int tenacity;
@@ -45,34 +73,29 @@ namespace Data
 
         public RoleBaseData(IDataReader reader)
         {
-            ID = reader.GetInt16(0);
-            name = reader.GetString(1);
-            jobID = reader.GetInt16(2);
-            model = reader.GetString(3);
-            headicon = reader.GetString(4);
-            hp = reader.GetInt16(5);
-            atk = reader.GetInt16(6);
-            def = reader.GetInt16(7);
-            resFire = reader.GetInt16(8);
-            resThunder = reader.GetInt16(9);
-            resDark = reader.GetInt16(10);
-            resMagic = reader.GetInt16(11);
-            tenacity = reader.GetInt16(12);
-            toughness = reader.GetInt16(13);
-            speed = reader.GetFloat(14);
-            tenClearStiff = reader.GetFloat(15);
-            //skills = new int[5];
-            //skills[0] = reader.GetInt16(16);
-            //skills[1] = reader.GetInt16(17);
-            //skills[2] = reader.GetInt16(18);
-            //skills[3] = reader.GetInt16(19);
-            //skills[4] = reader.GetInt16(20);
+            ID = reader.GetInt16((int)RoleBaseColumn.ID);
+            name = reader.GetString((int)RoleBaseColumn.Name);
+            jobID = reader.GetInt16((int)RoleBaseColumn.JobID);
+            model = reader.GetString((int)RoleBaseColumn.Model);
+            headicon = reader.GetString((int)RoleBaseColumn.HeadIcon);
+            hp = reader.GetInt16((int)RoleBaseColumn.HP);
+            atk = reader.GetInt16((int)RoleBaseColumn.Atk);
+            def = reader.GetInt16((int)RoleBaseColumn.Def);
+            resFire = reader.GetInt16((int)RoleBaseColumn.ResFire);
+            resThunder = reader.GetInt16((int)RoleBaseColumn.ResThunder);
+            resIce = reader.GetInt16((int)RoleBaseColumn.ResIce);
+            resPoison = reader.GetInt16((int)RoleBaseColumn.ResPoison);
+            resMagic = reader.GetInt16((int)RoleBaseColumn.ResMagic);
+            tenacity = reader.GetInt16((int)RoleBaseColumn.Tenacity);
+            toughness = reader.GetInt16((int)RoleBaseColumn.Toughness);
+            speed = reader.GetFloat((int)RoleBaseColumn.Speed);
+            tenClearStiff = reader.GetFloat((int)RoleBaseColumn.TenClearStiff);
 
-            skills = JSONNode.Parse(reader.GetString(16)).AsArray.ToIntArr();
+            skills = JSONNode.Parse(reader.GetString((int)RoleBaseColumn.Skills)).AsArray.ToIntArr();
 
-            if (!reader.IsDBNull(17))
+            if (!reader.IsDBNull((int)RoleBaseColumn.AiSkillIndexs))
             {
-                JSONNode aiData = JSONNode.Parse(reader.GetString(17));
+                JSONNode aiData = JSONNode.Parse(reader.GetString((int)RoleBaseColumn.AiSkillIndexs));
                 if (aiData != null)
                 {
                     int count = aiData.Count;
@@ -84,7 +107,7 @@ namespace Data
                 }
             }
 
-            dodge = reader.GetInt16(18);
+            dodge = reader.GetInt16((int)RoleBaseColumn.Dodge);
         }
 
         public JobBaseData JobData 
@@ -107,7 +130,7 @@ namespace Data
             sb.AppendLine($"防御力:{def}");
             sb.AppendLine($"火焰抗性:{resFire}");
             sb.AppendLine($"闪电抗性:{resThunder}");
-            sb.AppendLine($"黑暗抗性:{resDark}");
+            sb.AppendLine($"黑暗抗性:{resIce}");
             sb.AppendLine($"魔力抗性:{resMagic}");
             sb.AppendLine($"韧性:{tenacity}");
             sb.AppendLine($"强韧度:{toughness}");

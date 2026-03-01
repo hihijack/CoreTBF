@@ -7,12 +7,57 @@ using UnityEngine.Timeline;
 
 namespace Data
 {
+    /// <summary>
+    /// 技能数据表列索引枚举
+    /// </summary>
+    public enum ESkillColumn
+    {
+        ID,
+        Name,
+        Type,
+        Icon,
+        Logic,
+        TargetType,
+        TimeLimit,
+        Dmg,
+        DmgTenacity,
+        TargetCount,
+        TimePower,
+        Backswing,
+        AnimType,
+        TimeAtkStiff,
+        Cost,
+        TenChangeTo,
+        TenChangeToPower,
+        Distance,
+        Tip,
+        TlAsset,
+        TlAssetPower,
+        Data,
+        Ai,
+        EnableJob,
+        Odds
+    }
+
     public enum ESkillLogic
     {
         Wait,
         Def,
         Atk,
         ExchangeLoc
+    }
+
+    public enum EAnimType
+    {
+        /// <summary>
+        /// 体术 - 使用攻击速度加成后摇
+        /// </summary>
+        Phy,
+
+        /// <summary>
+        /// 法术 - 使用施法速度加成后摇
+        /// </summary>
+        Mag
     }
 
     public enum ESkillTarget
@@ -55,7 +100,7 @@ namespace Data
         /// <summary>
         /// 伤害
         /// </summary>
-        public float dmg,dmgFire;
+        public float dmg,dmgFire,dmgThunder,dmgIce,dmgPoison,dmgMagic;
 
         /// <summary>
         /// 目标数量
@@ -70,6 +115,9 @@ namespace Data
         /// 后摇
         /// </summary>
         public float backswing;
+
+        public EAnimType animType;
+
         /// <summary>
         /// 目标硬直
         /// </summary>
@@ -115,39 +163,39 @@ namespace Data
 
         public SkillBaseData(IDataReader reader)
         {
-            ID = reader.GetInt16(0);
-            name = reader.GetString(1);
-            type = (ESkillType)Enum.Parse(typeof(ESkillType), reader.GetString(2));
-            icon = reader.GetString(3);
-            logic = (ESkillLogic)Enum.Parse(typeof(ESkillLogic), reader.GetString(4));
-            targetType = (ESkillTarget)Enum.Parse(typeof(ESkillTarget), reader.GetString(5));
-            timeLimit = reader.GetInt16(6);
-            dmg = reader.GetInt16(7) / 100f;
-            dmgFire = reader.GetInt16(8) / 100f;
-            dmgTenacity = reader.GetInt16(9);
-            targetCount = reader.GetInt16(10);
-            timePower = reader.GetFloat(11);
-            backswing = reader.GetFloat(12);
-            timeAtkStiff = reader.GetFloat(13);
-            cost = reader.GetInt16(14);
-            tenChangeTo = reader.GetFloat(15);
-            tenChangeToPower = reader.GetFloat(16);
-            distance = reader.GetInt16(17);
-           
-            tip = reader.GetString(18);
-            tlAsset = reader.IsDBNull(19) ? "" : reader.GetString(19);
-            tlAssetPower = reader.IsDBNull(20) ? "" : reader.GetString(20);
-            data = reader.IsDBNull(21) ? null : JSONNode.Parse(reader.GetString(21));
+            ID = reader.GetInt16((int)ESkillColumn.ID);
+            name = reader.GetString((int)ESkillColumn.Name);
+            type = (ESkillType)Enum.Parse(typeof(ESkillType), reader.GetString((int)ESkillColumn.Type));
+            icon = reader.GetString((int)ESkillColumn.Icon);
+            logic = (ESkillLogic)Enum.Parse(typeof(ESkillLogic), reader.GetString((int)ESkillColumn.Logic));
+            targetType = (ESkillTarget)Enum.Parse(typeof(ESkillTarget), reader.GetString((int)ESkillColumn.TargetType));
+            timeLimit = reader.GetInt16((int)ESkillColumn.TimeLimit);
+            dmg = reader.GetInt16((int)ESkillColumn.Dmg) / 100f;
+            dmgTenacity = reader.GetInt16((int)ESkillColumn.DmgTenacity);
+            targetCount = reader.GetInt16((int)ESkillColumn.TargetCount);
+            timePower = reader.GetFloat((int)ESkillColumn.TimePower);
+            backswing = reader.GetFloat((int)ESkillColumn.Backswing);
+            animType = (EAnimType)Enum.Parse(typeof(EAnimType), reader.GetString((int)ESkillColumn.AnimType));
+            timeAtkStiff = reader.GetFloat((int)ESkillColumn.TimeAtkStiff);
+            cost = reader.GetInt16((int)ESkillColumn.Cost);
+            tenChangeTo = reader.GetFloat((int)ESkillColumn.TenChangeTo);
+            tenChangeToPower = reader.GetFloat((int)ESkillColumn.TenChangeToPower);
+            distance = reader.GetInt16((int)ESkillColumn.Distance);
 
-            ai = reader.IsDBNull(22) ? null : JSONNode.Parse(reader.GetString(22));
+            tip = reader.GetString((int)ESkillColumn.Tip);
+            tlAsset = reader.IsDBNull((int)ESkillColumn.TlAsset) ? "" : reader.GetString((int)ESkillColumn.TlAsset);
+            tlAssetPower = reader.IsDBNull((int)ESkillColumn.TlAssetPower) ? "" : reader.GetString((int)ESkillColumn.TlAssetPower);
+            data = reader.IsDBNull((int)ESkillColumn.Data) ? null : JSONNode.Parse(reader.GetString((int)ESkillColumn.Data));
 
-            JSONNode jsonJob = reader.IsDBNull(23) ? null : JSONNode.Parse(reader.GetString(23));
+            ai = reader.IsDBNull((int)ESkillColumn.Ai) ? null : JSONNode.Parse(reader.GetString((int)ESkillColumn.Ai));
+
+            JSONNode jsonJob = reader.IsDBNull((int)ESkillColumn.EnableJob) ? null : JSONNode.Parse(reader.GetString((int)ESkillColumn.EnableJob));
             if (jsonJob != null)
             {
                 enableJob = jsonJob.AsArray.ToIntArr();
             }
 
-            odds = reader.GetInt16(24);
+            odds = reader.GetInt16((int)ESkillColumn.Odds);
         }
 
         public bool IsTargetTypeContainAlly()

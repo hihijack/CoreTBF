@@ -53,7 +53,7 @@ namespace DefaultNamespace.FightStages
                             }
                             if (cost > 0)
                             {
-                                var mpVal = PlayerRolePropDataMgr.Inst.propData.mp;
+                                var mpVal = PlayerRolePropDataMgr.Inst.propData.MP;
                                 PlayerRolePropDataMgr.Inst.ChangeMP(-1 * cost);
                                 FightState.Inst.eventRecorder.CacheEvent(new FightEventMPChanged(mpVal, -1 * cost));
                             }

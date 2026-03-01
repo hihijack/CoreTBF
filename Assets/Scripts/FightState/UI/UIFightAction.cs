@@ -113,7 +113,7 @@ namespace UI
                 {
                     cost = 0;
                 }
-                if (PlayerRolePropDataMgr.Inst.propData.mp < cost)
+                if (PlayerRolePropDataMgr.Inst.propData.MP < cost)
                 {
                     actionEnable = false;
                 }

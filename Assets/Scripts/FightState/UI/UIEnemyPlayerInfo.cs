@@ -30,8 +30,8 @@ namespace UI
 
             GameUtil.SetSprite(headIcon, target.roleData.headicon);
 
-            sldHP.value = (float)target.propData.hp / target.propData.MaxHP;
-            sldTen.value = (float)target.propData.tenacity / target.propData.tenacityMax;
+            sldHP.value = (float)target.propData.HP / target.propData.MaxHP;
+            sldTen.value = (float)target.propData.Tenacity / target.propData.TenacityMax;
         }
 
         public void RefreshHP(int targetVal)
@@ -42,7 +42,7 @@ namespace UI
 
         public void RefreshTen(int targetVal)
         {
-            sldTen.value = (float)targetVal / target.propData.tenacityMax;
+            sldTen.value = (float)targetVal / target.propData.TenacityMax;
         }
     }
 }

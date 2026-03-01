@@ -23,7 +23,7 @@ public class FightSkillProcGetMP : FightSkillProcessorBase
 
     public override SkillProcResult Proc(ActionContent content)
     {
-        var oriVal = PlayerRolePropDataMgr.Inst.propData.mp;
+        var oriVal = PlayerRolePropDataMgr.Inst.propData.MP;
         PlayerRolePropDataMgr.Inst.ChangeMP(val);
         FightState.Inst.eventRecorder.CacheEvent(new FightEventMPChanged(oriVal, val));
         return new SkillProcResult();

@@ -6,6 +6,10 @@ using UnityEngine;
 
 public class FightSkillProcDmgTarget : FightSkillProcessorBase
 {
+    EDmgPropType _dmgPropType;
+    int _ignoreDef;
+    bool _enableCrit;
+    int _ignoreThoughness;
     public FightSkillProcDmgTarget(ISkillProcOwner owner, JSONNode jsonData, FightSkillConditionBase condition) : base(owner, jsonData, condition)
     {
 
@@ -24,12 +28,18 @@ public class FightSkillProcDmgTarget : FightSkillProcessorBase
 
             if (isHit)
             {
-                var oriHP = target.propData.hp;
-                var oriTenacity = target.propData.tenacity;
-                var result = selfCharacter.DamageTarget(target, new DmgData() { dmgPrecent = skillBaseData.dmg, timeAtkStiff = skillBaseData.timeAtkStiff, tenAtk = skillBaseData.dmgTenacity });
+                var oriHP = target.propData.HP;
+                var oriTenacity = target.propData.Tenacity;
+                var result = selfCharacter.DamageTarget(target, 
+                new DmgData() { dmgPrecent = skillBaseData.dmg, resIgnore = _ignoreDef, 
+                                isEnableCirt = _enableCrit,
+                                dmgPropType = _dmgPropType, timeAtkStiff = skillBaseData.timeAtkStiff, 
+                                tenAtk = skillBaseData.dmgTenacity,
+                                roughnessIgnore = _ignoreThoughness
+                            });
 
-                var curHP = target.propData.hp;
-                var curTenacity = target.propData.tenacity;
+                var curHP = target.propData.HP;
+                var curTenacity = target.propData.Tenacity;
 
                 FightState.Inst.eventRecorder.CacheEvent(new FightEventHPHurted(target, oriHP, curHP, result));
                 FightState.Inst.eventRecorder.CacheEvent(new FightEventTenHurted(target, oriTenacity, curTenacity - oriTenacity));
@@ -53,6 +63,9 @@ public class FightSkillProcDmgTarget : FightSkillProcessorBase
 
     protected override void ParseFrom(JSONNode jsonData)
     {
-
+        _dmgPropType = (EDmgPropType)jsonData[FightDmgKey.PROP_TYPE].AsInt;
+        _ignoreDef = jsonData[FightDmgKey.IGNORE_DEF].AsInt;
+        _enableCrit = jsonData[FightDmgKey.ENABLE_CRIT].AsBool;
+        _ignoreThoughness = jsonData[FightDmgKey.IGNORE_THOUGHNESS].AsInt;
     }
 }

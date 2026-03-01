@@ -21,7 +21,7 @@ public class FightSkillProcKill : FightSkillProcessorBase
             if (isHit)
             {
                 FightState.Inst.eventRecorder.CacheEvent(new FightEventDie(target));
-                var oriHP = target.propData.hp;
+                var oriHP = target.propData.HP;
                 target.Killed();
                 target.HandleHPState(content);
             }

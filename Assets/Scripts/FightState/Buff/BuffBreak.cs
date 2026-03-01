@@ -1,6 +1,6 @@
-﻿using UnityEngine;
-using System.Collections;
+﻿using System;
 using DefaultNamespace;
+using UnityEngine;
 
 public class BuffBreak : BuffBase
 {
@@ -14,12 +14,12 @@ public class BuffBreak : BuffBase
     {
         base.OnAdd();
         //指定防御类型参数A增加add值,参数B增加mul值
-        target.propData.dmgHurtedMul *= paramMul;
+        target.propData.ModifyPropAddVal(EPropCode.DMG_HURT_PARAM, Mathf.CeilToInt(paramMul * 100));
     }
 
     protected override void OnRemoved()
     {
         base.OnRemoved();
-        target.propData.dmgHurtedMul /= paramMul;
+        target.propData.ModifyPropAddVal(EPropCode.DMG_HURT_PARAM, -1 *  Mathf.CeilToInt(paramMul * 100));
     }
 }

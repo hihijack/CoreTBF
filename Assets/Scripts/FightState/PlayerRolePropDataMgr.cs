@@ -28,13 +28,13 @@ namespace DefaultNamespace
         public void Init()
         {
             propData = new PropData();
-            propData.mp = 0;
+            propData.MP = 0;
         }
 
         public void ChangeMP(int mpchange)
         {
             propData.ChangeMP(mpchange);
-            Debug.Log("mp:" + propData.mp);//#######
+            Debug.Log("mp:" + propData.MP);//#######
         }
     }
 }

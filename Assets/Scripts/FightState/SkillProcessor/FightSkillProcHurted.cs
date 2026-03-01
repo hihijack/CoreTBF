@@ -8,6 +8,8 @@ using UnityEngine;
 internal class FightSkillProcHurted : FightSkillProcessorBase
 {
     int val;
+    EDmgPropType _dmgPropType;
+    bool _enableCrit;
     public FightSkillProcHurted(ISkillProcOwner owner, JSONNode jsonData, FightSkillConditionBase condition) : base(owner, jsonData, condition)
     {
 
@@ -22,9 +24,9 @@ internal class FightSkillProcHurted : FightSkillProcessorBase
             bool isHit = IsHitTarget(content, target);
             if (isHit)
             {
-                var oriHP = target.propData.hp;
-                var result = target.HurtSelf(new DmgData() { val = val });
-                var curHP = target.propData.hp;
+                var oriHP = target.propData.HP;
+                var result = target.HurtSelf(new DmgData() { val = val, dmgPropType = _dmgPropType, isIgnoreDef = true, isEnableCirt = _enableCrit});
+                var curHP = target.propData.HP;
 
                 Debug.Log($"t[{Time.frameCount}]>>添加更新血条命令,{curHP}");//############
 
@@ -48,5 +50,7 @@ internal class FightSkillProcHurted : FightSkillProcessorBase
     protected override void ParseFrom(JSONNode jsonData)
     {
         val = jsonData["val"].AsInt;
+        _dmgPropType = (EDmgPropType)jsonData[FightDmgKey.PROP_TYPE].AsInt;
+        _enableCrit = jsonData[FightDmgKey.ENABLE_CRIT].AsBool;
     }
 }

@@ -514,7 +514,7 @@ public class FightCharacterMgr
         //先加入所有活着的敌人
         foreach (var t in lstCharacters)
         {
-            if (t.propData.hp > 0 && t.camp == camp)
+            if (t.propData.HP > 0 && t.camp == camp)
             {
                 r.Add(t);
             }

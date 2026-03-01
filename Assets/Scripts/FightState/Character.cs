@@ -1,12 +1,14 @@
 ﻿using System;
 using System.Collections.Generic;
 using Data;
+using DefaultNamespace;
 using DG.Tweening;
 using Sirenix.Serialization;
 using UI;
 using UnityEngine;
 using UnityEngine.Accessibility;
 using Object = UnityEngine.Object;
+using Random = System.Random;
 
 public enum ECamp
 {
@@ -27,15 +29,29 @@ public enum ECharacterState
 
 public struct DmgData
 {
-    public float dmgPrecent;//伤害百分比
-    public int val;
+    public float dmgPrecent;//伤害系数,物理伤害使用(如果固定伤害有值,也只使用固定伤害,不经过攻击力计算)
+    public EDmgPropType dmgPropType; //伤害属性
+    public int val; //固定伤害
     public float timeAtkStiff;//攻击硬直
     public int tenAtk;//韧性伤害
+    public bool isIgnoreDef;//是否忽略防御
+    public int resIgnore; //防御或抗性忽略
+    public int roughnessIgnore; //强韧度忽略
+    public bool isEnableCirt;//允许暴击
 }
 
+/// <summary>
+/// 伤害结果
+/// </summary>
 public struct DmgResult
 {
     public int dmg;
+    public bool isCrit;
+
+    /// <summary>
+    /// 伤害属性
+    /// </summary>
+    public EDmgPropType eDmgPropType;
 }
 
 public struct HealResult
@@ -94,10 +110,6 @@ public class Character : ITriggedable
 
         InitEntity(roleData);
 
-        mTimeStiff = 5 / roleData.speed;
-
-        State = ECharacterState.Stiff;
-
         InitSkill(charaSource.GetSkillList());
 
         InitPropData(roleData, charaSource.propData);
@@ -105,6 +117,10 @@ public class Character : ITriggedable
         lstBuffs = new List<BuffBase>(10);
 
         procTimeMgr = new SkillProcTimeMgr();
+
+        mTimeStiff = CalculateInitialStiffTime();
+
+        State = ECharacterState.Stiff;
     }
 
     public Character(int dataID)
@@ -112,10 +128,6 @@ public class Character : ITriggedable
         roleData = RoleDataer.Inst.Get(dataID);
 
         InitEntity(roleData);
-
-        mTimeStiff = 5 / roleData.speed;
-
-        State = ECharacterState.Stiff;
 
         InitSkill(roleData);
 
@@ -127,6 +139,10 @@ public class Character : ITriggedable
 
         //AI
         ai = new AI(this);
+
+        mTimeStiff = CalculateInitialStiffTime();
+
+        State = ECharacterState.Stiff;
     }
 
     /// <summary>
@@ -135,13 +151,19 @@ public class Character : ITriggedable
     private void InitPropData(RoleBaseData roleData, PropData propDataSource)
     {
         propData = new PropData();
-        propData.MaxHP = roleData.hp;
-        propData.hp = propDataSource != null ? propDataSource.hp : roleData.hp;
-        propData.mp = propData.maxMP;
-        propData.atk = roleData.atk;
-        propData.def = roleData.def;
-        propData.tenacityMax = roleData.tenacity;
-        propData.tenacity = propData.tenacityMax;
+        propData.Init(roleData);
+    }
+
+    /// <summary>
+    /// 计算初始硬直时间
+    /// 公式：基础硬直(INITIAL_STIFF_COEFFICIENT/速度) - 反应/REACTION_COEFFICIENT，最低为INITIAL_STIFF_MIN秒
+    /// </summary>
+    private float CalculateInitialStiffTime()
+    {
+        float baseStiff = FightBalanceConfig.INITIAL_STIFF_COEFFICIENT / roleData.speed;
+        float reaction = propData.GetPropVal(EPropCode.REACTION);
+        float finalStiff = baseStiff - reaction / FightBalanceConfig.REACTION_COEFFICIENT;
+        return Mathf.Max(finalStiff, FightBalanceConfig.INITIAL_STIFF_MIN);
     }
 
     /// <summary>
@@ -421,46 +443,41 @@ public class Character : ITriggedable
     /// <returns></returns>
     public DmgResult HurtSelf(DmgData dmgData)
     {
-        //计算增伤减伤
-        var dmg = Mathf.CeilToInt(dmgData.val * propData.DmgHurtedMul);
+        DmgResult dmgResult = new();
+        //忽略防御状态
+        dmgData.isIgnoreDef = true;
+        if(dmgData.dmgPropType == EDmgPropType.Phy)
+        {
+            dmgResult = CalPhyDmgToTarget(dmgData, target);
+        }else
+        {
+            dmgResult = CalElementDmgToTarget(dmgData, target);
+        }
 
         //调试用。降低100倍伤害
         if (DebugCMD.isInvincible)
         {
             if (camp == ECamp.Enemy)
             {
-                dmg = Mathf.FloorToInt(dmg * 0.01f);
+                dmgResult.dmg = Mathf.FloorToInt(dmgResult.dmg * 0.01f);
             }
         }
 
 
-        //计算抗性
-        var targetDef = (float)propData.Def;
-        dmg = Mathf.CeilToInt(dmg * (1 - targetDef * 6 / (100 + targetDef * 6)));
+        Hurted(dmgResult.dmg);
 
-        Hurted(dmg);
-
-        return new DmgResult() { dmg = dmg };
+        return dmgResult;
     }
 
     public DmgResult DamageTarget(Character target, DmgData dmgData)
     {
-        int dmg = CalDmg(dmgData.dmgPrecent);
-
-        //计算增伤减伤
-        dmg = Mathf.CeilToInt(dmg * target.propData.DmgHurtedMul);
-
-        if (target.propData.shield > 0)
+        DmgResult dmgResult = new();
+        if(dmgData.dmgPropType == EDmgPropType.Phy)
         {
-            //消耗护盾抵消伤害
-            target.propData.ChangeShield(-1);
-            dmg = 0;
-        }
-
-        //TODO 防御抵挡伤害
-        if (target.State == ECharacterState.Def)
+            dmgResult = CalPhyDmgToTarget(dmgData, target);
+        }else
         {
-            dmg = 0;
+            dmgResult = CalElementDmgToTarget(dmgData, target);
         }
 
         //调试用。降低100倍伤害
@@ -468,32 +485,114 @@ public class Character : ITriggedable
         {
             if (camp == ECamp.Enemy)
             {
-                dmg = Mathf.FloorToInt(dmg * 0.01f);
+                dmgResult.dmg = Mathf.FloorToInt(dmgResult.dmg * 0.01f);
             }
         }
 
-
-        //计算抗性
-        var targetDef = (float)target.propData.Def;
-        dmg = Mathf.CeilToInt(dmg * (1 - targetDef * 6 / (100 + targetDef * 6)));
-
-        target.Hurted(dmg);
+        target.Hurted(dmgResult.dmg);
 
         if (target.IsEnableAction)
         {
             //硬直处理
             target.mTimeStiff = Mathf.Max(dmgData.timeAtkStiff, target.mTimeStiff);
             //削韧硬直
-            int oriTenacity = target.propData.tenacity;
-            target.propData.ChangeTenacity(-1 * CalTenacityDmg(dmgData.tenAtk, target.propData));
-            if (oriTenacity > 0 && target.propData.tenacity <= 0)
+            int oriTenacity = target.propData.GetPropVal(EPropCode.TENACITY);
+            target.propData.Tenacity -=  CalTenacityDmg(dmgData, target.propData);
+            if (oriTenacity > 0 && target.propData.GetPropVal(EPropCode.TENACITY) <= 0)
             {
                 //韧性清空
                 target.OnTenacityCleared();
             }
         }
 
-        return new DmgResult() { dmg = dmg };
+        return dmgResult;
+    }
+
+    /// <summary>
+    /// 计算元素伤害
+    /// </summary>
+    /// <param name="dmgData"></param>
+    /// <param name="target"></param>
+    /// <returns></returns>
+    /// <exception cref="NotImplementedException"></exception>
+    private DmgResult CalElementDmgToTarget(DmgData dmgData, Character target)
+    {
+        var dmgResult = new DmgResult();
+        if (target.State == ECharacterState.Def && !dmgData.isIgnoreDef)
+        {
+            //防御状态,伤害为0
+            dmgResult.dmg = 0;
+            dmgResult.eDmgPropType = dmgData.dmgPropType;
+            return dmgResult;
+        }
+        //元素伤害使用固定伤害,不计算攻击力
+        //技能系数表示固定伤害
+        int baseDmg = Mathf.CeilToInt(dmgData.val);
+        //元素伤害无法暴击
+        //计算抗性
+        var resCode = GameUtil.GetResTypeCodeByDmgPropType(dmgData.dmgPropType);
+        int targetRes = target.propData.GetPropVal(resCode);
+        //抗性穿透
+        var resCodeIgnore = GameUtil.GetResIgnoreTypeCodeByDmgPropType(dmgData.dmgPropType);
+        targetRes -= propData.GetPropVal(resCodeIgnore);
+        //降低伤害效果自带的抗性穿透
+        targetRes -= dmgData.resIgnore;
+        //抗性最低为0
+        targetRes = Mathf.Max(targetRes, 0);
+        dmgResult.dmg = Mathf.CeilToInt(baseDmg * (1 - targetRes / 100f));
+        dmgResult.eDmgPropType = EDmgPropType.Phy;
+        return dmgResult;
+    }
+
+    /// <summary>
+    /// 计算物理伤害
+    /// </summary>
+    /// <param name="dmgData"></param>
+    /// <param name="target"></param>
+    /// <returns></returns>
+    /// <exception cref="NotImplementedException"></exception>
+    private DmgResult CalPhyDmgToTarget(DmgData dmgData, Character target)
+    {
+        var dmgResult = new DmgResult();
+        if (target.State == ECharacterState.Def && !dmgData.isIgnoreDef)
+        {
+            //防御状态,伤害为0
+            dmgResult.dmg = 0;
+            dmgResult.eDmgPropType = EDmgPropType.Phy;
+            return dmgResult;
+        }
+        //基础伤害=技能系数*攻击力
+        int baseDmg = 0;
+        if (dmgData.val > 0)
+        {
+            //使用固定伤害
+            baseDmg = dmgData.val;
+        }else{
+            baseDmg = Mathf.CeilToInt(dmgData.dmgPrecent * propData.GetPropVal(EPropCode.ATK));
+        }
+        //计算暴击
+        if (dmgData.isEnableCirt)
+        {
+            var critRate = propData.GetPropVal(EPropCode.CRIT_RATE) / 100f;
+            if(GameUtil.IsHitOdds(critRate))
+            {
+                //暴击
+                baseDmg = Mathf.CeilToInt(baseDmg * (1 + propData.GetPropVal(EPropCode.CRIT_DAMAGE) / 100f));
+                dmgResult.isCrit = true;
+            }
+        }
+
+        //计算抗性
+        int targetDef = target.propData.GetPropVal(EPropCode.ARMOR);
+        //护甲穿透
+        targetDef -= propData.GetPropVal(EPropCode.ARMOR_PENETRATE);
+        //伤害自带的护甲穿透
+        targetDef -= dmgData.resIgnore;
+        //护甲最低为0
+        targetDef = Mathf.Max(targetDef, 0);
+        dmgResult.dmg = Mathf.CeilToInt(baseDmg * (1 - targetDef * 6 / (100 + targetDef * 6)));
+        dmgResult.eDmgPropType = EDmgPropType.Phy;
+        return dmgResult;
     }
 
     /// <summary>
@@ -502,9 +601,15 @@ public class Character : ITriggedable
     /// <param name="tenAtk"></param>
     /// <param name="propDataTarget"></param>
     /// <returns></returns>
-    private int CalTenacityDmg(int tenAtk, PropData propDataTarget)
+    private int CalTenacityDmg(DmgData dmgData, PropData propDataTarget)
     {
-        return Mathf.CeilToInt(tenAtk * (100 - propDataTarget.Toughness) / 100f);
+        var thoughness = propDataTarget.GetPropVal(EPropCode.TOUGHNESS);
+        //无视强韧度
+        thoughness -= propData.GetPropVal(EPropCode.THUNDER_PENETRATE);
+        //伤害忽略强韧度
+        thoughness -= dmgData.roughnessIgnore;
+        thoughness = Math.Max(thoughness, 0);
+        return Mathf.CeilToInt(dmgData.tenAtk * (1 - thoughness / 100f));
     }
 
     /// <summary>
@@ -513,12 +618,12 @@ public class Character : ITriggedable
     /// <param name="dmg"></param>
     private void Hurted(int dmg)
     {
-        propData.ChangeHP(-1 * dmg);
+        propData.ModifyHP(-1 * dmg);
     }
 
     private void Healed(int heal)
     {
-        propData.ChangeHP(heal);
+       propData.ModifyHP(heal);
     }
 
     /// <summary>
@@ -526,13 +631,13 @@ public class Character : ITriggedable
     /// </summary>
     public void Killed()
     {
-        propData.hp = 0;
+        propData.HP = 0;
     }
 
     public void HandleHPState(ActionContent content)
     {
         //死亡处理
-        if (propData.hp <= 0)
+        if (propData.HP <= 0)
         {
             if (camp == ECamp.Ally)
             {
@@ -604,9 +709,9 @@ public class Character : ITriggedable
         mTimePower = 0f;
         mSkillPowering = null;
         //hp上限为50%,并恢复满血
-        propData.MaxHPParamMul -= 0.5f;
-        propData.hp = propData.MaxHP;
-        FightState.Inst.eventRecorder.CacheEvent(new FightEventToDying(this, propData.hp));
+        propData.ModifyPropMulVal(EPropCode.HP_MAX, -0.5f);
+        propData.HP = propData.GetPropVal(EPropCode.HP_MAX);
+        FightState.Inst.eventRecorder.CacheEvent(new FightEventToDying(this, propData.HP));
     }
 
     /// <summary>
@@ -630,12 +735,12 @@ public class Character : ITriggedable
 
     private int CalDmg(float skillDmg)
     {
-        return Mathf.CeilToInt(skillDmg * propData.Atk);
+        return Mathf.CeilToInt(skillDmg * propData.GetPropVal(EPropCode.ATK));
     }
 
     int CalHeal(float skillDmg)
     {
-        return Mathf.CeilToInt(skillDmg * propData.Atk);
+        return Mathf.CeilToInt(skillDmg * propData.GetPropVal(EPropCode.ATK));
     }
 
     /// <summary>

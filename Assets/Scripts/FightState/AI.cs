@@ -332,7 +332,7 @@ public class AI
 
         if (targets.Count == 0)
         {
-            Debug.LogError("空技能目标:" + skill.GetBaseData().name);
+            // Debug.LogError("空技能目标:" + skill.GetBaseData().name);
         }
 
         return targets;

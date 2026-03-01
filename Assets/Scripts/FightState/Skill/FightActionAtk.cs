@@ -1,4 +1,6 @@
 ﻿using UnityEngine;
+using Data;
+using DefaultNamespace;
 
 /// <summary>
 /// 伤害目标,并给目标添加一个buff
@@ -51,9 +53,9 @@ public class FightActionAtk : FightActionBase
             //蓄力改变韧性
             if (skillBaseData.tenChangeToPower > 0)
             {
-                var oriVal = caster.propData.tenacity;
+                var oriVal = caster.propData.Tenacity;
                 caster.propData.SetTenacityPercent(skillBaseData.tenChangeToPower);
-                var curVal = caster.propData.tenacity;
+                var curVal = caster.propData.Tenacity;
                 FightState.Inst.eventRecorder.CacheEvent(new FightEventTenHurted(caster,oriVal, curVal - oriVal));
             }
         }
@@ -66,9 +68,9 @@ public class FightActionAtk : FightActionBase
             //韧性改变至指定百分比;0不改变
             if (skillBaseData.tenChangeTo > 0)
             {
-                var oriVal = caster.propData.tenacity;
+                var oriVal = caster.propData.Tenacity;
                 caster.propData.SetTenacityPercent(skillBaseData.tenChangeTo);
-                var curVal = caster.propData.tenacity;
+                var curVal = caster.propData.Tenacity;
                 FightState.Inst.eventRecorder.CacheEvent(new FightEventTenHurted(caster, oriVal, curVal - oriVal));
             }
 
@@ -78,7 +80,25 @@ public class FightActionAtk : FightActionBase
             if (caster.IsEnableAction)
             {
                 caster.State = ECharacterState.Stiff;
-                caster.mTimeStiff = skillBaseData.backswing;
+
+                //根据技能类型选择速度属性
+                float speed;
+                if (skillBaseData.animType == EAnimType.Phy)
+                {
+                    //体术使用攻击速度
+                    speed = caster.propData.GetPropVal(EPropCode.ATTACK_SPEED);
+                }
+                else
+                {
+                    //法术使用施法速度
+                    speed = caster.propData.GetPropVal(EPropCode.CAST_SPEED);
+                }
+
+                //限制速度在上下限范围内
+                speed = Mathf.Clamp(speed, FightBalanceConfig.SPEED_MIN, FightBalanceConfig.SPEED_MAX);
+
+                //后摇时间 = 基础后摇 / (1 + 速度 * SPEED_BACKSWING_COEFFICIENT)
+                caster.mTimeStiff = skillBaseData.backswing / (1f + speed * FightBalanceConfig.SPEED_BACKSWING_COEFFICIENT);
             }
         }
     }
