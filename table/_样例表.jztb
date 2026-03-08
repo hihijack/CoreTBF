@@ -1,0 +1,768 @@
+<?xml version="1.0" encoding="utf-8"?><?mso-application progid="Excel.Sheet"?><!--Simplify-->
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns:dt="uuid:C2F41010-65B3-11d1-A29F-00AA00C14882" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet" xmlns:html="http://www.w3.org/TR/REC-html40">
+<Styles>
+ <Style ss:ID="Default" ss:Name="Normal"><Alignment ss:Vertical="Center" ss:Horizontal="Center" ss:WrapText="0" /><Borders /><Font ss:FontName="微软雅黑" x:CharSet="134" ss:Size="10" ss:Color="#000000" /><Interior /><NumberFormat /><Protection /></Style>
+ <Style ss:ID="s1"><Alignment ss:Horizontal="Center" ss:Vertical="Top" ss:WrapText="1" /><Borders><Border ss:Position = "Bottom" ss:LineStyle="Continuous" ss:Weight="1" /><Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" /><Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" /><Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" /></Borders><Font ss:FontName="微软雅黑" x:CharSet="134" ss:Size="10" ss:Color="#A5A5A5" xmlns:x="urn:schemas-microsoft-com:office:spreadsheet" /></Style>
+ <Style ss:ID="s2"><Alignment ss:Horizontal="Center" ss:Vertical="Top" ss:WrapText="1" /><Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" /><Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" /><Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" /><Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" /></Borders><Font ss:FontName="微软雅黑" x:CharSet="134" ss:Size="10" ss:Color="#000000" xmlns:x="urn:schemas-microsoft-com:office:spreadsheet" /><Interior ss:Color="#FFFF00" ss:Pattern="Solid" /><NumberFormat /><Protection /></Style>
+ <Style ss:ID="s3"><Alignment ss:Horizontal="Center" ss:Vertical="Center" ss:WrapText="0" /><Font ss:FontName="微软雅黑" x:CharSet="134" ss:Size="10" ss:Color="#FF0000"/></Style>
+ <Style ss:ID="s4"><Alignment ss:Horizontal="Center" ss:Vertical="Center" ss:WrapText="0" /><Font ss:FontName="微软雅黑" x:CharSet="134" ss:Size="10" ss:Color="#000000"/><Interior ss:Color="#DAF2D0" ss:Pattern="Solid"/></Style>
+ <Style ss:ID="s5"><Alignment ss:Horizontal="Center" ss:Vertical="Top" ss:WrapText="1" /><Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" /><Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" /><Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" /><Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" /></Borders><Font ss:FontName="微软雅黑" x:CharSet="134" ss:Size="10" ss:Color="#000000" xmlns:x="urn:schemas-microsoft-com:office:spreadsheet" /><Interior ss:Color="#FFFF00" ss:Pattern="Solid" /><NumberFormat /><Protection /></Style>
+ <Style ss:ID="numstr"><NumberFormat ss:Format="@"/></Style>
+</Styles>
+
+<!--样例一表:表格开始-->
+<Worksheet ss:Name="样例一表"><Table x:FullColumns="1" ss:DefaultRowHeight="15" ss:DefaultColumnWidth="84" ss:StyleID="Default">
+
+ <!--列:tid--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:tick--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:count--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:vip_field--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:refresh_type--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:kill--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:must_wp--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:must_wp_num--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:must_wp--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:must_wp_num--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:main_list--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:main_num--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:range_num--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:range_num--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:effect_img--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:client_check--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+
+ <Row ss:StyleID="s1" ss:Height="33">
+  <Cell><Data ss:Type="String">tid&#10;C:Test&#10;E:test</Data></Cell>
+  <Cell><Data ss:Type="String">tick&#10;@name</Data></Cell>
+  <Cell><Data ss:Type="String">count&#10;@int</Data></Cell>
+  <Cell><Data ss:Type="String">vip_field&#10;@Atom</Data></Cell>
+  <Cell><Data ss:Type="String">refresh_type:E&#10;@enum&#10;每日:EVERYDAY:0&#10;每周:WEEKDAY:1</Data></Cell>
+  <Cell><Data ss:Type="String">kill&#10;@Origin</Data><Comment><Data>胡崇胤:&#10;不检查内容，原样输出</Data></Comment></Cell>
+  <Cell><Data ss:Type="String">must_wp&#10;@int{}</Data></Cell>
+  <Cell><Data ss:Type="String">must_wp_num&#10;@int{}</Data></Cell>
+  <Cell><Data ss:Type="String">must_wp</Data></Cell>
+  <Cell><Data ss:Type="String">must_wp_num</Data></Cell>
+  <Cell><Data ss:Type="String">main_list:E&#10;@int[]</Data></Cell>
+  <Cell><Data ss:Type="String">main_num&#10;@CountRange</Data></Cell>
+  <Cell><Data ss:Type="String">range_num&#10;@CountRange{}</Data></Cell>
+  <Cell><Data ss:Type="String">range_num</Data></Cell>
+  <Cell><Data ss:Type="String">effect_img:C&#10;@string</Data></Cell>
+  <Cell><Data ss:Type="String">client_check&#10;@bool</Data></Cell>
+ </Row>
+ <Row ss:StyleID="s2">
+  <!--tid--><Cell><Data ss:Type="String">编号</Data></Cell>
+  <!--tick--><Cell><Data ss:Type="String">表索引</Data></Cell>
+  <!--count--><Cell><Data ss:Type="String">次数</Data></Cell>
+  <!--vip_field--><Cell><Data ss:Type="String">vip字段</Data></Cell>
+  <!--refresh_type--><Cell><Data ss:Type="String">刷新类型</Data></Cell>
+  <!--kill--><Cell><Data ss:Type="String">击杀相关</Data></Cell>
+  <!--must_wp--><Cell><Data ss:Type="String">必得物品</Data></Cell>
+  <!--must_wp_num--><Cell><Data ss:Type="String">物品数量</Data></Cell>
+  <!--must_wp--><Cell><Data ss:Type="String">必得物品</Data></Cell>
+  <!--must_wp_num--><Cell><Data ss:Type="String">物品数量</Data></Cell>
+  <!--main_list--><Cell><Data ss:Type="String">主材料：对应合成表的职业对照装备表</Data></Cell>
+  <!--main_num--><Cell><Data ss:Type="String">主材料数量</Data></Cell>
+  <!--range_num--><Cell><Data ss:Type="String">材料数量</Data></Cell>
+  <!--range_num--><Cell><Data ss:Type="String">材料数量</Data></Cell>
+  <!--effect_img--><Cell><Data ss:Type="String">效果图片</Data></Cell>
+  <!--client_check--><Cell><Data ss:Type="String">条件检查</Data></Cell>
+ </Row>
+ <Row>
+  <!--tid--><Cell><Data ss:Type="Number">1</Data></Cell>
+  <!--tick--><Cell><Data ss:Type="String">样例1</Data></Cell>
+  <!--count--><Cell><Data ss:Type="Number">3</Data></Cell>
+  <!--vip_field--><Cell><Data ss:Type="String">buy_time</Data></Cell>
+  <!--refresh_type--><Cell><Data ss:Type="String">每日</Data></Cell>
+  <!--kill--><Cell><Data ss:Type="String">{{number,1},{sid,101}}</Data></Cell>
+  <!--must_wp--><Cell><Data ss:Type="Number">10010025</Data></Cell>
+  <!--must_wp_num--><Cell><Data ss:Type="Number">2</Data></Cell>
+  <!--must_wp--><Cell><Data ss:Type="Number">10000000</Data></Cell>
+  <!--must_wp_num--><Cell><Data ss:Type="Number">1</Data></Cell>
+  <!--main_list--><Cell><Data ss:Type="String">6002,6003,6004</Data></Cell>
+  <!--main_num--><Cell><Data ss:Type="String">2,3</Data></Cell>
+  <!--range_num--><Cell><Data ss:Type="String">1,3</Data></Cell>
+  <!--range_num--><Cell><Data ss:Type="Number">2</Data></Cell>
+  <!--effect_img--><Cell><Data ss:Type="String">mibao_wz_qijimibao2</Data></Cell>
+  <!--client_check--><Cell><Data ss:Type="String">是</Data></Cell>
+ </Row>
+ <Row>
+  <!--tid--><Cell><Data ss:Type="Number">2</Data></Cell>
+  <!--tick--><Cell><Data ss:Type="String">样例2</Data></Cell>
+  <!--count--><Cell><Data ss:Type="Number">1</Data></Cell>
+  <!--vip_field--><Cell/>
+  <!--refresh_type--><Cell><Data ss:Type="String">每周</Data></Cell>
+  <!--kill--><Cell><Data ss:Type="String">{1.2,3,omg,{1,2}}</Data></Cell>
+  <!--must_wp--><Cell><Data ss:Type="Number">10010000</Data></Cell>
+  <!--must_wp_num--><Cell><Data ss:Type="Number">2</Data></Cell>
+  <!--must_wp--><Cell><Data ss:Type="Number">10000001</Data></Cell>
+  <!--must_wp_num--><Cell><Data ss:Type="Number">1</Data></Cell>
+  <!--main_list--><Cell><Data ss:Type="String">7001,7005</Data></Cell>
+  <!--main_num--><Cell><Data ss:Type="Number">4</Data></Cell>
+  <!--range_num--><Cell><Data ss:Type="String">2,10</Data></Cell>
+  <!--range_num--><Cell><Data ss:Type="String">10,20</Data></Cell>
+  <!--effect_img--><Cell><Data ss:Type="String">mibao_wz_xinyunmibao2</Data></Cell>
+  <!--client_check--><Cell/>
+ </Row>
+ <Row>
+ </Row>
+ <Row>
+  <!--tid--><Cell/>
+  <!--tick--><Cell><Data ss:Type="String">{[], zm_config, [test_table, [&#10; {1, [&#10;  {tid, 1},&#10;  {count, 3},&#10;  {vip_field, 'buy_time'},&#10;  {refresh_type, 0},&#10;  {kill, {{number,1},{sid,101}}},&#10;  {must_wp, [10010025, 10000000]},&#10;  {must_wp_num, [2, 1]},&#10;  {main_list, [6002, 6003, 6004]},&#10;  {main_num, {2,3}},&#10;  {range_num, [{1,3}, 2]},&#10;  {client_check, true}&#10; ]},&#10; {2, [&#10;  {tid, 2},&#10;  {count, 1},&#10;  {vip_field, ''},&#10;  {refresh_type, 1},&#10;  {kill, {1.2,3,omg,{1,2}}},&#10;  {must_wp, [10010000, 10000001]},&#10;  {must_wp_num, [2, 1]},&#10;  {main_list, [7001, 7005]},&#10;  {main_num, 4},&#10;  {range_num, [{2,10}, {10,20}]},&#10;  {client_check, false}&#10; ]}],keypos1]}.&#10;</Data></Cell>
+  <!--count--><Cell/>
+  <!--vip_field--><Cell/>
+  <!--refresh_type--><Cell/>
+  <!--kill--><Cell/>
+  <!--must_wp--><Cell/>
+  <!--must_wp_num--><Cell/>
+  <!--must_wp--><Cell/>
+  <!--must_wp_num--><Cell/>
+  <!--main_list--><Cell/>
+  <!--main_num--><Cell/>
+  <!--range_num--><Cell/>
+  <!--range_num--><Cell/>
+  <!--effect_img--><Cell/>
+  <!--client_check--><Cell/>
+  <Cell/>
+  <Cell/>
+  <Cell/>
+  <Cell><Data ss:Type="String">tb.TestTable = {&#10; [1] = {&#10;  tid = 1,&#10;  count = 3,&#10;  vip_field = "buy_time",&#10;  kill = {{number,1},{sid,101}},&#10;  must_wp = {10010025, 10000000},&#10;  must_wp_num = {2, 1},&#10;  main_num = {2,3},&#10;  range_num = {{1,3}, 2},&#10;  effect_img = "mibao_wz_qijimibao2",&#10;  client_check = true&#10; },&#10; [2] = {&#10;  tid = 2,&#10;  count = 1,&#10;  vip_field = "",&#10;  kill = {1.2,3,omg,{1,2}},&#10;  must_wp = {10010000, 10000001},&#10;  must_wp_num = {2, 1},&#10;  main_num = 4,&#10;  range_num = {{2,10}, {10,20}},&#10;  effect_img = "mibao_wz_xinyunmibao2",&#10;  client_check = false&#10; }&#10;};</Data></Cell>
+ </Row>
+ <Row>
+ </Row>
+ <Row>
+ </Row>
+ <Row>
+ </Row>
+ <Row>
+ </Row>
+ <Row>
+  <!--tid--><Cell/>
+  <!--tick--><Cell><Data ss:Type="String"> {1, [&#10;  {tid, 1},&#10;  {count, 3},&#10;  {vip_field, 'buy_time'},&#10;  {refresh_type, 0},&#10;  {kill, {{number,1},{sid,101}}},&#10;  {must_wp, [10010025, 10000000]},&#10;  {must_wp_num, [2, 1]},&#10;  {main_list, [6002, 6003, 6004]},&#10;  {main_num, {2,3}},&#10;  {range_num, [{1,3}, 2]},&#10;  {client_check, true}&#10; ]},&#10; {2, [&#10;  {tid, 2},&#10;  {count, 1},&#10;  {vip_field, ''},&#10;  {refresh_type, 1},&#10;  {kill, {1.2,3,omg,{1,2}}},&#10;  {must_wp, [10010000, 10000001]},&#10;  {must_wp_num, [2, 1]},&#10;  {main_list, [7001, 7005]},&#10;  {main_num, 4},&#10;  {range_num, [{2,10}, {10,20}]},&#10;  {client_check, false}&#10; ]}],keypos1]}.</Data></Cell>
+  <!--count--><Cell/>
+  <!--vip_field--><Cell/>
+  <!--refresh_type--><Cell/>
+  <!--kill--><Cell/>
+  <!--must_wp--><Cell/>
+  <!--must_wp_num--><Cell/>
+  <!--must_wp--><Cell/>
+  <!--must_wp_num--><Cell/>
+  <!--main_list--><Cell/>
+  <!--main_num--><Cell/>
+  <!--range_num--><Cell/>
+  <!--range_num--><Cell/>
+  <!--effect_img--><Cell/>
+  <!--client_check--><Cell/>
+ </Row>
+</Table>
+<WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel"><Unsynced/><Selected/><FreezePanes/><FrozenNoSplit/>
+<SplitHorizontal>2</SplitHorizontal><TopRowBottomPane>2</TopRowBottomPane><SplitVertical>3</SplitVertical><LeftColumnRightPane>3</LeftColumnRightPane><ActivePane>0</ActivePane>
+<Panes><Pane><Number>3</Number></Pane><Pane><Number>1</Number></Pane><Pane><Number>2</Number></Pane><Pane><Number>0</Number></Pane></Panes>
+<ProtectObjects>False</ProtectObjects><ProtectScenarios>False</ProtectScenarios></WorksheetOptions>
+</Worksheet>
+<!--样例一表:表格结束-->
+
+<!--样例二表:表格开始-->
+<Worksheet ss:Name="样例二表"><Table x:FullColumns="1" ss:DefaultRowHeight="15" ss:DefaultColumnWidth="84" ss:StyleID="Default">
+
+ <!--列:tid--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:tick--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:rate--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:sam--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:value--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:attr_t--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:value--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:trigger_type--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:frameEventId--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:frameEventEffect--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:OnFrameEffect--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+
+ <Row ss:StyleID="s1" ss:Height="33">
+  <Cell><Data ss:Type="String">tid&#10;C:Test2&#10;E:test2</Data></Cell>
+  <Cell><Data ss:Type="String">tick&#10;@name</Data></Cell>
+  <Cell><Data ss:Type="String">rate&#10;@float</Data></Cell>
+  <Cell><Data ss:Type="String">sam&#10;$样例一表</Data></Cell>
+  <Cell ss:Formula="=R[4]C"><Data ss:Type="Number">0</Data></Cell>
+  <Cell><Data ss:Type="String">value&#10;@int{attr_t}</Data></Cell>
+  <Cell><Data ss:Type="String">attr_t</Data></Cell>
+  <Cell><Data ss:Type="String">value</Data></Cell>
+  <Cell><Data ss:Type="String">trigger_type&#10;@enum[]&#10;获得物品:GET_GOODS&#10;升级:LEVEL_UP&#10;登录:LOGIN&#10;结束寻宝:END_TREASURE_HUNTING&#10;任务区域:TASK_AREA&#10;VIP过期:OVERDUE_VIP</Data></Cell>
+  <Cell><Data ss:Type="String">frameEventId:Tmp&#10;$动作帧事件表{}</Data></Cell>
+  <Cell><Data ss:Type="String">frameEventEffect:Tmp&#10;$技能特效信息表{frameEventId}</Data></Cell>
+  <Cell><Data ss:Type="String">OnFrameEffect:C&#10;@KVMap:frameEventId,frameEventEffect</Data></Cell>
+ </Row>
+ <Row ss:StyleID="s2">
+  <!--tid--><Cell><Data ss:Type="String">编号</Data></Cell>
+  <!--tick--><Cell><Data ss:Type="String">表索引</Data></Cell>
+  <!--rate--><Cell><Data ss:Type="String">辅助系数</Data></Cell>
+  <!--sam--><Cell><Data ss:Type="String">样例</Data></Cell>
+  <Cell><Data ss:Type="String">属性列表</Data></Cell>
+  <!--value--><Cell><Data ss:Type="String">属性值--关联attr列,对应</Data></Cell>
+  <!--attr_t--><Cell><Data ss:Type="String">属性列表</Data></Cell>
+  <!--value--><Cell><Data ss:Type="String">属性值--关联attr列,对应</Data></Cell>
+  <!--trigger_type--><Cell><Data ss:Type="String">触发时机</Data></Cell>
+  <!--frameEventId--><Cell><Data ss:Type="String">特效帧事件id</Data><Comment><Data>沈海军:&#10;请在动作帧事件表中进行id注册，代码中调用程序名</Data></Comment></Cell>
+  <!--frameEventEffect--><Cell><Data ss:Type="String">帧事件特效-对应关联frameEventId</Data></Cell>
+  <!--OnFrameEffect--><Cell><Data ss:Type="String">帧事件特效列表</Data></Cell>
+ </Row>
+ <Row>
+  <!--tid--><Cell><Data ss:Type="Number">1</Data></Cell>
+  <!--tick--><Cell><Data ss:Type="String">样例二表1</Data></Cell>
+  <!--rate--><Cell><Data ss:Type="Number">6.2</Data></Cell>
+  <!--sam--><Cell><Data ss:Type="String">样例2</Data></Cell>
+  <Cell><Data ss:Type="String">生命</Data></Cell>
+  <!--value--><Cell><Data ss:Type="Number">628</Data></Cell>
+  <!--attr_t--><Cell/>
+  <!--value--><Cell/>
+  <!--trigger_type--><Cell><Data ss:Type="String">获得物品,升级</Data></Cell>
+  <!--frameEventId--><Cell/>
+  <!--frameEventEffect--><Cell/>
+  <!--OnFrameEffect--><Cell/>
+ </Row>
+ <Row>
+  <!--tid--><Cell><Data ss:Type="Number">2</Data></Cell>
+  <!--tick--><Cell><Data ss:Type="String">样例二表2</Data></Cell>
+  <!--rate--><Cell><Data ss:Type="Number">3</Data></Cell>
+  <!--sam--><Cell><Data ss:Type="String">样例1</Data></Cell>
+  <Cell><Data ss:Type="String">生命</Data></Cell>
+  <!--value--><Cell><Data ss:Type="Number">1256</Data></Cell>
+  <!--attr_t--><Cell/>
+  <!--value--><Cell/>
+  <!--trigger_type--><Cell><Data ss:Type="String">任务区域</Data></Cell>
+  <!--frameEventId--><Cell/>
+  <!--frameEventEffect--><Cell/>
+  <!--OnFrameEffect--><Cell/>
+ </Row>
+ <Row>
+ </Row>
+ <Row>
+  <!--tid--><Cell/>
+  <!--tick--><Cell><Data ss:Type="String">{[], zm_config, [test2_table, [&#10; {1, [&#10;  {tid, 1},&#10;  {rate, 6.2},&#10;  {sam, 2},&#10;  {attr_t, [2003]},&#10;  {value, [628]},&#10;  {accept_add_buff, [113]},&#10;  {complete_remove_buff, []},&#10;  {trigger_type, [0, 1]}&#10; ]},&#10; {2, [&#10;  {tid, 2},&#10;  {rate, 3},&#10;  {sam, 1},&#10;  {attr_t, [2003]},&#10;  {value, [1256]},&#10;  {accept_add_buff, []},&#10;  {complete_remove_buff, [114]},&#10;  {trigger_type, [4]}&#10; ]}],keypos1]}.&#10;</Data></Cell>
+  <!--rate--><Cell/>
+  <!--sam--><Cell/>
+  <Cell/>
+  <!--value--><Cell/>
+  <!--attr_t--><Cell/>
+  <!--value--><Cell/>
+  <!--trigger_type--><Cell/>
+  <!--frameEventId--><Cell/>
+  <!--frameEventEffect--><Cell/>
+  <!--OnFrameEffect--><Cell/>
+  <Cell><Data ss:Type="String">tb.Test2Table = {&#10; [1] = {&#10;  tid = 1,&#10;  attr_kv = {},&#10;  rate = 6.2,&#10;  sam = 2,&#10;  attr_t = {2003},&#10;  value = {628},&#10;  accept_add_buff = {113},&#10;  trigger_type = {0, 1},&#10;  OnFrameEffect = {}&#10; },&#10; [2] = {&#10;  tid = 2,&#10;  attr_kv = {},&#10;  rate = 3,&#10;  sam = 1,&#10;  attr_t = {2003},&#10;  value = {1256},&#10;  accept_add_buff = {},&#10;  trigger_type = {4},&#10;  OnFrameEffect = {}&#10; }&#10;};</Data></Cell>
+ </Row>
+ <Row>
+ </Row>
+ <Row>
+  <!--tid--><Cell/>
+  <!--tick--><Cell/>
+  <!--rate--><Cell/>
+  <!--sam--><Cell/>
+  <Cell/>
+  <!--value--><Cell><Data ss:Type="String">{[], zm_config, [test2_table, [&#10; {1, [&#10;  {tid, 1},&#10;  {rate, 6.2},&#10;  {sam, 2},&#10;  {attr_t, [2003]},&#10;  {value, [628]},&#10;  {accept_add_buff, [113]},&#10;  {complete_remove_buff, []},&#10;  {trigger_type, [0, 1]} ]},&#10; {2, [&#10;  {tid, 2},&#10;  {rate, 3},&#10;  {sam, 1},&#10;  {attr_t, [2003]},&#10;  {value, [1256]},&#10;  {accept_add_buff, []},&#10;  {complete_remove_buff, [114]},&#10;  {trigger_type, [4]}&#10; ]}],keypos1]}.</Data></Cell>
+  <!--attr_t--><Cell/>
+  <!--value--><Cell/>
+  <!--trigger_type--><Cell/>
+  <!--frameEventId--><Cell/>
+  <!--frameEventEffect--><Cell/>
+  <!--OnFrameEffect--><Cell/>
+ </Row>
+</Table>
+<WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel"><Unsynced/><Selected/><FreezePanes/><FrozenNoSplit/>
+<SplitHorizontal>2</SplitHorizontal><TopRowBottomPane>2</TopRowBottomPane><SplitVertical>3</SplitVertical><LeftColumnRightPane>3</LeftColumnRightPane><ActivePane>0</ActivePane>
+<Panes><Pane><Number>3</Number></Pane><Pane><Number>1</Number></Pane><Pane><Number>2</Number></Pane><Pane><Number>0</Number></Pane></Panes>
+<ProtectObjects>False</ProtectObjects><ProtectScenarios>False</ProtectScenarios></WorksheetOptions>
+</Worksheet>
+<!--样例二表:表格结束-->
+
+<!--样例三表:表格开始-->
+<Worksheet ss:Name="样例三表"><Table x:FullColumns="1" ss:DefaultRowHeight="15" ss:DefaultColumnWidth="84" ss:StyleID="Default">
+
+ <!--列:tid--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:tick--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:code_name--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:r--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:g--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:b--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:a--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:color--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:color1--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:desc--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:sign--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+
+ <Row ss:StyleID="s1" ss:Height="33">
+  <Cell><Data ss:Type="String">tid&#10;C:Test3&#10;E:test3</Data></Cell>
+  <Cell><Data ss:Type="String">tick&#10;@name</Data></Cell>
+  <Cell><Data ss:Type="String">code_name&#10;@CodeName</Data></Cell>
+  <Cell><Data ss:Type="String">r:Tmp&#10;@int</Data></Cell>
+  <Cell><Data ss:Type="String">g:Tmp&#10;@int</Data></Cell>
+  <Cell><Data ss:Type="String">b:Tmp&#10;@int</Data></Cell>
+  <Cell><Data ss:Type="String">a:Tmp&#10;@int</Data></Cell>
+  <Cell><Data ss:Type="String">color&#10;@Color:r,g,b,a</Data></Cell>
+  <Cell><Data ss:Type="String">color1&#10;@Object:r,g,b,a</Data></Cell>
+  <Cell><Data ss:Type="String">desc&#10;@string:字段类型附加文本:字段类型备注</Data></Cell>
+  <Cell><Data ss:Type="String">sign&#10;@enumbit&#10;测试:SIGN_1&#10;天使:SIGN_2&#10;卓绝:SIGN_3</Data></Cell>
+ </Row>
+ <Row ss:StyleID="s2">
+  <!--tid--><Cell><Data ss:Type="String">编号</Data></Cell>
+  <!--tick--><Cell><Data ss:Type="String">表索引</Data></Cell>
+  <!--code_name--><Cell><Data ss:Type="String">程序名</Data><Comment><Data>沈海军:&#10;程序名第一次定义好以后就不能再修改</Data></Comment></Cell>
+  <!--r--><Cell><Data ss:Type="String">r--不输出使用（:Tmp）</Data></Cell>
+  <!--g--><Cell><Data ss:Type="String">g</Data></Cell>
+  <!--b--><Cell><Data ss:Type="String">b</Data></Cell>
+  <!--a--><Cell><Data ss:Type="String">a</Data></Cell>
+  <!--color--><Cell><Data ss:Type="String">颜色配置--无需配置，自动生成以下格式</Data></Cell>
+  <!--color1--><Cell><Data ss:Type="String">列表配置</Data></Cell>
+  <!--desc--><Cell><Data ss:Type="String">字段类型后的描述typeName</Data></Cell>
+  <!--sign--><Cell><Data ss:Type="String">测试</Data></Cell>
+ </Row>
+ <Row>
+  <!--tid--><Cell><Data ss:Type="Number">1</Data></Cell>
+  <!--tick--><Cell><Data ss:Type="String">样例三表1</Data></Cell>
+  <!--code_name--><Cell><Data ss:Type="String">zhanshipg1</Data></Cell>
+  <!--r--><Cell><Data ss:Type="Number">1</Data></Cell>
+  <!--g--><Cell><Data ss:Type="Number">1</Data></Cell>
+  <!--b--><Cell><Data ss:Type="Number">1</Data></Cell>
+  <!--a--><Cell><Data ss:Type="Number">1</Data></Cell>
+  <!--color--><Cell><Data ss:Type="String">UE.Color(1, 1, 1, 1)</Data></Cell>
+  <!--color1--><Cell/>
+  <!--desc--><Cell/>
+  <!--sign--><Cell><Data ss:Type="String">测试</Data></Cell>
+ </Row>
+ <Row>
+  <!--tid--><Cell><Data ss:Type="Number">2</Data></Cell>
+  <!--tick--><Cell><Data ss:Type="String">样例三表2</Data></Cell>
+  <!--code_name--><Cell><Data ss:Type="String">zhanshipg2</Data></Cell>
+  <!--r--><Cell/>
+  <!--g--><Cell/>
+  <!--b--><Cell/>
+  <!--a--><Cell/>
+  <!--color--><Cell/>
+  <!--color1--><Cell/>
+  <!--desc--><Cell/>
+  <!--sign--><Cell/>
+ </Row>
+ <Row>
+  <!--tid--><Cell/>
+  <!--tick--><Cell/>
+  <!--code_name--><Cell/>
+  <!--r--><Cell/>
+  <!--g--><Cell/>
+  <!--b--><Cell/>
+  <!--a--><Cell/>
+  <!--color--><Cell/>
+  <!--color1--><Cell/>
+  <!--desc--><Cell/>
+  <!--sign--><Cell><Data ss:Type="String">天使,卓绝</Data></Cell>
+ </Row>
+ <Row>
+ </Row>
+ <Row>
+  <!--tid--><Cell/>
+  <!--tick--><Cell><Data ss:Type="String">tb.Test3Table = {&#10; [1] = {&#10;  tid = 1,&#10;  naward = {{10000000,100000},{10001000,13},{10005001,201}}&#10; },&#10; [2] = {&#10;  tid = 2,&#10;  naward = {{10001000,{5,10}},{11153003,{1,2}},{201300000,{5,3,0,1}}}&#10; }&#10;};&#10;---代码名&#10;tb.Test3Code = {&#10; zhanshipg1 = 1, -- 样例三表1,&#10; zhanshipg2 = 2, -- 样例三表2,&#10;};&#10;</Data></Cell>
+  <!--code_name--><Cell/>
+  <!--r--><Cell/>
+  <!--g--><Cell/>
+  <!--b--><Cell/>
+  <!--a--><Cell/>
+  <!--color--><Cell/>
+  <!--color1--><Cell/>
+  <!--desc--><Cell/>
+  <!--sign--><Cell/>
+  <Cell><Data ss:Type="String">测试,卓绝</Data></Cell>
+ </Row>
+</Table>
+<WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel"><Unsynced/><Selected/><FreezePanes/><FrozenNoSplit/>
+<SplitHorizontal>2</SplitHorizontal><TopRowBottomPane>2</TopRowBottomPane><SplitVertical>3</SplitVertical><LeftColumnRightPane>3</LeftColumnRightPane><ActivePane>0</ActivePane>
+<Panes><Pane><Number>3</Number></Pane><Pane><Number>1</Number></Pane><Pane><Number>2</Number></Pane><Pane><Number>0</Number></Pane></Panes>
+<ProtectObjects>False</ProtectObjects><ProtectScenarios>False</ProtectScenarios></WorksheetOptions>
+</Worksheet>
+<!--样例三表:表格结束-->
+
+<!--样例四:表格开始-->
+<Worksheet ss:Name="样例四"><Table x:FullColumns="1" ss:DefaultRowHeight="15" ss:DefaultColumnWidth="84" ss:StyleID="Default">
+
+ <!--列:tid--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:tick--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:bugaoxing--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:xiangrikui--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:stage--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:part--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:bitwise--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:ref_tab--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+
+ <Row ss:StyleID="s1" ss:Height="33">
+  <Cell><Data ss:Type="String">tid&#10;E:test&#10;IDList&#10;MaxID&#10;IDEqual&#10;</Data></Cell>
+  <Cell><Data ss:Type="String">tick&#10;@name</Data></Cell>
+  <Cell><Data ss:Type="String">bugaoxing&#10;@int</Data></Cell>
+  <Cell><Data ss:Type="String">xiangrikui&#10;@int</Data></Cell>
+  <Cell><Data ss:Type="String">stage&#10;@int</Data></Cell>
+  <Cell><Data ss:Type="String">part&#10;$装备部位表</Data></Cell>
+  <Cell><Data ss:Type="String">bitwise&#10;@Bitwise:装备部位表</Data></Cell>
+  <Cell><Data ss:Type="String">ref_tab&#10;@RefTab</Data></Cell>
+ </Row>
+ <Row ss:StyleID="s2">
+  <!--tid--><Cell><Data ss:Type="String">ID</Data></Cell>
+  <!--tick--><Cell><Data ss:Type="String">索引名字</Data></Cell>
+  <!--bugaoxing--><Cell><Data ss:Type="String">不高兴_Idx</Data></Cell>
+  <!--xiangrikui--><Cell><Data ss:Type="String">向日葵_Idx</Data></Cell>
+  <!--stage--><Cell><Data ss:Type="String">阶位_MIdx_1</Data></Cell>
+  <!--part--><Cell><Data ss:Type="String">部位_MSIdx_1</Data></Cell>
+  <!--bitwise--><Cell><Data ss:Type="String">引用其它表的tid按位或起来</Data></Cell>
+  <!--ref_tab--><Cell><Data ss:Type="String">引用其它表指定值，生成：{表名,tid}&#10;注意：只有后端实现，前端没有</Data></Cell>
+ </Row>
+ <Row>
+  <!--tid--><Cell><Data ss:Type="Number">1</Data></Cell>
+  <!--tick--><Cell><Data ss:Type="String">轩辕</Data></Cell>
+  <!--bugaoxing--><Cell><Data ss:Type="Number">100</Data></Cell>
+  <!--xiangrikui--><Cell><Data ss:Type="Number">60</Data></Cell>
+  <!--stage--><Cell><Data ss:Type="Number">1</Data></Cell>
+  <!--part--><Cell><Data ss:Type="String">部位3</Data></Cell>
+  <!--bitwise--><Cell><Data ss:Type="String">部位1</Data></Cell>
+  <!--ref_tab--><Cell><Data ss:Type="String">历练关卡怪物属性=化神前期·一重关卡精英</Data></Cell>
+ </Row>
+ <Row>
+  <!--tid--><Cell><Data ss:Type="Number">2</Data></Cell>
+  <!--tick--><Cell><Data ss:Type="String">羽带</Data></Cell>
+  <!--bugaoxing--><Cell><Data ss:Type="Number">200</Data></Cell>
+  <!--xiangrikui--><Cell><Data ss:Type="Number">22</Data></Cell>
+  <!--stage--><Cell><Data ss:Type="Number">2</Data></Cell>
+  <!--part--><Cell><Data ss:Type="String">部位4</Data></Cell>
+  <!--bitwise--><Cell><Data ss:Type="String">部位1,部位3</Data></Cell>
+  <!--ref_tab--><Cell><Data ss:Type="String">秘境深渊怪物属性表=雾隐峰深渊1首领</Data></Cell>
+ </Row>
+ <Row>
+  <!--tid--><Cell><Data ss:Type="Number">3</Data></Cell>
+  <!--tick--><Cell><Data ss:Type="String">羽衫</Data></Cell>
+  <!--bugaoxing--><Cell><Data ss:Type="Number">100</Data></Cell>
+  <!--xiangrikui--><Cell><Data ss:Type="Number">11</Data></Cell>
+  <!--stage--><Cell><Data ss:Type="Number">1</Data></Cell>
+  <!--part--><Cell><Data ss:Type="String">部位2</Data></Cell>
+  <!--bitwise--><Cell/>
+  <!--ref_tab--><Cell/>
+ </Row>
+ <Row>
+  <!--tid--><Cell><Data ss:Type="Number">4</Data></Cell>
+  <!--tick--><Cell><Data ss:Type="String">羽裙</Data></Cell>
+  <!--bugaoxing--><Cell><Data ss:Type="Number">100</Data></Cell>
+  <!--xiangrikui--><Cell><Data ss:Type="Number">11</Data></Cell>
+  <!--stage--><Cell><Data ss:Type="Number">1</Data></Cell>
+  <!--part--><Cell><Data ss:Type="String">部位3</Data></Cell>
+  <!--bitwise--><Cell/>
+  <!--ref_tab--><Cell/>
+ </Row>
+ <Row>
+  <!--tid--><Cell><Data ss:Type="Number">5</Data></Cell>
+  <!--tick--><Cell><Data ss:Type="String">羽靴</Data></Cell>
+  <!--bugaoxing--><Cell><Data ss:Type="Number">30</Data></Cell>
+  <!--xiangrikui--><Cell><Data ss:Type="Number">22</Data></Cell>
+  <!--stage--><Cell><Data ss:Type="Number">2</Data></Cell>
+  <!--part--><Cell><Data ss:Type="String">部位6</Data></Cell>
+  <!--bitwise--><Cell/>
+  <!--ref_tab--><Cell/>
+ </Row>
+ <Row>
+  <!--tid--><Cell><Data ss:Type="Number">6</Data></Cell>
+  <!--tick--><Cell><Data ss:Type="String">羽衿</Data></Cell>
+  <!--bugaoxing--><Cell><Data ss:Type="Number">100</Data></Cell>
+  <!--xiangrikui--><Cell><Data ss:Type="Number">13</Data></Cell>
+  <!--stage--><Cell><Data ss:Type="Number">1</Data></Cell>
+  <!--part--><Cell><Data ss:Type="String">部位1</Data></Cell>
+  <!--bitwise--><Cell/>
+  <!--ref_tab--><Cell/>
+ </Row>
+ <Row>
+ </Row>
+ <Row>
+  <!--tid--><Cell/>
+  <!--tick--><Cell/>
+  <!--bugaoxing--><Cell><Data ss:Type="String">当前反向索引字段支持单值，如：int,string之类的</Data></Cell>
+  <!--xiangrikui--><Cell/>
+  <!--stage--><Cell/>
+  <!--part--><Cell/>
+  <!--bitwise--><Cell/>
+  <!--ref_tab--><Cell/>
+ </Row>
+ <Row>
+  <!--tid--><Cell/>
+  <!--tick--><Cell/>
+  <!--bugaoxing--><Cell><Data ss:Type="String">_Idx</Data></Cell>
+  <!--xiangrikui--><Cell><Data ss:Type="String">单列反向索引</Data></Cell>
+  <!--stage--><Cell/>
+  <!--part--><Cell/>
+  <!--bitwise--><Cell/>
+  <!--ref_tab--><Cell/>
+ </Row>
+ <Row>
+  <!--tid--><Cell/>
+  <!--tick--><Cell/>
+  <!--bugaoxing--><Cell><Data ss:Type="String">_MIdx_*</Data></Cell>
+  <!--xiangrikui--><Cell><Data ss:Type="String">多列联合反向索引，其中 * 为标识，反向索引建立时查找相同 * 的值的所在列</Data></Cell>
+  <!--stage--><Cell/>
+  <!--part--><Cell/>
+  <!--bitwise--><Cell/>
+  <!--ref_tab--><Cell/>
+ </Row>
+ <Row>
+  <!--tid--><Cell/>
+  <!--tick--><Cell/>
+  <!--bugaoxing--><Cell><Data ss:Type="String">_MSIdx_*</Data></Cell>
+  <!--xiangrikui--><Cell><Data ss:Type="String">多列联合反向索引，并且为单列反向索引</Data></Cell>
+  <!--stage--><Cell/>
+  <!--part--><Cell/>
+  <!--bitwise--><Cell/>
+  <!--ref_tab--><Cell/>
+ </Row>
+ <Row>
+  <!--tid--><Cell/>
+  <!--tick--><Cell/>
+  <!--bugaoxing--><Cell><Data ss:Type="String">IDList</Data></Cell>
+  <!--xiangrikui--><Cell><Data ss:Type="String">当前表的Id列表</Data></Cell>
+  <!--stage--><Cell/>
+  <!--part--><Cell/>
+  <!--bitwise--><Cell/>
+  <!--ref_tab--><Cell/>
+ </Row>
+ <Row>
+  <!--tid--><Cell/>
+  <!--tick--><Cell/>
+  <!--bugaoxing--><Cell><Data ss:Type="String">MaxID</Data></Cell>
+  <!--xiangrikui--><Cell><Data ss:Type="String">当前最大的Id</Data></Cell>
+  <!--stage--><Cell/>
+  <!--part--><Cell/>
+  <!--bitwise--><Cell/>
+  <!--ref_tab--><Cell/>
+ </Row>
+ <Row>
+  <!--tid--><Cell/>
+  <!--tick--><Cell/>
+  <!--bugaoxing--><Cell><Data ss:Type="String">IDEqual</Data></Cell>
+  <!--xiangrikui--><Cell><Data ss:Type="String">效验引用ID，必须与引用表的ID一致，无引用则不效验</Data></Cell>
+  <!--stage--><Cell/>
+  <!--part--><Cell/>
+  <!--bitwise--><Cell/>
+  <!--ref_tab--><Cell/>
+ </Row>
+</Table>
+<WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel"><Unsynced/><Selected/><FreezePanes/><FrozenNoSplit/>
+<SplitHorizontal>2</SplitHorizontal><TopRowBottomPane>2</TopRowBottomPane><SplitVertical>3</SplitVertical><LeftColumnRightPane>3</LeftColumnRightPane><ActivePane>0</ActivePane>
+<Panes><Pane><Number>3</Number></Pane><Pane><Number>1</Number></Pane><Pane><Number>2</Number></Pane><Pane><Number>0</Number></Pane></Panes>
+<ProtectObjects>False</ProtectObjects><ProtectScenarios>False</ProtectScenarios></WorksheetOptions>
+</Worksheet>
+<!--样例四:表格结束-->
+
+<!--样例五:表格开始-->
+<Worksheet ss:Name="样例五"><Table x:FullColumns="1" ss:DefaultRowHeight="15" ss:DefaultColumnWidth="84" ss:StyleID="Default">
+
+ <!--列:tid--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:name--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:loc--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:fighter--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:loc--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:fighter--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:loc--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:fighter--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:loc--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:fighters--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:postion--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:next--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:front--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+
+ <Row ss:StyleID="s1" ss:Height="33">
+  <Cell><Data ss:Type="String">tid&#10;E:fight</Data></Cell>
+  <Cell><Data ss:Type="String">name&#10;@name</Data></Cell>
+  <Cell><Data ss:Type="String">loc:Tmp&#10;@RefL{}:站位表</Data></Cell>
+  <Cell><Data ss:Type="String">fighter:Tmp&#10;@int{loc}</Data></Cell>
+  <Cell><Data ss:Type="String">loc:Tmp</Data></Cell>
+  <Cell><Data ss:Type="String">fighter:Tmp</Data></Cell>
+  <Cell><Data ss:Type="String">loc:Tmp</Data></Cell>
+  <Cell><Data ss:Type="String">fighter:Tmp</Data></Cell>
+  <Cell><Data ss:Type="String">loc:Tmp</Data></Cell>
+  <Cell><Data ss:Type="String">fighters&#10;@KVMap:loc,fighter</Data></Cell>
+  <Cell><Data ss:Type="String">postion&#10;@RefL:站位表</Data></Cell>
+  <Cell/>
+  <Cell/>
+  <Cell/>
+  <Cell><Data ss:Type="String">next&#10;$任务主表</Data></Cell>
+  <Cell><Data ss:Type="String">front&#10;&gt;任务主表#next</Data></Cell>
+ </Row>
+ <Row ss:StyleID="s2">
+  <!--tid--><Cell><Data ss:Type="String">编号</Data></Cell>
+  <!--name--><Cell><Data ss:Type="String">名称</Data></Cell>
+  <!--loc--><Cell><Data ss:Type="String">位置</Data></Cell>
+  <!--fighter--><Cell><Data ss:Type="String">战斗者tid</Data></Cell>
+  <!--loc--><Cell><Data ss:Type="String">位置</Data></Cell>
+  <!--fighter--><Cell><Data ss:Type="String">战斗者tid</Data></Cell>
+  <!--loc--><Cell><Data ss:Type="String">位置</Data></Cell>
+  <!--fighter--><Cell><Data ss:Type="String">战斗者tid</Data></Cell>
+  <!--loc--><Cell><Data ss:Type="String">位置</Data></Cell>
+  <!--fighters--><Cell><Data ss:Type="String">战斗者列表</Data></Cell>
+  <!--postion--><Cell><Data ss:Type="String">站位</Data></Cell>
+  <Cell/>
+  <Cell/>
+  <Cell/>
+  <!--next--><Cell><Data ss:Type="String">下一个任务</Data><Comment><Data>朱立刚:&#10;1.可以添加多个任务（多条支线）</Data></Comment></Cell>
+  <!--front--><Cell><Data ss:Type="String">前一个任务</Data><Comment><Data>朱立刚:&#10;1.可以添加多个任务（多条支线）</Data></Comment></Cell>
+ </Row>
+ <Row>
+  <!--tid--><Cell><Data ss:Type="Number">1</Data></Cell>
+  <!--name--><Cell><Data ss:Type="String">测试战斗1</Data></Cell>
+  <!--loc--><Cell><Data ss:Type="String">上中,上右</Data></Cell>
+  <!--fighter--><Cell><Data ss:Type="Number">1</Data></Cell>
+  <!--loc--><Cell><Data ss:Type="String">下中</Data></Cell>
+  <!--fighter--><Cell><Data ss:Type="Number">2</Data></Cell>
+  <!--loc--><Cell/>
+  <!--fighter--><Cell/>
+  <!--loc--><Cell/>
+  <!--fighters--><Cell/>
+  <!--postion--><Cell><Data ss:Type="String">上中,上右</Data></Cell>
+  <Cell><Data ss:Type="String">1个NPC  &lt;-&gt;  1个NPC</Data></Cell>
+  <Cell/>
+  <Cell/>
+  <!--next--><Cell/>
+  <!--front--><Cell/>
+ </Row>
+ <Row>
+  <!--tid--><Cell><Data ss:Type="Number">2</Data></Cell>
+  <!--name--><Cell><Data ss:Type="String">测试战斗2</Data></Cell>
+  <!--loc--><Cell><Data ss:Type="String">上左</Data></Cell>
+  <!--fighter--><Cell><Data ss:Type="Number">1</Data></Cell>
+  <!--loc--><Cell><Data ss:Type="String">上中</Data></Cell>
+  <!--fighter--><Cell><Data ss:Type="Number">2</Data></Cell>
+  <!--loc--><Cell><Data ss:Type="String">上右</Data></Cell>
+  <!--fighter--><Cell><Data ss:Type="Number">3</Data></Cell>
+  <!--loc--><Cell><Data ss:Type="String">下中</Data></Cell>
+  <!--fighters--><Cell/>
+  <!--postion--><Cell><Data ss:Type="String">上左</Data></Cell>
+  <Cell><Data ss:Type="String">1个玩家  &lt;-&gt;   3个NPC</Data></Cell>
+  <Cell/>
+  <Cell/>
+  <!--next--><Cell/>
+  <!--front--><Cell/>
+ </Row>
+</Table>
+<WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel"><Unsynced/><Selected/><FreezePanes/><FrozenNoSplit/>
+<SplitHorizontal>2</SplitHorizontal><TopRowBottomPane>2</TopRowBottomPane><SplitVertical>3</SplitVertical><LeftColumnRightPane>3</LeftColumnRightPane><ActivePane>0</ActivePane>
+<Panes><Pane><Number>3</Number></Pane><Pane><Number>1</Number></Pane><Pane><Number>2</Number></Pane><Pane><Number>0</Number></Pane></Panes>
+<ProtectObjects>False</ProtectObjects><ProtectScenarios>False</ProtectScenarios></WorksheetOptions>
+</Worksheet>
+<!--样例五:表格结束-->
+
+<!--常数表_样例:表格开始-->
+<Worksheet ss:Name="常数表_样例"><Table x:FullColumns="1" ss:DefaultRowHeight="15" ss:DefaultColumnWidth="84" ss:StyleID="Default">
+
+ <!--列:tid--><Column ss:AutoFitWidth="0" ss:Width="40"/>
+ <!--列:desc--><Column ss:AutoFitWidth="0" ss:Width="100"/>
+ <!--列:code--><Column ss:AutoFitWidth="0" ss:Width="120"/>
+ <!--列:_type--><Column ss:AutoFitWidth="0" ss:Width="80"/>
+ <!--列:value--><Column ss:AutoFitWidth="0" ss:Width="200"/>
+ <!--列:value--><Column ss:AutoFitWidth="0" ss:Width="140"/>
+
+ <Row ss:StyleID="s1" ss:Height="33">
+  <Cell><Data ss:Type="String">tid&#10;Const&#10;@auto</Data></Cell>
+  <Cell><Data ss:Type="String">desc&#10;@string</Data></Cell>
+  <Cell><Data ss:Type="String">code&#10;@string</Data></Cell>
+  <Cell><Data ss:Type="String">_type&#10;@string</Data></Cell>
+  <Cell><Data ss:Type="String">value&#10;@string{}</Data></Cell>
+  <Cell><Data ss:Type="String">value</Data></Cell>
+ </Row>
+ <Row ss:StyleID="s2">
+  <!--tid--><Cell ss:StyleID="s5"><Data ss:Type="String">编号</Data></Cell>
+  <!--desc--><Cell ss:StyleID="s5"><Data ss:Type="String">说明</Data></Cell>
+  <!--code--><Cell ss:StyleID="s5"><Data ss:Type="String">程序名</Data></Cell>
+  <!--_type--><Cell ss:StyleID="s5"><Data ss:Type="String">类型</Data></Cell>
+  <!--value--><Cell ss:StyleID="s5"><Data ss:Type="String">值</Data></Cell>
+  <!--value--><Cell ss:StyleID="s5"><Data ss:Type="String">值</Data></Cell>
+ </Row>
+ <Row>
+  <!--tid--><Cell><Data ss:Type="Number">0</Data></Cell>
+  <!--desc--><Cell><Data ss:Type="String">挂机时间上限(小时)</Data></Cell>
+  <!--code--><Cell><Data ss:Type="String">honghx_afk_max_time</Data></Cell>
+  <!--_type--><Cell><Data ss:Type="String">int</Data></Cell>
+  <!--value--><Cell><Data ss:Type="Number">8</Data></Cell>
+  <!--value--><Cell/>
+ </Row>
+ <Row>
+  <!--tid--><Cell><Data ss:Type="Number">0</Data></Cell>
+  <!--desc--><Cell><Data ss:Type="String">单次计算时长(秒)</Data></Cell>
+  <!--code--><Cell><Data ss:Type="String">honghx_per_duration</Data></Cell>
+  <!--_type--><Cell><Data ss:Type="String">int</Data></Cell>
+  <!--value--><Cell><Data ss:Type="Number">60</Data></Cell>
+  <!--value--><Cell/>
+ </Row>
+ <Row>
+  <!--tid--><Cell><Data ss:Type="Number">0</Data></Cell>
+  <!--desc--><Cell><Data ss:Type="String">快速挂机收益时长(s)</Data></Cell>
+  <!--code--><Cell><Data ss:Type="String">honghx_duration</Data></Cell>
+  <!--_type--><Cell><Data ss:Type="String">int</Data></Cell>
+  <!--value--><Cell><Data ss:Type="Number">10800</Data></Cell>
+  <!--value--><Cell/>
+ </Row>
+ <Row>
+  <!--tid--><Cell><Data ss:Type="Number">0</Data></Cell>
+  <!--desc--><Cell><Data ss:Type="String">探索免费次数</Data></Cell>
+  <!--code--><Cell><Data ss:Type="String">demo_free_times</Data></Cell>
+  <!--_type--><Cell><Data ss:Type="String">int</Data></Cell>
+  <!--value--><Cell><Data ss:Type="Number">10</Data></Cell>
+  <!--value--><Cell/>
+  <Cell><Data ss:Type="String">#普通类型</Data></Cell>
+ </Row>
+ <Row>
+  <!--tid--><Cell><Data ss:Type="Number">0</Data></Cell>
+  <!--desc--><Cell><Data ss:Type="String">免费次数</Data></Cell>
+  <!--code--><Cell><Data ss:Type="String">demo_free_times</Data></Cell>
+  <!--_type--><Cell><Data ss:Type="String">int[]</Data></Cell>
+  <!--value--><Cell><Data ss:Type="Number">5</Data></Cell>
+  <!--value--><Cell><Data ss:Type="Number">6</Data></Cell>
+  <Cell><Data ss:Type="String">#数组</Data></Cell>
+ </Row>
+ <Row>
+  <!--tid--><Cell><Data ss:Type="Number">0</Data></Cell>
+  <!--desc--><Cell><Data ss:Type="String">付费数量</Data></Cell>
+  <!--code--><Cell><Data ss:Type="String">demo_pay_count</Data></Cell>
+  <!--_type--><Cell><Data ss:Type="String">int[|]</Data></Cell>
+  <!--value--><Cell><Data ss:Type="String">30|50|50|50|50</Data></Cell>
+  <!--value--><Cell/>
+  <Cell><Data ss:Type="String">#单列数组</Data></Cell>
+ </Row>
+ <Row>
+ </Row>
+ <Row>
+  <!--tid--><Cell><Data ss:Type="Number">0</Data></Cell>
+  <!--desc--><Cell><Data ss:Type="String">付费道具</Data></Cell>
+  <!--code--><Cell><Data ss:Type="String">demo_pay_item</Data></Cell>
+  <!--_type--><Cell><Data ss:Type="String">$物品表</Data></Cell>
+  <!--value--><Cell><Data ss:Type="String">灵石</Data></Cell>
+  <!--value--><Cell/>
+  <Cell><Data ss:Type="String">#表格引用</Data></Cell>
+ </Row>
+ <Row>
+  <!--tid--><Cell><Data ss:Type="Number">0</Data></Cell>
+  <!--desc--><Cell><Data ss:Type="String">消耗物品列表</Data></Cell>
+  <!--code--><Cell><Data ss:Type="String">demo_pay_item_tid_list</Data></Cell>
+  <!--_type--><Cell><Data ss:Type="String">$物品表[]</Data></Cell>
+  <!--value--><Cell><Data ss:Type="String">灵石</Data></Cell>
+  <!--value--><Cell><Data ss:Type="String">修为丹</Data></Cell>
+  <Cell><Data ss:Type="String">#表格引用数组</Data></Cell>
+ </Row>
+ <Row>
+ </Row>
+ <Row>
+  <!--tid--><Cell><Data ss:Type="Number">0</Data></Cell>
+  <!--desc--><Cell><Data ss:Type="String">上阵槽位开启条件</Data></Cell>
+  <!--code--><Cell><Data ss:Type="String">demo_lineup_cond</Data></Cell>
+  <!--_type--><Cell><Data ss:Type="String">Condition[|]</Data></Cell>
+  <!--value--><Cell><Data ss:Type="String">角色计数器:点击聚灵阵获得灵石次数,10</Data></Cell>
+  <!--value--><Cell><Data ss:Type="String">建筑是否被修复:天地灵根</Data></Cell>
+  <Cell><Data ss:Type="String">#条件，条件的数组分隔符必须使用“|”或“；”</Data></Cell>
+ </Row>
+</Table>
+<WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel"><Unsynced/><Selected/><FreezePanes/><FrozenNoSplit/>
+<SplitHorizontal>2</SplitHorizontal><TopRowBottomPane>2</TopRowBottomPane><SplitVertical>3</SplitVertical><LeftColumnRightPane>3</LeftColumnRightPane><ActivePane>0</ActivePane>
+<Panes><Pane><Number>3</Number></Pane><Pane><Number>1</Number></Pane><Pane><Number>2</Number></Pane><Pane><Number>0</Number></Pane></Panes>
+<ProtectObjects>False</ProtectObjects><ProtectScenarios>False</ProtectScenarios></WorksheetOptions>
+</Worksheet>
+<!--常数表_样例:表格结束-->
+
+</Workbook>

@@ -1,0 +1,65 @@
+body {
+    font-size: 12px;
+}
+
+.page {}
+
+.content{
+    vertical-align: top;
+}
+
+.content table {
+    table-layout: fixed;
+    empty-cells: show;
+    border-collapse: collapse;
+    border: 1px solid #cad9ea;
+    color: #666;
+}
+
+.content table th {
+    border: 1px solid #cad9ea;
+    padding: 1px 10px 1px 10px;
+    height: 20px;
+    background-color: #EFEFEF;
+    cursor: pointer;
+}
+
+.content table td {
+    border: 1px solid #cad9ea;
+    padding: 1px 10px 1px 10px;
+    height: 20px;
+}
+
+.content table .rows:hover {
+    background-color: #EFEFEF;
+}
+
+.pager {
+    display: block;
+    float: left;
+    border: 1px solid #cad9ea;
+    padding: 1px 10px 1px 10px;
+    width: 20px;
+    height: 16px;
+    color: #666;
+    text-align: center;
+}
+.pgon{
+    cursor: pointer;
+}
+.pgon:hover {
+    background-color: #EFEFEF;
+}
+.pgoff{
+    color: #CCC;
+}
+.pgiput{
+    display: block;
+    float: left;
+    border: 1px solid #cad9ea;
+    padding: 1px 10px 1px 10px;
+    width: 60px;
+    height: 16px;
+    color: #666;
+    text-align: center;
+}

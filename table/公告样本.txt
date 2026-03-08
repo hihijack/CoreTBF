@@ -1,0 +1,37 @@
+{
+	"title":["开服活动","欢迎道友","更新公告"],
+	"开服活动":[
+		{	
+			"title":"活动一:境界提升好礼",
+			"content":"1.修改了一些bug 
+2.我已阅读并同意<link=\"url=https://res.jzyx.com/passport/dy_protocol.html\" ><color=#628EC6><u>用户协议</u></color></link> 
+3.|c0富文本表简化字符c0色| 
+4.<color=#FF0000>红色</color>"
+		},
+		{	
+			"title":"活动二:功法提升好礼",
+			"content":"1.修改了一些bug 
+2.我已阅读并同意<link=\"url=https://res.jzyx.com/passport/dy_protocol.html\" ><color=#628EC6><u>用户协议</u></color></link> 
+3.|c0富文本表简化字符c0色| 
+4.<color=#FF0000>红色</color>"
+		}
+	],
+	"欢迎道友":[
+		{
+			"title":"删档测试开始:",
+			"content":"1.修改了一些bug 
+2.我已阅读并同意<link=\"url=https://res.jzyx.com/passport/dy_protocol.html\" ><color=#628EC6><u>用户协议</u></color></link> 
+3.|c0富文本表简化字符c0色| 
+4.<color=#FF0000>红色</color>"
+		}
+	],
+	"更新公告":[
+		{
+			"title":"5月25日更新:",
+			"content":"1.修改了一些bug 
+2.我已阅读并同意<link=\"url=https://res.jzyx.com/passport/dy_protocol.html\" ><color=#628EC6><u>用户协议</u></color></link> 
+3.|c0富文本表简化字符c0色| 
+4.<color=#FF0000>红色</color>"
+		}
+	]
+}

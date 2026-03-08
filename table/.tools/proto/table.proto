@@ -1,0 +1,13 @@
+syntax = "proto3";
+
+
+import "enum.proto";
+import "custom.proto";
+
+
+//表格[C战斗阵营枚举表]
+message CFightCamp
+{
+	int32 tid= 1;// tid
+	int32 val = 2;// 值
+}

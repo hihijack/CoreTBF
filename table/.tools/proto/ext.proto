@@ -1,0 +1,1461 @@
+syntax = "proto3";
+
+//表格[C战斗单位AI表]的Ext字段组[CFightUnitAIExt]
+message CFightUnitAIExt
+{
+	int32 dis_min = 1;  // 移动最近距离
+	int32 dis_max = 2;  // 移动最大距离
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt1]
+message CFightAbilityExt1
+{
+	int32 bullet_num = 1;  // 飞弹数量
+	int32 bullet_trajectory = 2;  // 飞弹轨迹
+	float bullet_size = 3;  // 飞弹大小
+	float bullet_size_y = 4;  // 飞弹大小Y
+	int32 bullet_hit_cout_max = 5;  // 命中次数上限
+	int32 is_track_target = 6;  // 是否持续追踪目标
+	int32 bullet_dmg_tri_inter = 7;  // 飞弹触发间隔
+	float vec_x = 8;  // 向量x
+	float vec_y = 9;  // 向量y
+	int32 is_re_search_skill_target_on_bullet_create = 10;  // 每次创建飞弹重新选择目标
+	repeated int32 always_hit_abilitys = 11;  // 持续命中效果列表
+	repeated int32 track_hit_abilitys = 12;  // 追踪目标命中效果列表
+	int32 ext_bullet_track_hit_abilitys = 13;  // 额外飞弹命中追踪目标效果
+	repeated int32 on_ground_hit_abilitys = 14;  // 落地命中效果列表
+	int32 speed_multi_factor_func = 15;  // 速度倍率公式
+	int32 ignore_target_dead = 16;  // 无视目标死亡
+	int32 must_hit = 17;  // 必定命中
+	int32 camp = 18;  // 阵营
+	int32 bullet_num_func = 19;  // 飞弹数量_公式
+	int32 hit_count_uplimit_per_one = 20;  // 单个目标命中次数上限
+	int32 random_bullet_count = 21;  // 随机飞弹索引长度
+	int32 only_view = 22;  // 纯表现层弹幕
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt2]
+message CFightAbilityExt2
+{
+	int32 bullet_num = 1;  // 飞弹数量
+	int32 bullet_num_func = 2;  // 飞弹数量_公式
+	int32 bullet_trajectory = 3;  // 飞弹轨迹
+	float bullet_size = 4;  // 飞弹大小
+	float bullet_size_y = 5;  // 飞弹大小Y
+	int32 bullet_hit_cout_max = 6;  // 命中次数上限
+	int32 is_track_target = 7;  // 是否持续追踪目标
+	int32 bullet_dmg_tri_inter = 8;  // 飞弹触发间隔
+	float vec_x = 9;  // 向量x
+	float vec_y = 10;  // 向量y
+	int32 is_re_search_skill_target_on_bullet_create = 11;  // 每次创建飞弹重新选择目标
+	repeated int32 always_hit_abilitys = 12;  // 持续命中效果列表
+	repeated int32 track_hit_abilitys = 13;  // 追踪目标命中效果列表
+	repeated int32 on_ground_hit_abilitys = 14;  // 落地命中效果列表
+	int32 speed_multi_factor_func = 15;  // 速度倍率公式
+	int32 ignore_target_dead = 16;  // 无视目标死亡
+	int32 must_hit = 17;  // 必定命中
+	int32 camp = 18;  // 阵营
+	int32 is_trigger_check = 19;  // 是否进行进入触发检测
+	bool unit_only_trigger_once = 20;  // 每个单位进入触发只执行一次
+	repeated int32 trigger_hit_ability = 21;  // 进出触发命中效果列表
+	int32 hit_count_uplimit_per_one = 22;  // 单个目标命中次数上限
+	int32 only_view = 23;  // 纯表现层弹幕
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt3]
+message CFightAbilityExt3
+{
+	int32 bullet_num = 1;  // 飞弹数量
+	int32 bullet_trajectory = 2;  // 飞弹轨迹
+	float bullet_size = 3;  // 飞弹大小
+	float bullet_size_y = 4;  // 飞弹大小Y
+	int32 bullet_hit_cout_max = 5;  // 命中次数上限
+	int32 is_track_target = 6;  // 是否持续追踪目标
+	int32 bullet_dmg_tri_inter = 7;  // 飞弹触发间隔
+	float vec_x = 8;  // 向量x
+	float vec_y = 9;  // 向量y
+	int32 is_re_search_skill_target_on_bullet_create = 10;  // 每次创建飞弹重新选择目标
+	repeated int32 always_hit_abilitys = 11;  // 持续命中效果列表
+	repeated int32 track_hit_abilitys = 12;  // 追踪目标命中效果列表
+	repeated int32 on_ground_hit_abilitys = 13;  // 落地命中效果列表
+	int32 speed_multi_factor_func = 14;  // 速度倍率公式
+	int32 ignore_target_dead = 15;  // 无视目标死亡
+	int32 must_hit = 16;  // 必定命中
+	int32 hit_count_uplimit_per_one = 17;  // 单个目标命中次数上限
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt4]
+message CFightAbilityExt4
+{
+	int32 bullet_num = 1;  // 飞弹数量
+	int32 bullet_trajectory = 2;  // 飞弹轨迹
+	float bullet_size = 3;  // 飞弹大小
+	float bullet_size_y = 4;  // 飞弹大小Y
+	int32 bullet_hit_cout_max = 5;  // 命中次数上限
+	int32 is_track_target = 6;  // 是否持续追踪目标
+	int32 bullet_dmg_tri_inter = 7;  // 飞弹触发间隔
+	float vec_x = 8;  // 向量x
+	float vec_y = 9;  // 向量y
+	int32 is_re_search_skill_target_on_bullet_create = 10;  // 每次创建飞弹重新选择目标
+	repeated int32 always_hit_abilitys = 11;  // 持续命中效果列表
+	repeated int32 track_hit_abilitys = 12;  // 追踪目标命中效果列表
+	repeated int32 on_ground_hit_abilitys = 13;  // 落地命中效果列表
+	int32 speed_multi_factor_func = 14;  // 速度倍率公式
+	int32 ignore_target_dead = 15;  // 无视目标死亡
+	int32 must_hit = 16;  // 必定命中
+	int32 hit_count_uplimit_per_one = 17;  // 单个目标命中次数上限
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt5]
+message CFightAbilityExt5
+{
+	int32 base_atk_fun = 1;  // 攻击计算公式
+	int32 dmg_rate_fun = 2;  // 技能系数公式
+	int32 dmg_rate_fun_arr = 3;  // 技能系数公式_数组
+	int32 dmg_addition = 4;  // 附加伤害
+	int32 add_dmg_fun = 5;  // 附加伤害公式
+	int32 dmg_prop_type = 6;  // 伤害属性
+	int32 dmg_tag_type = 7;  // 伤害标签分类
+	int32 dmg_type = 8;  // 伤害类型
+	bool is_can_crit = 9;  // 能否暴击
+	int32 ability_type = 10;  // 效果类型
+	int32 custom_tag = 11;  // 自定义伤害标签
+	int32 dmg_up_rate_add = 12;  // 额外伤害加成
+	int32 crit_rate_adjust_func = 13;  // 爆率修正公式
+	int32 crit_dmg_adjust_func = 14;  // 爆伤修正公式
+	int32 add_life_leech_func = 15;  // 附加生命汲取
+	bool is_no_to_dead = 16;  // 是否不会致死
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt6]
+message CFightAbilityExt6
+{
+	int32 area_type = 1;  // 区域类型
+	float range = 2;  // 范围
+	float range_y = 3;  // 范围Y
+	float area_dir_x = 4;  // 区域朝向x
+	float area_dir_y = 5;  // 区域朝向y
+	float angle = 6;  // 张角
+	int32 base_atk_fun = 7;  // 攻击计算公式
+	int32 dmg_rate_fun = 8;  // 技能系数公式
+	int32 dmg_rate_fun_arr = 9;  // 技能系数公式_数组
+	int32 dmg_addition = 10;  // 附加伤害
+	int32 add_dmg_fun = 11;  // 附加伤害公式
+	int32 dmg_prop_type = 12;  // 伤害属性
+	int32 dmg_tag_type = 13;  // 伤害标签分类
+	int32 dmg_type = 14;  // 伤害类型
+	bool is_can_crit = 15;  // 能否暴击
+	int32 ability_type = 16;  // 效果类型
+	int32 custom_tag = 17;  // 自定义伤害标签
+	int32 dmg_up_rate_add = 18;  // 额外伤害加成
+	int32 crit_rate_adjust_func = 19;  // 爆率修正公式
+	int32 crit_dmg_adjust_func = 20;  // 爆伤修正公式
+	int32 add_life_leech_func = 21;  // 附加生命汲取
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt7]
+message CFightAbilityExt7
+{
+	int32 tri_event = 1;  // 触发事件
+	int32 tri_condion_func = 2;  // 触发条件
+	repeated int32 tri_ablitys = 3;  // 触发执行效果
+	int32 tri_ability_fun = 4;  // 触发执行效果函数
+	bool is_only_once_to_one_unit = 5;  // 单次技能对单个目标仅触发一次
+	int32 counter_attr = 6;  // 计数属性
+	int32 counter_need = 7;  // 计数需求
+	bool is_reset_counter = 8;  // 计数条件通过重置计数
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt8]
+message CFightAbilityExt8
+{
+	int32 buff = 1;  // buff效果
+	int32 buff_tag = 2;  // 标签
+	int32 buff_get_func = 3;  // 特定buff_公式
+	int32 buff_layer_count_fun = 4;  // buff层数公式
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt9]
+message CFightAbilityExt9
+{
+	int32 buff = 1;  // buff效果
+	int32 buff_layer_count_fun = 2;  // buff层数公式
+	int32 buff_level_func = 3;  // buff展示等级_公式
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt10]
+message CFightAbilityExt10
+{
+	int32 camp = 1;  // 阵营
+	int32 area_type = 2;  // 区域类型
+	float range = 3;  // 范围
+	float range_y = 4;  // 范围Y
+	int32 range_func = 5;  // 范围公式
+	int32 range_y_func = 6;  // 范围Y公式
+	float area_dir_x = 7;  // 区域朝向x
+	float area_dir_y = 8;  // 区域朝向y
+	float angle = 9;  // 张角
+	int32 dur = 10;  // 持续
+	int32 act_times = 11;  // 激活次数
+	int32 area_end_thing = 12;  // 区域结束物件特效
+	repeated int32 ability_hit = 13;  // 命中效果
+	int32 delay = 14;  // 延迟
+	int32 area_start_thing_life_independent = 15;  // 开始特效生命周期不受区域影响
+	int32 area_start_thing = 16;  // 区域开始物件特效
+	int32 area_auto_forward_target = 17;  // 区域自动转向目标
+	int32 inter = 18;  // 间隔
+	int32 is_trigger_check = 19;  // 是否进行进入触发检测
+	int32 enter_trigger_func = 20;  // 进入执行效果函数
+	int32 leave_trigger_func = 21;  // 离开执行效果函数
+	int32 over_func = 22;  // 区域结束执行效果函数
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt11]
+message CFightAbilityExt11
+{
+	int32 camp = 1;  // 阵营
+	int32 area_type = 2;  // 区域类型
+	float range = 3;  // 范围
+	float range_y = 4;  // 范围Y
+	float area_dir_x = 5;  // 区域朝向x
+	float area_dir_y = 6;  // 区域朝向y
+	float angle = 7;  // 张角
+	int32 dur = 8;  // 持续
+	int32 act_times = 9;  // 激活次数
+	int32 area_end_thing = 10;  // 区域结束物件特效
+	repeated int32 ability_hit = 11;  // 命中效果
+	int32 delay = 12;  // 延迟
+	int32 area_start_thing_life_independent = 13;  // 开始特效生命周期不受区域影响
+	int32 area_start_thing = 14;  // 区域开始物件特效
+	int32 inter = 15;  // 间隔
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt12]
+message CFightAbilityExt12
+{
+	int32 camp = 1;  // 阵营
+	int32 area_type = 2;  // 区域类型
+	float range = 3;  // 范围
+	float range_y = 4;  // 范围Y
+	float area_dir_x = 5;  // 区域朝向x
+	float area_dir_y = 6;  // 区域朝向y
+	float angle = 7;  // 张角
+	int32 delay = 8;  // 延迟
+	int32 inter = 9;  // 间隔
+	int32 dur = 10;  // 持续
+	int32 act_times = 11;  // 激活次数
+	repeated int32 ability_hit = 12;  // 命中效果
+	int32 area_start_thing = 13;  // 区域开始物件特效
+	int32 area_start_thing_life_independent = 14;  // 开始特效生命周期不受区域影响
+	int32 area_total_count = 15;  // 子区域总数
+	float area_distance = 16;  // 子区域间隔距离
+	int32 area_inter = 17;  // 子区域间隔时间
+	int32 area_line_count = 18;  // 直线数量
+	int32 area_line_angle_offset_inter = 19;  // 直线角度偏移间隔
+	float vec_x = 20;  // 向量x
+	float vec_y = 21;  // 向量y
+	int32 hit_count_uplimit_per_one = 22;  // 单个目标命中次数上限
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt14]
+message CFightAbilityExt14
+{
+	int32 camp = 1;  // 阵营
+	int32 area_type = 2;  // 区域类型
+	float range = 3;  // 范围
+	float range_y = 4;  // 范围Y
+	float area_dir_x = 5;  // 区域朝向x
+	float area_dir_y = 6;  // 区域朝向y
+	float angle = 7;  // 张角
+	int32 dur = 8;  // 持续
+	int32 act_times = 9;  // 激活次数
+	repeated float area_pos_x_offset_target_forward_based = 10;  // 区域基于目标点朝向的X偏移数组
+	repeated float area_pos_y_offset_target_forward_based = 11;  // 区域基于目标点朝向的Y偏移数组
+	repeated int32 ability_hit = 12;  // 命中效果
+	int32 delay = 13;  // 延迟
+	int32 area_start_thing_life_independent = 14;  // 开始特效生命周期不受区域影响
+	int32 area_start_thing = 15;  // 区域开始物件特效
+	int32 inter = 16;  // 间隔
+	repeated int32 area_angle_offset_forward_based = 17;  // 区域基于目标点朝向的角度偏移数组
+	int32 hit_count_uplimit_per_one = 18;  // 单个目标命中次数上限
+	int32 only_view = 19;  // 纯表现层弹幕
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt15]
+message CFightAbilityExt15
+{
+	int32 buff = 1;  // buff效果
+	int32 probability_adjust = 2;  // 修正概率
+	repeated int32 buff_list = 3;  // buff列表
+	int32 buff_duration_func = 4;  // buff时长_公式
+	int32 buff_level_func = 5;  // buff展示等级_公式
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt16]
+message CFightAbilityExt16
+{
+	int32 buff = 1;  // buff效果
+	repeated int32 buff_list = 2;  // buff列表
+	bool is_add_by_other = 3;  // 是否移除非自己添加的buff
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt17]
+message CFightAbilityExt17
+{
+	int32 buff = 1;  // buff效果
+	float val_float = 2;  // 值_小数
+	int32 prop_change_type = 3;  // 类型
+	float max_ext_float = 4;  // 最大延长值_小数
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt18]
+message CFightAbilityExt18
+{
+	int32 rand_add_buff_set = 1;  // 随机添加buff集合
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt19]
+message CFightAbilityExt19
+{
+	int32 buff = 1;  // buff效果
+	float val_float = 2;  // 值_小数
+	repeated float val_float_arr = 3;  // 值_小数_数组
+	int32 val_func = 4;  // 值_公式
+	int32 val_func_arr = 5;  // 值_公式_数组
+	int32 ability_type = 6;  // 效果类型
+	int32 ext_num_of_targets = 7;  // 效果目标数量
+	int32 buff_duration_func = 8;  // buff时长_公式
+	int32 buff_level_func = 9;  // buff展示等级_公式
+	bool is_add_val_to_buff_exists = 10;  // 已有buff累加
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt20]
+message CFightAbilityExt20
+{
+	int32 recover_val = 1;  // 恢复值
+	int32 recover_val_arr = 2;  // 恢复值_数组
+	bool disable_trigger_other_eff = 3;  // 不触发其他效果
+	int32 ability_type = 4;  // 效果类型
+	int32 recover_type = 5;  // 治疗类型
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt21]
+message CFightAbilityExt21
+{
+	int32 prop_type = 1;  // 属性
+	float val_float = 2;  // 值_小数
+	repeated float val_float_arr = 3;  // 值_小数_数组
+	int32 val_func = 4;  // 值_公式
+	int32 val_func_arr = 5;  // 值_公式_数组
+	int32 prop_change_type = 6;  // 类型
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt22]
+message CFightAbilityExt22
+{
+	int32 prop_type = 1;  // 属性
+	int32 prop_change_type = 2;  // 类型
+	int32 val = 3;  // 值
+	int32 val_func = 4;  // 值_公式
+	bool is_set_caster = 5;  // 设置施法者属性
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt23]
+message CFightAbilityExt23
+{
+	int32 prop_type = 1;  // 属性
+	float val_float = 2;  // 值_小数
+	int32 val_func = 3;  // 值_公式
+	int32 prop_change_type = 4;  // 类型
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt24]
+message CFightAbilityExt24
+{
+	float vec_y = 1;  // 向量y
+	int32 is_track_target = 2;  // 是否持续追踪目标
+	int32 dmg_tag_type = 3;  // 伤害标签分类
+	int32 bullet_dmg_tri_inter = 4;  // 飞弹触发间隔
+	float vec_x = 5;  // 向量x
+	int32 is_re_search_skill_target_on_bullet_create = 6;  // 每次创建飞弹重新选择目标
+	repeated int32 always_hit_abilitys = 7;  // 持续命中效果列表
+	int32 bullet_num = 8;  // 飞弹数量
+	int32 bullet_trajectory = 9;  // 飞弹轨迹
+	float bullet_size = 10;  // 飞弹大小
+	float bullet_size_y = 11;  // 飞弹大小Y
+	int32 bullet_hit_cout_max = 12;  // 命中次数上限
+	int32 speed_multi_factor_func = 13;  // 速度倍率公式
+	int32 is_trigger_check = 14;  // 是否进行进入触发检测
+	bool unit_only_trigger_once = 15;  // 每个单位进入触发只执行一次
+	repeated int32 trigger_hit_ability = 16;  // 进出触发命中效果列表
+	int32 camp = 17;  // 阵营
+	int32 hit_count_uplimit_per_one = 18;  // 单个目标命中次数上限
+	int32 only_view = 19;  // 纯表现层弹幕
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt25]
+message CFightAbilityExt25
+{
+	int32 bullet_num = 1;  // 飞弹数量
+	int32 bullet_trajectory = 2;  // 飞弹轨迹
+	float bullet_size = 3;  // 飞弹大小
+	float bullet_size_y = 4;  // 飞弹大小Y
+	int32 bullet_hit_cout_max = 5;  // 命中次数上限
+	int32 is_track_target = 6;  // 是否持续追踪目标
+	int32 bullet_dmg_tri_inter = 7;  // 飞弹触发间隔
+	int32 is_re_search_skill_target_on_bullet_create = 8;  // 每次创建飞弹重新选择目标
+	repeated int32 always_hit_abilitys = 9;  // 持续命中效果列表
+	repeated int32 track_hit_abilitys = 10;  // 追踪目标命中效果列表
+	int32 ext_bullet_track_hit_abilitys = 11;  // 额外飞弹命中追踪目标效果
+	repeated int32 on_ground_hit_abilitys = 12;  // 落地命中效果列表
+	float distance = 13;  // 距离
+	int32 is_trigger_check = 14;  // 是否进行进入触发检测
+	bool unit_only_trigger_once = 15;  // 每个单位进入触发只执行一次
+	repeated int32 trigger_hit_ability = 16;  // 进出触发命中效果列表
+	float vec_x = 17;  // 向量x
+	float vec_y = 18;  // 向量y
+	int32 camp = 19;  // 阵营
+	int32 speed_multi_factor_func = 20;  // 速度倍率公式
+	int32 hit_count_uplimit_per_one = 21;  // 单个目标命中次数上限
+	float start_offset_dis = 22;  // 起点偏移距离
+	int32 only_view = 23;  // 纯表现层弹幕
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt27]
+message CFightAbilityExt27
+{
+	int32 alert_range_dir_x = 1;  // 朝向x
+	int32 alert_range_type = 2;  // 预警区域形状
+	int32 alert_range_radius = 3;  // 半径
+	int32 alert_range_height = 4;  // 长
+	int32 alert_range_dir_y = 5;  // 朝向y
+	int32 alert_range_width = 6;  // 宽
+	int32 alert_range_diffuse_time = 7;  // 扩散时长
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt29]
+message CFightAbilityExt29
+{
+	int32 alert_range_type = 1;  // 预警区域形状
+	int32 alert_range_radius = 2;  // 半径
+	repeated int32 pos_x_offset_target_forward_based = 3;  // 基于目标点朝向的X偏移数组
+	repeated int32 pos_y_offset_target_forward_based = 4;  // 基于目标点朝向的Y偏移数组
+	int32 alert_range_diffuse_time = 5;  // 扩散时长
+	repeated int32 angle_offset_forward_based = 6;  // 基于目标点朝向的角度偏移数组
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt30]
+message CFightAbilityExt30
+{
+	int32 num = 1;  // 数量
+	int32 num_func = 2;  // 数量_公式
+	int32 unit_typecode = 3;  // 单位类型
+	float range = 4;  // 范围
+	int32 delay = 5;  // 延迟
+	int32 dur_in_start_open = 6;  // 出场状态持续时间
+	int32 cue_tid = 7;  // 效果表现
+	int32 camp = 8;  // 阵营
+	int32 target_search_delay = 9;  // 初始索敌延迟
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt31]
+message CFightAbilityExt31
+{
+	int32 camp = 1;  // 阵营
+	int32 area_type = 2;  // 区域类型
+	float range = 3;  // 范围
+	float range_y = 4;  // 范围Y
+	float area_dir_x = 5;  // 区域朝向x
+	float area_dir_y = 6;  // 区域朝向y
+	float angle = 7;  // 张角
+	int32 dur = 8;  // 持续
+	int32 act_times = 9;  // 激活次数
+	repeated int32 ability_hit = 10;  // 命中效果
+	float vec_x = 11;  // 向量x
+	float vec_y = 12;  // 向量y
+	int32 area_follow_caster = 13;  // 区域跟随施法者
+	int32 delay = 14;  // 延迟
+	int32 inter = 15;  // 间隔
+	float distance = 16;  // 距离
+	int32 area_start_thing = 17;  // 区域开始物件特效
+	int32 area_auto_forward_target = 18;  // 区域自动转向目标
+	int32 area_start_thing_life_independent = 19;  // 开始特效生命周期不受区域影响
+	int32 hit_count_uplimit_per_one = 20;  // 单个目标命中次数上限
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt32]
+message CFightAbilityExt32
+{
+	int32 camp = 1;  // 阵营
+	int32 area_type = 2;  // 区域类型
+	float range = 3;  // 范围
+	float range_y = 4;  // 范围Y
+	float area_dir_x = 5;  // 区域朝向x
+	float area_dir_y = 6;  // 区域朝向y
+	float angle = 7;  // 张角
+	int32 dur = 8;  // 持续
+	int32 act_times = 9;  // 激活次数
+	repeated int32 ability_hit = 10;  // 命中效果
+	float vec_x = 11;  // 向量x
+	float vec_y = 12;  // 向量y
+	int32 area_follow_caster = 13;  // 区域跟随施法者
+	int32 delay = 14;  // 延迟
+	int32 inter = 15;  // 间隔
+	float distance = 16;  // 距离
+	int32 area_start_thing = 17;  // 区域开始物件特效
+	int32 area_auto_forward_target = 18;  // 区域自动转向目标
+	int32 is_area_use_forward_of_caster = 19;  // 区域朝向与施法者一致
+	int32 area_start_thing_life_independent = 20;  // 开始特效生命周期不受区域影响
+	int32 hit_count_uplimit_per_one = 21;  // 单个目标命中次数上限
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt34]
+message CFightAbilityExt34
+{
+	repeated int32 prop_tag_array = 1;  // 标签数组
+	int32 prop_tag_lifetime = 2;  // 标签生命周期
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt35]
+message CFightAbilityExt35
+{
+	repeated int32 prop_tag_array = 1;  // 标签数组
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt36]
+message CFightAbilityExt36
+{
+	repeated int32 track_hit_abilitys = 1;  // 追踪目标命中效果列表
+	int32 ext_bullet_track_hit_abilitys = 2;  // 额外飞弹命中追踪目标效果
+	repeated int32 on_ground_hit_abilitys = 3;  // 落地命中效果列表
+	int32 is_track_target = 4;  // 是否持续追踪目标
+	repeated int32 always_hit_abilitys = 5;  // 持续命中效果列表
+	int32 bullet_dmg_tri_inter = 6;  // 飞弹触发间隔
+	float vec_x = 7;  // 向量x
+	float vec_y = 8;  // 向量y
+	int32 bullet_num = 9;  // 飞弹数量
+	int32 bullet_trajectory = 10;  // 飞弹轨迹
+	float bullet_size = 11;  // 飞弹大小
+	float bullet_size_y = 12;  // 飞弹大小Y
+	int32 bullet_hit_cout_max = 13;  // 命中次数上限
+	int32 speed_multi_factor_func = 14;  // 速度倍率公式
+	int32 hit_count_uplimit_per_one = 15;  // 单个目标命中次数上限
+	int32 only_view = 16;  // 纯表现层弹幕
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt37]
+message CFightAbilityExt37
+{
+	int32 buff_ori = 1;  // 原Buff
+	int32 buff_new = 2;  // 新Buff
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt38]
+message CFightAbilityExt38
+{
+	bool is_as_atker = 1;  // 是否作为攻击方修正
+	int32 condition_func = 2;  // 条件
+	int32 adjust_dmg_rate_func = 3;  // 最终伤害系数改变
+	int32 adjust_skill_rate_func = 4;  // 技能系数改变
+	bool is_set_crit_rate = 5;  // 是否设置爆率
+	float set_crit_rate = 6;  // 设置爆率
+	int32 cirt_dmg_rate_add_func = 7;  // 修正暴击伤害倍率
+	int32 add_crit_rate_func = 8;  // 增加爆率
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt39]
+message CFightAbilityExt39
+{
+	bool is_as_caster = 1;  // 是否作为治疗方修正
+	int32 condition_func = 2;  // 条件
+	int32 adjust_val_func = 3;  // 最终治疗系数改变
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt40]
+message CFightAbilityExt40
+{
+	int32 hp_percent_func = 1;  // 血量百分比
+	repeated int32 buff_lst = 2;  // 复苏添加buff列表
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt41]
+message CFightAbilityExt41
+{
+	int32 hp_percent_reduce_func = 1;  // 扣血系数公式
+	int32 hpx_up_rate_func = 2;  // 添加生命系数
+	int32 val_uplimit_per_atk = 3;  // 扣血上限系数
+	bool is_keep_hp_percent = 4;  // 是否保持血量百分比
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt42]
+message CFightAbilityExt42
+{
+	int32 buff = 1;  // buff效果
+	int32 buff_tag = 2;  // 标签
+	int32 buff_tri_point = 3;  // Buff触发点
+	bool tri_all = 4;  // 触发所有buff
+	bool is_remove_buff = 5;  // 移除buff
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt43]
+message CFightAbilityExt43
+{
+	int32 new_skill = 1;  // 新技能
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt44]
+message CFightAbilityExt44
+{
+	int32 new_skill = 1;  // 新技能
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt45]
+message CFightAbilityExt45
+{
+	int32 val_func = 1;  // 值_公式
+	bool is_no_to_dead = 2;  // 是否不会致死
+	bool is_ignore_shield = 3;  // 是否无视护盾
+	bool is_ignore_unhurtable = 4;  // 是否无视免疫
+	bool is_ignore_dmg_share = 5;  // 是否不触发伤害分摊
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt46]
+message CFightAbilityExt46
+{
+	int32 buff = 1;  // buff效果
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt47]
+message CFightAbilityExt47
+{
+	int32 buff_get_func = 1;  // 特定buff_公式
+	int32 buff = 2;  // buff效果
+	int32 buff_layer = 3;  // 层数
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt49]
+message CFightAbilityExt49
+{
+	repeated int32 exec_abilitys = 1;  // 效果列表
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt50]
+message CFightAbilityExt50
+{
+	repeated int32 exec_abilitys = 1;  // 效果列表
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt51]
+message CFightAbilityExt51
+{
+	repeated int32 exec_abilitys = 1;  // 效果列表
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt52]
+message CFightAbilityExt52
+{
+	int32 dur = 1;  // 持续
+	float hit_radius = 2;  // 碰撞半径
+	repeated int32 always_hit_abilitys = 3;  // 持续命中效果列表
+	repeated int32 on_ground_hit_abilitys = 4;  // 落地命中效果列表
+	float min_distance = 5;  // 最小距离
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt53]
+message CFightAbilityExt53
+{
+	float distance = 1;  // 距离
+	float dis_from_caster = 2;  // 距施法者最大距离
+	int32 reverse = 3;  // 反向
+	int32 dur = 4;  // 持续
+	int32 speed = 5;  // 速度
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt54]
+message CFightAbilityExt54
+{
+	int32 skill_tid = 1;  // 技能
+	int32 count_to_cast = 2;  // 释放次数
+	float ias_up = 3;  // 提升攻速
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt55]
+message CFightAbilityExt55
+{
+	float val_float = 1;  // 值_小数
+	repeated float val_float_arr = 2;  // 值_小数_数组
+	int32 val_func = 3;  // 值_公式
+	int32 val_func_arr = 4;  // 值_公式_数组
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt56]
+message CFightAbilityExt56
+{
+	repeated int32 exec_abilitys = 1;  // 效果列表
+	int32 inter = 2;  // 间隔
+	int32 apply_count = 3;  // 应用次数
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt57]
+message CFightAbilityExt57
+{
+	float val_float = 1;  // 值_小数
+	int32 val_func = 2;  // 值_公式
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt58]
+message CFightAbilityExt58
+{
+	int32 buff_tag = 1;  // 标签
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt59]
+message CFightAbilityExt59
+{
+	bool is_self_is_sharer = 1;  // 替效果目标承担伤害
+	bool is_only_once = 2;  // 仅生效单次
+	int32 dmg_rate_ori_func = 3;  // 源受伤单位受伤比例_公式
+	int32 dmg_rate_target_func = 4;  // 分摊者受伤比例_公式
+	bool is_cal_share_rate_at_first = 5;  // 是否初始固定分摊比例
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt60]
+message CFightAbilityExt60
+{
+	int32 val_func = 1;  // 值_公式
+	bool is_no_to_dead = 2;  // 是否不会致死
+	bool is_ignore_shield = 3;  // 是否无视护盾
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt61]
+message CFightAbilityExt61
+{
+	int32 dmg_rate_ori_func = 1;  // 源受伤单位受伤比例_公式
+	int32 dmg_rate_target_func = 2;  // 分摊者受伤比例_公式
+	bool is_only_once = 3;  // 仅生效单次
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt62]
+message CFightAbilityExt62
+{
+	int32 prop_type = 1;  // 属性
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt64]
+message CFightAbilityExt64
+{
+	int32 condition_func = 1;  // 条件
+	float set_hp_modify_rate = 2;  // 血量改变倍率设置为
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt65]
+message CFightAbilityExt65
+{
+	int32 camp = 1;  // 阵营
+	int32 buff_tag = 2;  // 标签
+	int32 delay = 3;  // 延迟
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt67]
+message CFightAbilityExt67
+{
+	int32 skill_tid = 1;  // 技能
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt68]
+message CFightAbilityExt68
+{
+	int32 buff = 1;  // buff效果
+	int32 buff_tri_point = 2;  // Buff触发点
+	bool is_add_to_effect_on_active = 3;  // 添加到生效效果
+	bool is_add_to_layer_effect = 4;  // 添加到层数生效效果
+	repeated int32 exec_abilitys = 5;  // 效果列表
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt69]
+message CFightAbilityExt69
+{
+	int32 ability_data_tid = 1;  // 效果数据
+	int32 ability_data_key_tid = 2;  // 字段
+	int32 redirect_data_tid = 3;  // 重定向效果数据
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt70]
+message CFightAbilityExt70
+{
+	repeated int32 exec_abilitys = 1;  // 效果列表
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt71]
+message CFightAbilityExt71
+{
+	repeated int32 exec_abilitys = 1;  // 效果列表
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt72]
+message CFightAbilityExt72
+{
+	bool is_only_remove_last = 1;  // 仅驱散最新添加debuff
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt73]
+message CFightAbilityExt73
+{
+	int32 idx_func = 1;  // 序号函数
+	repeated int32 exec_abilitys = 2;  // 效果列表
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt74]
+message CFightAbilityExt74
+{
+	repeated int32 exec_abilitys = 1;  // 效果列表
+	int32 val_func = 2;  // 值_公式
+	bool is_research_target = 3;  // 重新选择目标
+	bool is_lst_circle = 4;  // 是否列表循环
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt75]
+message CFightAbilityExt75
+{
+	int32 ability_seq_tid = 1;  // 效果序列
+	bool is_lock_target = 2;  // 锁定效果目标
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt76]
+message CFightAbilityExt76
+{
+	int32 hp_absorb_func = 1;  // 生命吸收值公式
+	int32 rate_to_shield_func = 2;  // 护盾值转换比例吸收公式
+	int32 max_hp_absorb_func = 3;  // 吸收上限公式
+	int32 buff = 4;  // buff效果
+	int32 ability_type = 5;  // 效果类型
+	int32 buff_duration_func = 6;  // buff时长_公式
+	int32 buff_level_func = 7;  // buff展示等级_公式
+	bool is_add_val_to_buff_exists = 8;  // 已有buff累加
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt77]
+message CFightAbilityExt77
+{
+	int32 dur = 1;  // 持续
+	float distance = 2;  // 距离
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt78]
+message CFightAbilityExt78
+{
+	int32 dur = 1;  // 持续
+	int32 dur_func = 2;  // 持续时间公式
+	float distance = 3;  // 距离
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt79]
+message CFightAbilityExt79
+{
+	repeated int32 exec_abilitys = 1;  // 效果列表
+	int32 val_func = 2;  // 值_公式
+	int32 inter = 3;  // 间隔
+	bool is_research_target = 4;  // 重新选择目标
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt80]
+message CFightAbilityExt80
+{
+	int32 delay = 1;  // 延迟
+	int32 ability = 2;  // 效果
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt81]
+message CFightAbilityExt81
+{
+	int32 ability_ori = 1;  // 原效果
+	int32 ability_new = 2;  // 新效果
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt84]
+message CFightAbilityExt84
+{
+	int32 skill_tid = 1;  // 技能
+	int32 tri_point = 2;  // 触发点
+	repeated int32 exec_abilitys = 3;  // 效果列表
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt85]
+message CFightAbilityExt85
+{
+	int32 target_ability_to_add_ex = 1;  // 修正效果
+	repeated int32 always_hit_abilitys = 2;  // 持续命中效果列表
+	repeated int32 track_hit_abilitys = 3;  // 追踪目标命中效果列表
+	repeated int32 trigger_hit_ability = 4;  // 进出触发命中效果列表
+	repeated int32 on_ground_hit_abilitys = 5;  // 落地命中效果列表
+	repeated int32 tri_ablitys = 6;  // 触发执行效果
+	repeated int32 ability_hit = 7;  // 命中效果
+	int32 keep_ability_unique = 8;  // 保证效果唯一
+	repeated int32 exec_abilitys = 9;  // 效果列表
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt86]
+message CFightAbilityExt86
+{
+	int32 target_ability_to_add_ex = 1;  // 修正效果
+	repeated int32 always_hit_abilitys = 2;  // 持续命中效果列表
+	repeated int32 track_hit_abilitys = 3;  // 追踪目标命中效果列表
+	repeated int32 trigger_hit_ability = 4;  // 进出触发命中效果列表
+	repeated int32 on_ground_hit_abilitys = 5;  // 落地命中效果列表
+	repeated int32 tri_ablitys = 6;  // 触发执行效果
+	repeated int32 ability_hit = 7;  // 命中效果
+	int32 keep_ability_unique = 8;  // 保证效果唯一
+	repeated int32 exec_abilitys = 9;  // 效果列表
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt87]
+message CFightAbilityExt87
+{
+	repeated int32 buffs = 1;  // 光环buff列表
+	int32 hale_create_area = 2;  // 区域创建效果
+	int32 camp = 3;  // 阵营
+	int32 target_search = 4;  // 目标选择
+	int32 unit_filter_func = 5;  // 单位过滤
+	bool is_xs_enable = 6;  // 允许影响修士
+	int32 buff_level_func = 7;  // buff展示等级_公式
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt88]
+message CFightAbilityExt88
+{
+	repeated int32 buffs = 1;  // 光环buff列表
+	int32 camp = 2;  // 阵营
+	float range = 3;  // 范围
+	int32 dur_func = 4;  // 持续时间公式
+	int32 area_end_thing = 5;  // 区域结束物件特效
+	int32 area_start_thing_life_independent = 6;  // 开始特效生命周期不受区域影响
+	int32 area_start_thing = 7;  // 区域开始物件特效
+	int32 unit_filter_func = 8;  // 单位过滤
+	bool lock_target = 9;  // 锁定目标
+	int32 cache_to_prop = 10;  // 缓存到属性
+	int32 buff_level_func = 11;  // buff展示等级_公式
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt89]
+message CFightAbilityExt89
+{
+	int32 uid_func = 1;  // 唯一标识
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt92]
+message CFightAbilityExt92
+{
+	float target_hp_percent = 1;  // 牺牲目标生命百分比
+	float self_recover_percent = 2;  // 自身恢复百分比
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt93]
+message CFightAbilityExt93
+{
+	int32 count_to_cast = 1;  // 释放次数
+	int32 ability_to_charge = 2;  // 冲刺效果
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt94]
+message CFightAbilityExt94
+{
+	int32 count_func = 1;  // 个数公式
+	float offset = 2;  // 偏移
+	int32 fight_point_group = 3;  // 战斗坐标组
+	repeated int32 arr_area_start_thing = 4;  // 区域开始物件特效数组
+	float area_create_start_inter = 5;  // 区域创建起始间隔
+	float area_create_inter = 6;  // 区域创建间隔
+	int32 camp = 7;  // 阵营
+	float range = 8;  // 范围
+	int32 dur = 9;  // 持续
+	repeated int32 ability_hit = 10;  // 命中效果
+	int32 delay = 11;  // 延迟
+	int32 inter = 12;  // 间隔
+	int32 area_start_thing_life_independent = 13;  // 开始特效生命周期不受区域影响
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt95]
+message CFightAbilityExt95
+{
+	int32 prop_type = 1;  // 属性
+	bool is_no_to_dead = 2;  // 是否不会致死
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt96]
+message CFightAbilityExt96
+{
+	int32 point_offset_func = 1;  // 目标点偏移函数
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt98]
+message CFightAbilityExt98
+{
+	int32 dur = 1;  // 持续
+}
+
+//表格[C战斗效果表]的Ext字段组[CFightAbilityExt99]
+message CFightAbilityExt99
+{
+	int32 skill_tid = 1;  // 技能
+}
+
+//表格[C战斗函数处理器表]的Ext字段组[CFightProcerExt6]
+message CFightProcerExt6
+{
+	int32 point_group = 1;  // 坐标组
+}
+
+//表格[C战斗函数处理器表]的Ext字段组[CFightProcerExt7]
+message CFightProcerExt7
+{
+	int32 scene_point = 1;  // 场景坐标
+}
+
+//表格[C战斗函数处理器表]的Ext字段组[CFightProcerExt11]
+message CFightProcerExt11
+{
+	int32 camp = 1;  // 阵营
+}
+
+//表格[C战斗函数处理器表]的Ext字段组[CFightProcerExt19]
+message CFightProcerExt19
+{
+	bool exclude_self = 1;  // 是否排除自身
+}
+
+//表格[C战斗函数处理器表]的Ext字段组[CFightProcerExt20]
+message CFightProcerExt20
+{
+	int32 prop_key = 1;  // 属性
+	int32 reduce_weight = 2;  // 降低权重
+}
+
+//表格[C战斗函数处理器表]的Ext字段组[CFightProcerExt21]
+message CFightProcerExt21
+{
+	int32 reduce_weight = 1;  // 降低权重
+}
+
+//表格[C战斗函数处理器表]的Ext字段组[CFightProcerExt22]
+message CFightProcerExt22
+{
+	int32 reduce_weight = 1;  // 降低权重
+}
+
+//表格[C战斗函数处理器表]的Ext字段组[CFightProcerExt23]
+message CFightProcerExt23
+{
+	bool exclude_self = 1;  // 是否排除自身
+}
+
+//表格[C战斗函数处理器表]的Ext字段组[CFightProcerExt25]
+message CFightProcerExt25
+{
+	bool exclude_self = 1;  // 是否排除自身
+}
+
+//表格[C战斗函数处理器表]的Ext字段组[CFightProcerExt27]
+message CFightProcerExt27
+{
+	bool keep_unique = 1;  // 保持唯一
+	bool always_enough = 2;  // 总随机到足够数量
+}
+
+//表格[C战斗函数处理器表]的Ext字段组[CFightProcerExt28]
+message CFightProcerExt28
+{
+	bool keep_unique = 1;  // 保持唯一
+	bool always_enough = 2;  // 总随机到足够数量
+	bool exclude_self = 3;  // 是否排除自身
+}
+
+//表格[C战斗函数处理器表]的Ext字段组[CFightProcerExt30]
+message CFightProcerExt30
+{
+	int32 top_n = 1;  // 前几名
+	bool exclude_self = 2;  // 是否排除自身
+}
+
+//表格[C战斗函数处理器表]的Ext字段组[CFightProcerExt31]
+message CFightProcerExt31
+{
+	int32 top_n = 1;  // 前几名
+}
+
+//表格[C战斗函数处理器表]的Ext字段组[CFightProcerExt32]
+message CFightProcerExt32
+{
+	int32 top_n = 1;  // 前几名
+}
+
+//表格[C战斗函数处理器表]的Ext字段组[CFightProcerExt35]
+message CFightProcerExt35
+{
+	bool is_pri_boss = 1;  // 优先Boss
+}
+
+//表格[C战斗函数处理器表]的Ext字段组[CFightProcerExt38]
+message CFightProcerExt38
+{
+	int32 radis = 1;  // 半径
+}
+
+//表格[C战斗函数处理器表]的Ext字段组[CFightProcerExt39]
+message CFightProcerExt39
+{
+	bool exclude_self = 1;  // 是否排除自身
+}
+
+//表格[C战斗函数处理器表]的Ext字段组[CFightProcerExt42]
+message CFightProcerExt42
+{
+	int32 point_group = 1;  // 坐标组
+}
+
+//表格[C战斗函数处理器表]的Ext字段组[CFightProcerExt45]
+message CFightProcerExt45
+{
+	float val_x = 1;  // x
+	float val_y = 2;  // y
+}
+
+//表格[C战斗函数处理器表]的Ext字段组[CFightProcerExt46]
+message CFightProcerExt46
+{
+	int32 random_ally = 1;  // 随机友方数量
+}
+
+//表格[C战斗函数处理器表]的Ext字段组[CFightProcerExt47]
+message CFightProcerExt47
+{
+	int32 buff = 1;  // Buff类型
+}
+
+//表格[C战斗函数处理器表]的Ext字段组[CFightProcerExt58]
+message CFightProcerExt58
+{
+	float val_x = 1;  // x
+	float val_y = 2;  // y
+}
+
+//表格[C战斗函数处理器表]的Ext字段组[CFightProcerExt62]
+message CFightProcerExt62
+{
+	float range = 1;  // 范围
+}
+
+//表格[C战斗函数处理器表]的Ext字段组[CFightProcerExt63]
+message CFightProcerExt63
+{
+	int32 camp = 1;  // 阵营
+	int32 tag = 2;  // 标签
+}
+
+//表格[C战斗函数处理器表]的Ext字段组[CFightProcerExt65]
+message CFightProcerExt65
+{
+	int32 tag = 1;  // 标签
+}
+
+//表格[C战斗函数处理器表]的Ext字段组[CFightProcerExt66]
+message CFightProcerExt66
+{
+	int32 top_n = 1;  // 前几名
+}
+
+//表格[C战斗函数处理器表]的Ext字段组[CFightProcerExt67]
+message CFightProcerExt67
+{
+	int32 top_n = 1;  // 前几名
+}
+
+//表格[C战斗函数处理器表]的Ext字段组[CFightProcerExt68]
+message CFightProcerExt68
+{
+	float val_x = 1;  // x
+	float val_y = 2;  // y
+}
+
+//表格[C战斗函数处理器表]的Ext字段组[CFightProcerExt70]
+message CFightProcerExt70
+{
+	float mp_percentage = 1;  // 能量小于
+}
+
+//表格[C战斗函数处理器表]的Ext字段组[CFightProcerExt71]
+message CFightProcerExt71
+{
+	float val_x = 1;  // x
+	float val_y = 2;  // y
+}
+
+//表格[C战斗函数处理器表]的Ext字段组[CFightProcerExt73]
+message CFightProcerExt73
+{
+	int32 buff = 1;  // Buff类型
+}
+
+//表格[C战斗函数处理器表]的Ext字段组[CFightProcerExt74]
+message CFightProcerExt74
+{
+	int32 buff = 1;  // Buff类型
+	bool exclude_self = 2;  // 是否排除自身
+}
+
+//表格[C战斗函数处理器表]的Ext字段组[CFightProcerExt76]
+message CFightProcerExt76
+{
+	int32 tag = 1;  // 标签
+	bool exclude_self = 2;  // 是否排除自身
+}
+
+//表格[C战斗函数处理器表]的Ext字段组[CFightProcerExt79]
+message CFightProcerExt79
+{
+	int32 prop_key = 1;  // 属性
+}
+
+//表格[C战斗函数处理器表]的Ext字段组[CFightProcerExt81]
+message CFightProcerExt81
+{
+	float odds = 1;  // 概率
+}
+
+//表格[C战斗函数处理器表]的Ext字段组[CFightProcerExt83]
+message CFightProcerExt83
+{
+	bool is_pri_boss = 1;  // 优先Boss
+}
+
+//表格[C战斗函数处理器表]的Ext字段组[CFightProcerExt84]
+message CFightProcerExt84
+{
+	bool exclude_self = 1;  // 是否排除自身
+}
+
+//表格[C战斗函数处理器表]的Ext字段组[CFightProcerExt88]
+message CFightProcerExt88
+{
+	bool exclude_self = 1;  // 是否排除自身
+}
+
+//表格[C战斗函数处理器表]的Ext字段组[CFightProcerExt94]
+message CFightProcerExt94
+{
+	int32 prop_key = 1;  // 属性
+	int32 int_val = 2;  // 值
+}
+
+//表格[C战斗函数处理器表]的Ext字段组[CFightProcerExt95]
+message CFightProcerExt95
+{
+	int32 prop_key = 1;  // 属性
+	int32 int_val = 2;  // 值
+}
+
+//表格[C战斗函数处理器表]的Ext字段组[CFightProcerExt98]
+message CFightProcerExt98
+{
+	int32 tag = 1;  // 标签
+}
+
+//表格[C战斗函数处理器表]的Ext字段组[CFightProcerExt99]
+message CFightProcerExt99
+{
+	int32 buff = 1;  // Buff类型
+}
+
+//表格[C战斗函数处理器表]的Ext字段组[CFightProcerExt100]
+message CFightProcerExt100
+{
+	int32 tag = 1;  // 标签
+}
+
+//表格[C战斗函数处理器表]的Ext字段组[CFightProcerExt101]
+message CFightProcerExt101
+{
+	int32 tag = 1;  // 标签
+	int32 int_val = 2;  // 值
+}
+
+//表格[C战斗函数处理器表]的Ext字段组[CFightProcerExt102]
+message CFightProcerExt102
+{
+	int32 ability_tid = 1;  // 效果TID
+}
+
+//表格[C战斗函数处理器表]的Ext字段组[CFightProcerExt103]
+message CFightProcerExt103
+{
+	int32 int_val = 1;  // 值
+}
+
+//表格[C战斗函数处理器表]的Ext字段组[CFightProcerExt104]
+message CFightProcerExt104
+{
+	int32 buff = 1;  // Buff类型
+}
+
+//表格[C战斗函数处理器表]的Ext字段组[CFightProcerExt105]
+message CFightProcerExt105
+{
+	int32 buff = 1;  // Buff类型
+}
+
+//表格[C战斗函数处理器表]的Ext字段组[CFightProcerExt108]
+message CFightProcerExt108
+{
+	int32 talk_tid = 1;  // 剧情对话Tid
+	float auto_click_time = 2;  // 自动点击时间
+}
+
+//表格[C战斗函数处理器表]的Ext字段组[CFightProcerExt110]
+message CFightProcerExt110
+{
+	string go_mist_name = 1;  // 迷雾物件名
+}
+
+//表格[C战斗函数处理器表]的Ext字段组[CFightProcerExt111]
+message CFightProcerExt111
+{
+	int32 unit_inst = 1;  // 复活石实例单位
+}
+
+//表格[C战斗技能行为表]的Ext字段组[CFightSkillBehavExt]
+message CFightSkillBehavExt
+{
+	float proj_speed = 1;  // 投射物速度
+}
+
+//表格[C战斗表现表]的Ext字段组[CFightCueExt1]
+message CFightCueExt1
+{
+	int32 motion = 1;  // 动作名
+}
+
+//表格[C战斗表现表]的Ext字段组[CFightCueExt2]
+message CFightCueExt2
+{
+	int32 thing_effect = 1;  // 物件特效配置
+	int32 eff_ref_start_pos = 2;  // 特效参考起始位置
+	int32 eff_ref_end_pos = 3;  // 特效参考结束位置
+	int32 eff_dir = 4;  // 特效朝向
+	int32 eff_anim = 5;  // 特效动画
+	string curve_asset = 6;  // 曲线动画
+	int32 effect_die = 7;  // 飞弹死亡特效
+	int32 fix_time = 8;  // 固定时间
+	float fix_speed = 9;  // 固定速度
+	int32 keep_time = 10;  // 持续时间
+	bool life_ref_unit = 11;  // 生命周期参照单位存活
+	int32 range_shape = 12;  // 范围形状
+	float shape_height = 13;  // 形状高
+	float shape_width = 14;  // 形状宽
+	int32 interval_ms = 15;  // 间隔毫秒
+	int32 sum_count = 16;  // 总数量
+	int32 random_delay_ms = 17;  // 随机延迟
+	int32 line_effect = 18;  // 连线特效配置
+	int32 point_effect = 19;  // 端点特效配置
+	int32 follow_unit = 20;  // 是否跟随单位
+	string start_bone_name = 21;  // 起点骨骼名称
+	string end_bone_name = 22;  // 终点骨骼名称
+	bool target_link_target = 23;  // 目标连接目标
+	float offset_caster_x = 24;  // 起点偏移目标对象_x
+	float offset_caster_y = 25;  // 起点偏移目标对象_y
+}
+
+//表格[C战斗表现表]的Ext字段组[CFightCueExt4]
+message CFightCueExt4
+{
+	float duration = 1;  // 时长
+	float amplitude = 2;  // 震动强度
+	float frequency = 3;  // 震动频率
+	bool is_ignore_time_scale = 4;  // 忽略时停
+}
+
+//表格[C战斗表现表]的Ext字段组[CFightCueExt6]
+message CFightCueExt6
+{
+	int32 anim = 1;  // 动画
+	int32 anim_duration = 2;  // 动画时长
+	int32 anim_target_pos = 3;  // 目标位置
+}
+
+//表格[C战斗表现表]的Ext字段组[CFightCueExt7]
+message CFightCueExt7
+{
+	repeated int32 children = 1;  // 子节点
+}
+
+//表格[C战斗表现表]的Ext字段组[CFightCueExt8]
+message CFightCueExt8
+{
+	int32 fix_time = 1;  // 固定时间
+}
+
+//表格[C战斗表现表]的Ext字段组[CFightCueExt9]
+message CFightCueExt9
+{
+	int32 fix_time = 1;  // 固定时间
+	bool keep_target_highlight = 2;  // 保持目标高亮
+	int32 brust_effect = 3;  // 爆点特效
+	int32 delay_time = 4;  // 延迟时间
+	int32 spline_start_time_in_time_stop = 5;  // 时停中弹幕起始延迟时间
+	bool delay_ignore_pre = 6;  // 延迟无视前摇
+	int32 highlight_all_unit_of_ref_camp = 7;  // 高亮相对阵营所有单位
+	int32 logic_resume_delay = 8;  // 逻辑运行恢复延迟时间
+	bool disable_logic_pause = 9;  // 禁用暂停逻辑层
+}
+
+//表格[C战斗表现表]的Ext字段组[CFightCueExt10]
+message CFightCueExt10
+{
+	int32 fix_time = 1;  // 固定时间
+}
+
+//表格[C战斗表现表]的Ext字段组[CFightCueExt12]
+message CFightCueExt12
+{
+	float amp = 1;  // 幅度
+	int32 fix_time = 2;  // 固定时间
+	int32 ifreq = 3;  // 频率
+	bool is_ignore_time_scale = 4;  // 忽略时停
+}
+
+//表格[C战斗表现表]的Ext字段组[CFightCueExt14]
+message CFightCueExt14
+{
+	int32 audio_cue = 1;  // 音频配置
+}
+
+//表格[C战斗表现表]的Ext字段组[CFightCueExt15]
+message CFightCueExt15
+{
+	int32 motion = 1;  // 动作名
+	int32 thing_effect = 2;  // 物件特效配置
+	bool freeze_eff_start_frame = 3;  // 冻结物件特效首帧
+	bool cancel_eff_freeze = 4;  // 取消冻结物件特效首帧
+}
+
+//表格[C战斗表现表]的Ext字段组[CFightCueExt16]
+message CFightCueExt16
+{
+	int32 sb_code = 1;  // 神兵
+	float pos_x = 2;  // 位置X
+	float pos_y = 3;  // 位置Y
+	float eur_z = 4;  // 旋转Z
+	float scale = 5;  // 缩放
+}
+
+//表格[C战斗表现表]的Ext字段组[CFightCueExt17]
+message CFightCueExt17
+{
+	int32 thing_effect = 1;  // 物件特效配置
+}
+
+//表格[C战斗表现表]的Ext字段组[CFightCueExt19]
+message CFightCueExt19
+{
+	int32 motion = 1;  // 动作名
+	string bone_ctl = 2;  // 控制骨骼名
+	string bone_aim = 3;  // 方向校准骨骼
+}

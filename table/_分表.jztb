@@ -1,0 +1,276 @@
+<?xml version="1.0" encoding="utf-8"?><?mso-application progid="Excel.Sheet"?><!--Simplify-->
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns:dt="uuid:C2F41010-65B3-11d1-A29F-00AA00C14882" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet" xmlns:html="http://www.w3.org/TR/REC-html40">
+<Styles>
+ <Style ss:ID="Default" ss:Name="Normal"><Alignment ss:Vertical="Center" ss:Horizontal="Center" ss:WrapText="0" /><Borders /><Font ss:FontName="微软雅黑" x:CharSet="134" ss:Size="10" ss:Color="#000000" /><Interior /><NumberFormat /><Protection /></Style>
+ <Style ss:ID="s1"><Alignment ss:Horizontal="Center" ss:Vertical="Top" ss:WrapText="1" /><Borders><Border ss:Position = "Bottom" ss:LineStyle="Continuous" ss:Weight="1" /><Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" /><Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" /><Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" /></Borders><Font ss:FontName="微软雅黑" x:CharSet="134" ss:Size="10" ss:Color="#A5A5A5" xmlns:x="urn:schemas-microsoft-com:office:spreadsheet" /></Style>
+ <Style ss:ID="s2"><Alignment ss:Horizontal="Center" ss:Vertical="Top" ss:WrapText="1" /><Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" /><Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" /><Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" /><Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" /></Borders><Font ss:FontName="微软雅黑" x:CharSet="134" ss:Size="10" ss:Color="#000000" xmlns:x="urn:schemas-microsoft-com:office:spreadsheet" /><Interior ss:Color="#FFFF00" ss:Pattern="Solid" /><NumberFormat /><Protection /></Style>
+ <Style ss:ID="s3"><Alignment ss:Horizontal="Center" ss:Vertical="Center" ss:WrapText="0" /><Font ss:FontName="微软雅黑" x:CharSet="134" ss:Size="10" ss:Color="#FF0000"/></Style>
+ <Style ss:ID="s4"><Alignment ss:Horizontal="Center" ss:Vertical="Center" ss:WrapText="0" /><Font ss:FontName="微软雅黑" x:CharSet="134" ss:Size="10" ss:Color="#000000"/><Interior ss:Color="#DAF2D0" ss:Pattern="Solid"/></Style>
+ <Style ss:ID="numstr"><NumberFormat ss:Format="@"/></Style>
+</Styles>
+
+<!--分表__1:表格开始-->
+<Worksheet ss:Name="分表__1"><Table x:FullColumns="1" ss:DefaultRowHeight="15" ss:DefaultColumnWidth="84" ss:StyleID="Default">
+
+ <!--列:tid--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:tick--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:count--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:vip_field--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:refresh_type--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:kill--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:must_wp--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:must_wp_num--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:must_wp--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:must_wp_num--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:main_list--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:main_num--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:range_num--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:range_num--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:effect_img--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:client_check--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+
+ <Row ss:StyleID="s1" ss:Height="33">
+  <Cell><Data ss:Type="String">tid&#10;C:Test&#10;E:test</Data></Cell>
+  <Cell><Data ss:Type="String">tick&#10;@name</Data></Cell>
+  <Cell><Data ss:Type="String">count&#10;@int</Data></Cell>
+  <Cell><Data ss:Type="String">vip_field&#10;@Atom</Data></Cell>
+  <Cell><Data ss:Type="String">refresh_type:E&#10;@enum&#10;每日:EVERYDAY:0&#10;每周:WEEKDAY:1</Data></Cell>
+  <Cell><Data ss:Type="String">kill&#10;@Origin</Data><Comment><Data>胡崇胤:&#10;不检查内容，原样输出</Data></Comment></Cell>
+  <Cell><Data ss:Type="String">must_wp&#10;@int{}</Data></Cell>
+  <Cell><Data ss:Type="String">must_wp_num&#10;@int{}</Data></Cell>
+  <Cell><Data ss:Type="String">must_wp</Data></Cell>
+  <Cell><Data ss:Type="String">must_wp_num</Data></Cell>
+  <Cell><Data ss:Type="String">main_list:E&#10;@int[]</Data></Cell>
+  <Cell><Data ss:Type="String">main_num&#10;@CountRange</Data></Cell>
+  <Cell><Data ss:Type="String">range_num&#10;@CountRange{}</Data></Cell>
+  <Cell><Data ss:Type="String">range_num</Data></Cell>
+  <Cell><Data ss:Type="String">effect_img:C&#10;@string</Data></Cell>
+  <Cell><Data ss:Type="String">client_check&#10;@bool</Data></Cell>
+ </Row>
+ <Row ss:StyleID="s2">
+  <!--tid--><Cell><Data ss:Type="String">编号</Data></Cell>
+  <!--tick--><Cell><Data ss:Type="String">表索引</Data></Cell>
+  <!--count--><Cell><Data ss:Type="String">次数</Data></Cell>
+  <!--vip_field--><Cell><Data ss:Type="String">vip字段</Data></Cell>
+  <!--refresh_type--><Cell><Data ss:Type="String">刷新类型</Data></Cell>
+  <!--kill--><Cell><Data ss:Type="String">击杀相关</Data></Cell>
+  <!--must_wp--><Cell><Data ss:Type="String">必得物品</Data></Cell>
+  <!--must_wp_num--><Cell><Data ss:Type="String">物品数量</Data></Cell>
+  <!--must_wp--><Cell><Data ss:Type="String">必得物品</Data></Cell>
+  <!--must_wp_num--><Cell><Data ss:Type="String">物品数量</Data></Cell>
+  <!--main_list--><Cell><Data ss:Type="String">主材料：对应合成表的职业对照装备表</Data></Cell>
+  <!--main_num--><Cell><Data ss:Type="String">主材料数量</Data></Cell>
+  <!--range_num--><Cell><Data ss:Type="String">材料数量</Data></Cell>
+  <!--range_num--><Cell><Data ss:Type="String">材料数量</Data></Cell>
+  <!--effect_img--><Cell><Data ss:Type="String">效果图片</Data></Cell>
+  <!--client_check--><Cell><Data ss:Type="String">条件检查</Data></Cell>
+ </Row>
+ <Row>
+  <!--tid--><Cell><Data ss:Type="Number">1</Data></Cell>
+  <!--tick--><Cell><Data ss:Type="String">样例1</Data></Cell>
+  <!--count--><Cell><Data ss:Type="Number">3</Data></Cell>
+  <!--vip_field--><Cell><Data ss:Type="String">buy_time</Data></Cell>
+  <!--refresh_type--><Cell><Data ss:Type="String">每日</Data></Cell>
+  <!--kill--><Cell><Data ss:Type="String">{{number,1},{sid,101}}</Data></Cell>
+  <!--must_wp--><Cell><Data ss:Type="Number">10010025</Data></Cell>
+  <!--must_wp_num--><Cell><Data ss:Type="Number">2</Data></Cell>
+  <!--must_wp--><Cell><Data ss:Type="Number">10000000</Data></Cell>
+  <!--must_wp_num--><Cell><Data ss:Type="Number">1</Data></Cell>
+  <!--main_list--><Cell><Data ss:Type="String">6002,6003,6004</Data></Cell>
+  <!--main_num--><Cell><Data ss:Type="String">2,3</Data></Cell>
+  <!--range_num--><Cell><Data ss:Type="String">1,3</Data></Cell>
+  <!--range_num--><Cell><Data ss:Type="Number">2</Data></Cell>
+  <!--effect_img--><Cell><Data ss:Type="String">mibao_wz_qijimibao2</Data></Cell>
+  <!--client_check--><Cell><Data ss:Type="String">是</Data></Cell>
+ </Row>
+ <Row>
+  <!--tid--><Cell><Data ss:Type="Number">2</Data></Cell>
+  <!--tick--><Cell><Data ss:Type="String">样例2</Data></Cell>
+  <!--count--><Cell><Data ss:Type="Number">1</Data></Cell>
+  <!--vip_field--><Cell/>
+  <!--refresh_type--><Cell><Data ss:Type="String">每周</Data></Cell>
+  <!--kill--><Cell><Data ss:Type="String">{1.2,3,omg,{1,2}}</Data></Cell>
+  <!--must_wp--><Cell><Data ss:Type="Number">10010000</Data></Cell>
+  <!--must_wp_num--><Cell><Data ss:Type="Number">2</Data></Cell>
+  <!--must_wp--><Cell><Data ss:Type="Number">10000001</Data></Cell>
+  <!--must_wp_num--><Cell><Data ss:Type="Number">1</Data></Cell>
+  <!--main_list--><Cell><Data ss:Type="String">7001,7005</Data></Cell>
+  <!--main_num--><Cell><Data ss:Type="Number">4</Data></Cell>
+  <!--range_num--><Cell><Data ss:Type="String">2,10</Data></Cell>
+  <!--range_num--><Cell><Data ss:Type="String">10,20</Data></Cell>
+  <!--effect_img--><Cell><Data ss:Type="String">mibao_wz_xinyunmibao2</Data></Cell>
+  <!--client_check--><Cell/>
+ </Row>
+</Table>
+<WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel"><Unsynced/><Selected/><FreezePanes/><FrozenNoSplit/>
+<SplitHorizontal>2</SplitHorizontal><TopRowBottomPane>2</TopRowBottomPane><SplitVertical>2</SplitVertical><LeftColumnRightPane>2</LeftColumnRightPane><ActivePane>0</ActivePane>
+<Panes><Pane><Number>3</Number></Pane><Pane><Number>1</Number></Pane><Pane><Number>2</Number></Pane><Pane><Number>0</Number></Pane></Panes>
+<ProtectObjects>False</ProtectObjects><ProtectScenarios>False</ProtectScenarios></WorksheetOptions>
+</Worksheet>
+<!--分表__1:表格结束-->
+
+<!--分表__2:表格开始-->
+<Worksheet ss:Name="分表__2"><Table x:FullColumns="1" ss:DefaultRowHeight="15" ss:DefaultColumnWidth="84" ss:StyleID="Default">
+
+ <!--列:tid--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:tick--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:count--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:vip_field--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:refresh_type--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:kill--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:must_wp--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:must_wp_num--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:must_wp--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:must_wp_num--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:main_list--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:main_num--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:range_num--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:range_num--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:effect_img--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:client_check--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+
+ <Row ss:StyleID="s1" ss:Height="33">
+  <Cell><Data ss:Type="String">tid&#10;C:Test&#10;E:test</Data></Cell>
+  <Cell><Data ss:Type="String">tick&#10;@name</Data></Cell>
+  <Cell><Data ss:Type="String">count&#10;@int</Data></Cell>
+  <Cell><Data ss:Type="String">vip_field&#10;@Atom</Data></Cell>
+  <Cell><Data ss:Type="String">refresh_type:E&#10;@enum&#10;每日:EVERYDAY:0&#10;每周:WEEKDAY:1</Data></Cell>
+  <Cell><Data ss:Type="String">kill&#10;@Origin</Data><Comment><Data>胡崇胤:&#10;不检查内容，原样输出</Data></Comment></Cell>
+  <Cell><Data ss:Type="String">must_wp&#10;@int{}</Data></Cell>
+  <Cell><Data ss:Type="String">must_wp_num&#10;@int{}</Data></Cell>
+  <Cell><Data ss:Type="String">must_wp</Data></Cell>
+  <Cell><Data ss:Type="String">must_wp_num</Data></Cell>
+  <Cell><Data ss:Type="String">main_list:E&#10;@int[]</Data></Cell>
+  <Cell><Data ss:Type="String">main_num&#10;@CountRange</Data></Cell>
+  <Cell><Data ss:Type="String">range_num&#10;@CountRange{}</Data></Cell>
+  <Cell><Data ss:Type="String">range_num</Data></Cell>
+  <Cell><Data ss:Type="String">effect_img:C&#10;@string</Data></Cell>
+  <Cell><Data ss:Type="String">client_check&#10;@bool</Data></Cell>
+ </Row>
+ <Row ss:StyleID="s2">
+  <!--tid--><Cell><Data ss:Type="String">编号</Data></Cell>
+  <!--tick--><Cell><Data ss:Type="String">表索引</Data></Cell>
+  <!--count--><Cell><Data ss:Type="String">次数</Data></Cell>
+  <!--vip_field--><Cell><Data ss:Type="String">vip字段</Data></Cell>
+  <!--refresh_type--><Cell><Data ss:Type="String">刷新类型</Data></Cell>
+  <!--kill--><Cell><Data ss:Type="String">击杀相关</Data></Cell>
+  <!--must_wp--><Cell><Data ss:Type="String">必得物品</Data></Cell>
+  <!--must_wp_num--><Cell><Data ss:Type="String">物品数量</Data></Cell>
+  <!--must_wp--><Cell><Data ss:Type="String">必得物品</Data></Cell>
+  <!--must_wp_num--><Cell><Data ss:Type="String">物品数量</Data></Cell>
+  <!--main_list--><Cell><Data ss:Type="String">主材料：对应合成表的职业对照装备表</Data></Cell>
+  <!--main_num--><Cell><Data ss:Type="String">主材料数量</Data></Cell>
+  <!--range_num--><Cell><Data ss:Type="String">材料数量</Data></Cell>
+  <!--range_num--><Cell><Data ss:Type="String">材料数量</Data></Cell>
+  <!--effect_img--><Cell><Data ss:Type="String">效果图片</Data></Cell>
+  <!--client_check--><Cell><Data ss:Type="String">条件检查</Data></Cell>
+ </Row>
+ <Row>
+  <!--tid--><Cell><Data ss:Type="Number">3</Data></Cell>
+  <!--tick--><Cell><Data ss:Type="String">样例3</Data></Cell>
+  <!--count--><Cell><Data ss:Type="Number">3</Data></Cell>
+  <!--vip_field--><Cell><Data ss:Type="String">buy_time</Data></Cell>
+  <!--refresh_type--><Cell><Data ss:Type="String">每日</Data></Cell>
+  <!--kill--><Cell><Data ss:Type="String">{{number,1},{sid,101}}</Data></Cell>
+  <!--must_wp--><Cell><Data ss:Type="Number">10010025</Data></Cell>
+  <!--must_wp_num--><Cell><Data ss:Type="Number">2</Data></Cell>
+  <!--must_wp--><Cell><Data ss:Type="Number">10000000</Data></Cell>
+  <!--must_wp_num--><Cell><Data ss:Type="Number">1</Data></Cell>
+  <!--main_list--><Cell><Data ss:Type="String">6002,6003,6004</Data></Cell>
+  <!--main_num--><Cell><Data ss:Type="String">2,3</Data></Cell>
+  <!--range_num--><Cell><Data ss:Type="String">1,3</Data></Cell>
+  <!--range_num--><Cell><Data ss:Type="Number">2</Data></Cell>
+  <!--effect_img--><Cell><Data ss:Type="String">mibao_wz_qijimibao2</Data></Cell>
+  <!--client_check--><Cell><Data ss:Type="String">是</Data></Cell>
+ </Row>
+ <Row>
+  <!--tid--><Cell><Data ss:Type="Number">4</Data></Cell>
+  <!--tick--><Cell><Data ss:Type="String">样例4</Data></Cell>
+  <!--count--><Cell><Data ss:Type="Number">1</Data></Cell>
+  <!--vip_field--><Cell/>
+  <!--refresh_type--><Cell><Data ss:Type="String">每周</Data></Cell>
+  <!--kill--><Cell><Data ss:Type="String">{1.2,3,omg,{1,2}}</Data></Cell>
+  <!--must_wp--><Cell><Data ss:Type="Number">10010000</Data></Cell>
+  <!--must_wp_num--><Cell><Data ss:Type="Number">2</Data></Cell>
+  <!--must_wp--><Cell><Data ss:Type="Number">10000001</Data></Cell>
+  <!--must_wp_num--><Cell><Data ss:Type="Number">1</Data></Cell>
+  <!--main_list--><Cell><Data ss:Type="String">7001,7005</Data></Cell>
+  <!--main_num--><Cell><Data ss:Type="Number">4</Data></Cell>
+  <!--range_num--><Cell><Data ss:Type="String">2,10</Data></Cell>
+  <!--range_num--><Cell><Data ss:Type="String">10,20</Data></Cell>
+  <!--effect_img--><Cell><Data ss:Type="String">mibao_wz_xinyunmibao2</Data></Cell>
+  <!--client_check--><Cell/>
+ </Row>
+</Table>
+<WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel"><Unsynced/><Selected/><FreezePanes/><FrozenNoSplit/>
+<SplitHorizontal>2</SplitHorizontal><TopRowBottomPane>2</TopRowBottomPane><SplitVertical>2</SplitVertical><LeftColumnRightPane>2</LeftColumnRightPane><ActivePane>0</ActivePane>
+<Panes><Pane><Number>3</Number></Pane><Pane><Number>1</Number></Pane><Pane><Number>2</Number></Pane><Pane><Number>0</Number></Pane></Panes>
+<ProtectObjects>False</ProtectObjects><ProtectScenarios>False</ProtectScenarios></WorksheetOptions>
+</Worksheet>
+<!--分表__2:表格结束-->
+
+<!--分表3:表格开始-->
+<Worksheet ss:Name="分表3"><Table x:FullColumns="1" ss:DefaultRowHeight="15" ss:DefaultColumnWidth="84" ss:StyleID="Default">
+
+ <!--列:tid--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:tick--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:t--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:main_list--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+
+ <Row ss:StyleID="s1" ss:Height="33">
+  <Cell><Data ss:Type="String">tid&#10;C:TestAb&#10;E:test_ab</Data></Cell>
+  <Cell><Data ss:Type="String">tick&#10;@name</Data></Cell>
+  <Cell><Data ss:Type="String">t&#10;$分表</Data></Cell>
+  <Cell><Data ss:Type="String">main_list&#10;@int[V]</Data></Cell>
+ </Row>
+ <Row ss:StyleID="s2">
+  <!--tid--><Cell><Data ss:Type="String">编号</Data></Cell>
+  <!--tick--><Cell><Data ss:Type="String">表索引</Data></Cell>
+  <!--t--><Cell><Data ss:Type="String">分表</Data></Cell>
+  <!--main_list--><Cell><Data ss:Type="String">主材料：对应合成表的职业对照装备表</Data></Cell>
+ </Row>
+ <Row>
+  <!--tid--><Cell><Data ss:Type="Number">1</Data></Cell>
+  <!--tick--><Cell><Data ss:Type="String">样例1</Data></Cell>
+  <!--t--><Cell><Data ss:Type="String">样例2</Data></Cell>
+  <!--main_list--><Cell><Data ss:Type="Number">6002</Data></Cell>
+ </Row>
+ <Row>
+  <!--tid--><Cell/>
+  <!--tick--><Cell/>
+  <!--t--><Cell/>
+  <!--main_list--><Cell><Data ss:Type="Number">6003</Data></Cell>
+ </Row>
+ <Row>
+  <!--tid--><Cell/>
+  <!--tick--><Cell/>
+  <!--t--><Cell/>
+  <!--main_list--><Cell><Data ss:Type="Number">6004</Data></Cell>
+ </Row>
+ <Row>
+  <!--tid--><Cell><Data ss:Type="Number">2</Data></Cell>
+  <!--tick--><Cell><Data ss:Type="String">样例4</Data></Cell>
+  <!--t--><Cell><Data ss:Type="String">样例4</Data></Cell>
+  <!--main_list--><Cell><Data ss:Type="Number">6002</Data></Cell>
+ </Row>
+ <Row>
+  <!--tid--><Cell/>
+  <!--tick--><Cell/>
+  <!--t--><Cell/>
+  <!--main_list--><Cell><Data ss:Type="Number">6003</Data></Cell>
+ </Row>
+ <Row>
+  <!--tid--><Cell/>
+  <!--tick--><Cell/>
+  <!--t--><Cell/>
+  <!--main_list--><Cell><Data ss:Type="Number">6004</Data></Cell>
+ </Row>
+</Table>
+<WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel"><Unsynced/><Selected/><FreezePanes/><FrozenNoSplit/>
+<SplitHorizontal>2</SplitHorizontal><TopRowBottomPane>2</TopRowBottomPane><SplitVertical>2</SplitVertical><LeftColumnRightPane>2</LeftColumnRightPane><ActivePane>0</ActivePane>
+<Panes><Pane><Number>3</Number></Pane><Pane><Number>1</Number></Pane><Pane><Number>2</Number></Pane><Pane><Number>0</Number></Pane></Panes>
+<ProtectObjects>False</ProtectObjects><ProtectScenarios>False</ProtectScenarios></WorksheetOptions>
+</Worksheet>
+<!--分表3:表格结束-->
+
+</Workbook>

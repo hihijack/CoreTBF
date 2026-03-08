@@ -1,0 +1,14 @@
+{
+	'../../table_src/*',
+	[
+		debug_info,
+		{outdir,"../../server_run/plugin/project/table/.ebin"}
+	]
+}.
+{
+	'../../../run_center/table_src/*',
+	[
+		debug_info,
+		{outdir,"../../../run_center/plugin/p27/table/.ebin"}
+	]
+}.

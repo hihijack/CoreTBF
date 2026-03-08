@@ -1,0 +1,618 @@
+<?xml version="1.0" encoding="utf-8"?><?mso-application progid="Excel.Sheet"?><!--Simplify-->
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns:dt="uuid:C2F41010-65B3-11d1-A29F-00AA00C14882" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet" xmlns:html="http://www.w3.org/TR/REC-html40">
+<Styles>
+ <Style ss:ID="Default" ss:Name="Normal"><Alignment ss:Vertical="Center" ss:Horizontal="Center" ss:WrapText="0" /><Borders /><Font ss:FontName="微软雅黑" x:CharSet="134" ss:Size="10" ss:Color="#000000" /><Interior /><NumberFormat /><Protection /></Style>
+ <Style ss:ID="s1"><Alignment ss:Horizontal="Center" ss:Vertical="Top" ss:WrapText="1" /><Borders><Border ss:Position = "Bottom" ss:LineStyle="Continuous" ss:Weight="1" /><Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" /><Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" /><Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" /></Borders><Font ss:FontName="微软雅黑" x:CharSet="134" ss:Size="10" ss:Color="#A5A5A5" xmlns:x="urn:schemas-microsoft-com:office:spreadsheet" /></Style>
+ <Style ss:ID="s2"><Alignment ss:Horizontal="Center" ss:Vertical="Top" ss:WrapText="1" /><Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" /><Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" /><Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" /><Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" /></Borders><Font ss:FontName="微软雅黑" x:CharSet="134" ss:Size="10" ss:Color="#000000" xmlns:x="urn:schemas-microsoft-com:office:spreadsheet" /><Interior ss:Color="#FFFF00" ss:Pattern="Solid" /><NumberFormat /><Protection /></Style>
+ <Style ss:ID="s3"><Alignment ss:Horizontal="Center" ss:Vertical="Center" ss:WrapText="0" /><Font ss:FontName="微软雅黑" x:CharSet="134" ss:Size="10" ss:Color="#FF0000"/></Style>
+ <Style ss:ID="s4"><Alignment ss:Horizontal="Center" ss:Vertical="Center" ss:WrapText="0" /><Font ss:FontName="微软雅黑" x:CharSet="134" ss:Size="10" ss:Color="#000000"/><Interior ss:Color="#DAF2D0" ss:Pattern="Solid"/></Style>
+ <Style ss:ID="numstr"><NumberFormat ss:Format="@"/></Style>
+</Styles>
+
+<!--接口表:表格开始-->
+<Worksheet ss:Name="接口表"><Table x:FullColumns="1" ss:DefaultRowHeight="15" ss:DefaultColumnWidth="84" ss:StyleID="Default">
+
+ <!--列:tid--><Column ss:AutoFitWidth="0" ss:Width="120"/>
+ <!--列:name--><Column ss:AutoFitWidth="0" ss:Width="140"/>
+ <!--列:fundesc--><Column ss:AutoFitWidth="0" ss:Width="160"/>
+ <!--列:argdesc--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:retdesc--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:lib--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:param--><Column ss:AutoFitWidth="0" ss:Width="160"/>
+ <!--列:ret--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:erlangfun--><Column ss:AutoFitWidth="0" ss:Width="200"/>
+ <!--列:luafun--><Column ss:AutoFitWidth="0" ss:Width="280"/>
+ <!--列:csfun--><Column ss:AutoFitWidth="0" ss:Width="280"/>
+ <!--列:javafun--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+
+ <Row ss:StyleID="s1" ss:Height="33">
+  <Cell><Data ss:Type="String">tid&#10;@auto</Data></Cell>
+  <Cell><Data ss:Type="String">name&#10;@string&#10;</Data></Cell>
+  <Cell><Data ss:Type="String">fundesc&#10;@string</Data></Cell>
+  <Cell><Data ss:Type="String">argdesc&#10;@string</Data></Cell>
+  <Cell><Data ss:Type="String">retdesc&#10;@string</Data></Cell>
+  <Cell><Data ss:Type="String">lib&#10;$函数库</Data></Cell>
+  <Cell><Data ss:Type="String">param&#10;@string</Data></Cell>
+  <Cell><Data ss:Type="String">ret&#10;@string</Data></Cell>
+  <Cell><Data ss:Type="String">erlangfun&#10;@string</Data></Cell>
+  <Cell><Data ss:Type="String">luafun&#10;@string</Data></Cell>
+  <Cell><Data ss:Type="String">csfun&#10;@string</Data></Cell>
+  <Cell><Data ss:Type="String">javafun&#10;@string</Data></Cell>
+ </Row>
+ <Row ss:StyleID="s2">
+  <!--tid--><Cell><Data ss:Type="String">编号</Data></Cell>
+  <!--name--><Cell><Data ss:Type="String">接口名</Data></Cell>
+  <!--fundesc--><Cell><Data ss:Type="String">函数说明</Data></Cell>
+  <!--argdesc--><Cell><Data ss:Type="String">参数说明</Data></Cell>
+  <!--retdesc--><Cell><Data ss:Type="String">返回值说明</Data></Cell>
+  <!--lib--><Cell><Data ss:Type="String">函数库</Data></Cell>
+  <!--param--><Cell><Data ss:Type="String">参数类型</Data></Cell>
+  <!--ret--><Cell><Data ss:Type="String">返回值类型</Data></Cell>
+  <!--erlangfun--><Cell><Data ss:Type="String">erlang</Data></Cell>
+  <!--luafun--><Cell><Data ss:Type="String">lua</Data></Cell>
+  <!--csfun--><Cell><Data ss:Type="String">cs</Data></Cell>
+  <!--javafun--><Cell><Data ss:Type="String">java</Data></Cell>
+ </Row>
+ <Row>
+ </Row>
+ <Row>
+  <!--tid--><Cell/>
+  <!--name--><Cell><Data ss:Type="String">基础接口</Data></Cell>
+  <!--fundesc--><Cell/>
+  <!--argdesc--><Cell/>
+  <!--retdesc--><Cell/>
+  <!--lib--><Cell/>
+  <!--param--><Cell/>
+  <!--ret--><Cell/>
+  <!--erlangfun--><Cell/>
+  <!--luafun--><Cell/>
+  <!--csfun--><Cell/>
+  <!--javafun--><Cell/>
+ </Row>
+ <Row>
+  <!--tid--><Cell><Data ss:Type="Number">0</Data></Cell>
+  <!--name--><Cell><Data ss:Type="String">整数随机</Data></Cell>
+  <!--fundesc--><Cell><Data ss:Type="String">随机指定两个数字(包括)之间的数字</Data></Cell>
+  <!--argdesc--><Cell><Data ss:Type="String">左区间,右区间</Data></Cell>
+  <!--retdesc--><Cell><Data ss:Type="String">数字</Data></Cell>
+  <!--lib--><Cell><Data ss:Type="String">基础接口</Data></Cell>
+  <!--param--><Cell><Data ss:Type="String">num,num</Data></Cell>
+  <!--ret--><Cell><Data ss:Type="String">num</Data></Cell>
+  <!--erlangfun--><Cell><Data ss:Type="String">random_kit:random_int</Data></Cell>
+  <!--luafun--><Cell><Data ss:Type="String">math.random</Data></Cell>
+  <!--csfun--><Cell/>
+  <!--javafun--><Cell/>
+ </Row>
+ <Row>
+  <!--tid--><Cell><Data ss:Type="Number">0</Data></Cell>
+  <!--name--><Cell><Data ss:Type="String">权重随机位置</Data></Cell>
+  <!--fundesc--><Cell><Data ss:Type="String">通过权重列表随机出一个位置索引</Data></Cell>
+  <!--argdesc--><Cell><Data ss:Type="String">权重列表</Data></Cell>
+  <!--retdesc--><Cell><Data ss:Type="String">数字</Data></Cell>
+  <!--lib--><Cell><Data ss:Type="String">基础接口</Data></Cell>
+  <!--param--><Cell><Data ss:Type="String">num[]</Data></Cell>
+  <!--ret--><Cell><Data ss:Type="String">num</Data></Cell>
+  <!--erlangfun--><Cell><Data ss:Type="String">random_kit:weight_index_random</Data></Cell>
+  <!--luafun--><Cell/>
+  <!--csfun--><Cell/>
+  <!--javafun--><Cell/>
+ </Row>
+ <Row>
+  <!--tid--><Cell><Data ss:Type="Number">0</Data></Cell>
+  <!--name--><Cell><Data ss:Type="String">权重随机</Data></Cell>
+  <!--fundesc--><Cell><Data ss:Type="String">通过权重列表和值列表随机一个值</Data></Cell>
+  <!--argdesc--><Cell><Data ss:Type="String">权重列表,数字列表</Data></Cell>
+  <!--retdesc--><Cell><Data ss:Type="String">数字</Data></Cell>
+  <!--lib--><Cell><Data ss:Type="String">基础接口</Data></Cell>
+  <!--param--><Cell><Data ss:Type="String">num[],num[]</Data></Cell>
+  <!--ret--><Cell><Data ss:Type="String">num</Data></Cell>
+  <!--erlangfun--><Cell><Data ss:Type="String">random_kit:weight_2_value_random</Data></Cell>
+  <!--luafun--><Cell/>
+  <!--csfun--><Cell/>
+  <!--javafun--><Cell/>
+ </Row>
+ <Row>
+  <!--tid--><Cell><Data ss:Type="Number">0</Data></Cell>
+  <!--name--><Cell><Data ss:Type="String">取余</Data></Cell>
+  <!--fundesc--><Cell><Data ss:Type="String">取两个整数的余数</Data></Cell>
+  <!--argdesc--><Cell><Data ss:Type="String">被除数,除数</Data></Cell>
+  <!--retdesc--><Cell><Data ss:Type="String">数字</Data></Cell>
+  <!--lib--><Cell><Data ss:Type="String">基础接口</Data></Cell>
+  <!--param--><Cell><Data ss:Type="String">num,num</Data></Cell>
+  <!--ret--><Cell><Data ss:Type="String">num</Data></Cell>
+  <!--erlangfun--><Cell><Data ss:Type="String">math_kit:rema</Data></Cell>
+  <!--luafun--><Cell/>
+  <!--csfun--><Cell/>
+  <!--javafun--><Cell/>
+ </Row>
+ <Row>
+  <!--tid--><Cell><Data ss:Type="Number">0</Data></Cell>
+  <!--name--><Cell><Data ss:Type="String">相加</Data></Cell>
+  <!--fundesc--><Cell><Data ss:Type="String">{0}+{1}</Data></Cell>
+  <!--argdesc--><Cell><Data ss:Type="String">数字,数字</Data></Cell>
+  <!--retdesc--><Cell><Data ss:Type="String">数字</Data></Cell>
+  <!--lib--><Cell><Data ss:Type="String">基础接口</Data></Cell>
+  <!--param--><Cell><Data ss:Type="String">num,num</Data></Cell>
+  <!--ret--><Cell><Data ss:Type="String">num</Data></Cell>
+  <!--erlangfun--><Cell><Data ss:Type="String">$:$0+$1</Data></Cell>
+  <!--luafun--><Cell><Data ss:Type="String">$:$0+$1</Data></Cell>
+  <!--csfun--><Cell/>
+  <!--javafun--><Cell><Data ss:Type="String">$:$0+$1</Data></Cell>
+ </Row>
+ <Row>
+  <!--tid--><Cell><Data ss:Type="Number">0</Data></Cell>
+  <!--name--><Cell><Data ss:Type="String">相减</Data></Cell>
+  <!--fundesc--><Cell><Data ss:Type="String">{0}-{1}</Data></Cell>
+  <!--argdesc--><Cell><Data ss:Type="String">数字,数字</Data></Cell>
+  <!--retdesc--><Cell><Data ss:Type="String">数字</Data></Cell>
+  <!--lib--><Cell><Data ss:Type="String">基础接口</Data></Cell>
+  <!--param--><Cell><Data ss:Type="String">num,num</Data></Cell>
+  <!--ret--><Cell><Data ss:Type="String">num</Data></Cell>
+  <!--erlangfun--><Cell><Data ss:Type="String">$:$0-$1</Data></Cell>
+  <!--luafun--><Cell><Data ss:Type="String">$:$0-$1</Data></Cell>
+  <!--csfun--><Cell/>
+  <!--javafun--><Cell><Data ss:Type="String">$:$0-$1</Data></Cell>
+ </Row>
+ <Row>
+  <!--tid--><Cell><Data ss:Type="Number">0</Data></Cell>
+  <!--name--><Cell><Data ss:Type="String">相除</Data></Cell>
+  <!--fundesc--><Cell><Data ss:Type="String">{0}/{1}</Data></Cell>
+  <!--argdesc--><Cell><Data ss:Type="String">数字,数字</Data></Cell>
+  <!--retdesc--><Cell><Data ss:Type="String">数字</Data></Cell>
+  <!--lib--><Cell><Data ss:Type="String">基础接口</Data></Cell>
+  <!--param--><Cell><Data ss:Type="String">num,num</Data></Cell>
+  <!--ret--><Cell><Data ss:Type="String">num</Data></Cell>
+  <!--erlangfun--><Cell><Data ss:Type="String">$:$0/$1</Data></Cell>
+  <!--luafun--><Cell><Data ss:Type="String">$:$0/$1</Data></Cell>
+  <!--csfun--><Cell/>
+  <!--javafun--><Cell><Data ss:Type="String">$:$0/$1</Data></Cell>
+ </Row>
+ <Row>
+ </Row>
+ <Row>
+  <!--tid--><Cell><Data ss:Type="Number">0</Data></Cell>
+  <!--name--><Cell><Data ss:Type="String">Min</Data></Cell>
+  <!--fundesc--><Cell><Data ss:Type="String">取数字里的最小值 </Data></Cell>
+  <!--argdesc--><Cell><Data ss:Type="String">数字,数字</Data></Cell>
+  <!--retdesc--><Cell><Data ss:Type="String">数字</Data></Cell>
+  <!--lib--><Cell><Data ss:Type="String">基础接口</Data></Cell>
+  <!--param--><Cell><Data ss:Type="String">num,num</Data></Cell>
+  <!--ret--><Cell><Data ss:Type="String">num</Data></Cell>
+  <!--erlangfun--><Cell><Data ss:Type="String">min</Data></Cell>
+  <!--luafun--><Cell><Data ss:Type="String">math.min</Data></Cell>
+  <!--csfun--><Cell/>
+  <!--javafun--><Cell><Data ss:Type="String">Math.min</Data></Cell>
+ </Row>
+ <Row>
+  <!--tid--><Cell><Data ss:Type="Number">0</Data></Cell>
+  <!--name--><Cell><Data ss:Type="String">Max</Data></Cell>
+  <!--fundesc--><Cell><Data ss:Type="String">取数字里的最大值 </Data></Cell>
+  <!--argdesc--><Cell><Data ss:Type="String">数字,数字</Data></Cell>
+  <!--retdesc--><Cell><Data ss:Type="String">数字</Data></Cell>
+  <!--lib--><Cell><Data ss:Type="String">基础接口</Data></Cell>
+  <!--param--><Cell><Data ss:Type="String">num,num</Data></Cell>
+  <!--ret--><Cell><Data ss:Type="String">num</Data></Cell>
+  <!--erlangfun--><Cell><Data ss:Type="String">max</Data></Cell>
+  <!--luafun--><Cell><Data ss:Type="String">math.max</Data></Cell>
+  <!--csfun--><Cell/>
+  <!--javafun--><Cell><Data ss:Type="String">Math.max</Data></Cell>
+ </Row>
+ <Row>
+  <!--tid--><Cell><Data ss:Type="Number">0</Data></Cell>
+  <!--name--><Cell><Data ss:Type="String">Round</Data></Cell>
+  <!--fundesc--><Cell><Data ss:Type="String">四舍五入为整数</Data></Cell>
+  <!--argdesc--><Cell><Data ss:Type="String">数字</Data></Cell>
+  <!--retdesc--><Cell><Data ss:Type="String">数字</Data></Cell>
+  <!--lib--><Cell><Data ss:Type="String">基础接口</Data></Cell>
+  <!--param--><Cell><Data ss:Type="String">num</Data></Cell>
+  <!--ret--><Cell><Data ss:Type="String">num</Data></Cell>
+  <!--erlangfun--><Cell><Data ss:Type="String">math_kit:round</Data></Cell>
+  <!--luafun--><Cell><Data ss:Type="String">math.round</Data></Cell>
+  <!--csfun--><Cell/>
+  <!--javafun--><Cell><Data ss:Type="String">Math.round</Data></Cell>
+ </Row>
+ <Row>
+  <!--tid--><Cell><Data ss:Type="Number">0</Data></Cell>
+  <!--name--><Cell><Data ss:Type="String">Ceil</Data></Cell>
+  <!--fundesc--><Cell><Data ss:Type="String">向上取整</Data></Cell>
+  <!--argdesc--><Cell><Data ss:Type="String">数字</Data></Cell>
+  <!--retdesc--><Cell><Data ss:Type="String">数字</Data></Cell>
+  <!--lib--><Cell><Data ss:Type="String">基础接口</Data></Cell>
+  <!--param--><Cell><Data ss:Type="String">num</Data></Cell>
+  <!--ret--><Cell><Data ss:Type="String">num</Data></Cell>
+  <!--erlangfun--><Cell><Data ss:Type="String">math_kit:ceil</Data></Cell>
+  <!--luafun--><Cell><Data ss:Type="String">math.ceil</Data></Cell>
+  <!--csfun--><Cell/>
+  <!--javafun--><Cell><Data ss:Type="String">Math.ceil</Data></Cell>
+ </Row>
+ <Row ss:StyleID="s3">
+  <Cell><Data ss:Type="String">#</Data></Cell>
+  <Cell><Data ss:Type="String">Ceil</Data></Cell>
+  <Cell><Data ss:Type="String">以底数向上取整</Data></Cell>
+  <Cell><Data ss:Type="String">数字,底数</Data></Cell>
+  <Cell><Data ss:Type="String">数字</Data></Cell>
+  <Cell><Data ss:Type="String">基础接口</Data></Cell>
+  <Cell><Data ss:Type="String">num,num</Data></Cell>
+  <Cell><Data ss:Type="String">num</Data></Cell>
+  <Cell><Data ss:Type="String">math_kit:ceil</Data></Cell>
+  <Cell><Data ss:Type="String">math.roundup</Data></Cell>
+ </Row>
+ <Row>
+  <!--tid--><Cell><Data ss:Type="Number">0</Data></Cell>
+  <!--name--><Cell><Data ss:Type="String">Floor</Data></Cell>
+  <!--fundesc--><Cell><Data ss:Type="String">向下取整</Data></Cell>
+  <!--argdesc--><Cell><Data ss:Type="String">数字</Data></Cell>
+  <!--retdesc--><Cell><Data ss:Type="String">数字</Data></Cell>
+  <!--lib--><Cell><Data ss:Type="String">基础接口</Data></Cell>
+  <!--param--><Cell><Data ss:Type="String">num</Data></Cell>
+  <!--ret--><Cell><Data ss:Type="String">num</Data></Cell>
+  <!--erlangfun--><Cell><Data ss:Type="String">math_kit:floor</Data></Cell>
+  <!--luafun--><Cell><Data ss:Type="String">math.floor</Data></Cell>
+  <!--csfun--><Cell/>
+  <!--javafun--><Cell><Data ss:Type="String">Math.floor</Data></Cell>
+ </Row>
+ <Row ss:StyleID="s3">
+  <Cell><Data ss:Type="String">#</Data></Cell>
+  <Cell><Data ss:Type="String">Floor</Data></Cell>
+  <Cell><Data ss:Type="String">以底数向下取整</Data></Cell>
+  <Cell><Data ss:Type="String">数字,底数</Data></Cell>
+  <Cell><Data ss:Type="String">数字</Data></Cell>
+  <Cell><Data ss:Type="String">基础接口</Data></Cell>
+  <Cell><Data ss:Type="String">num,num</Data></Cell>
+  <Cell><Data ss:Type="String">num</Data></Cell>
+  <Cell><Data ss:Type="String">math_kit:floor</Data></Cell>
+  <Cell><Data ss:Type="String">math.roundDown</Data></Cell>
+ </Row>
+ <Row>
+ </Row>
+ <Row>
+  <!--tid--><Cell/>
+  <!--name--><Cell><Data ss:Type="String">旧_战斗接口</Data></Cell>
+  <!--fundesc--><Cell/>
+  <!--argdesc--><Cell/>
+  <!--retdesc--><Cell/>
+  <!--lib--><Cell/>
+  <!--param--><Cell/>
+  <!--ret--><Cell/>
+  <!--erlangfun--><Cell/>
+  <!--luafun--><Cell/>
+  <!--csfun--><Cell/>
+  <!--javafun--><Cell/>
+ </Row>
+ <Row>
+  <!--tid--><Cell><Data ss:Type="Number">0</Data></Cell>
+  <!--name--><Cell><Data ss:Type="String">技能释放者</Data></Cell>
+  <!--fundesc--><Cell/>
+  <!--argdesc--><Cell/>
+  <!--retdesc--><Cell><Data ss:Type="String">对象</Data></Cell>
+  <!--lib--><Cell><Data ss:Type="String">战斗接口</Data></Cell>
+  <!--param--><Cell/>
+  <!--ret--><Cell><Data ss:Type="String">Actor</Data></Cell>
+  <!--erlangfun--><Cell><Data ss:Type="String">fight_script:skill_caster</Data></Cell>
+  <!--luafun--><Cell/>
+  <!--csfun--><Cell/>
+  <!--javafun--><Cell/>
+ </Row>
+ <Row>
+  <!--tid--><Cell><Data ss:Type="Number">0</Data></Cell>
+  <!--name--><Cell><Data ss:Type="String">技能目标</Data></Cell>
+  <!--fundesc--><Cell/>
+  <!--argdesc--><Cell/>
+  <!--retdesc--><Cell><Data ss:Type="String">对象</Data></Cell>
+  <!--lib--><Cell><Data ss:Type="String">战斗接口</Data></Cell>
+  <!--param--><Cell/>
+  <!--ret--><Cell><Data ss:Type="String">Actor</Data></Cell>
+  <!--erlangfun--><Cell><Data ss:Type="String">fight_script:skill_target</Data></Cell>
+  <!--luafun--><Cell/>
+  <!--csfun--><Cell/>
+  <!--javafun--><Cell/>
+ </Row>
+ <Row>
+  <!--tid--><Cell><Data ss:Type="Number">0</Data></Cell>
+  <!--name--><Cell><Data ss:Type="String">增益释放者</Data></Cell>
+  <!--fundesc--><Cell/>
+  <!--argdesc--><Cell/>
+  <!--retdesc--><Cell><Data ss:Type="String">对象</Data></Cell>
+  <!--lib--><Cell><Data ss:Type="String">战斗接口</Data></Cell>
+  <!--param--><Cell/>
+  <!--ret--><Cell><Data ss:Type="String">Actor</Data></Cell>
+  <!--erlangfun--><Cell><Data ss:Type="String">fight_script:buff_caster</Data></Cell>
+  <!--luafun--><Cell/>
+  <!--csfun--><Cell/>
+  <!--javafun--><Cell/>
+ </Row>
+ <Row>
+  <!--tid--><Cell><Data ss:Type="Number">0</Data></Cell>
+  <!--name--><Cell><Data ss:Type="String">增益目标</Data></Cell>
+  <!--fundesc--><Cell/>
+  <!--argdesc--><Cell/>
+  <!--retdesc--><Cell><Data ss:Type="String">对象</Data></Cell>
+  <!--lib--><Cell><Data ss:Type="String">战斗接口</Data></Cell>
+  <!--param--><Cell/>
+  <!--ret--><Cell><Data ss:Type="String">Actor</Data></Cell>
+  <!--erlangfun--><Cell><Data ss:Type="String">fight_script:buff_target</Data></Cell>
+  <!--luafun--><Cell/>
+  <!--csfun--><Cell/>
+  <!--javafun--><Cell/>
+ </Row>
+ <Row>
+  <!--tid--><Cell><Data ss:Type="Number">0</Data></Cell>
+  <!--name--><Cell><Data ss:Type="String">技能目标列表</Data></Cell>
+  <!--fundesc--><Cell/>
+  <!--argdesc--><Cell/>
+  <!--retdesc--><Cell><Data ss:Type="String">对象列表</Data></Cell>
+  <!--lib--><Cell><Data ss:Type="String">战斗接口</Data></Cell>
+  <!--param--><Cell/>
+  <!--ret--><Cell><Data ss:Type="String">ActorList</Data></Cell>
+  <!--erlangfun--><Cell><Data ss:Type="String">fight_script:skill_target_list</Data></Cell>
+  <!--luafun--><Cell/>
+  <!--csfun--><Cell/>
+  <!--javafun--><Cell/>
+ </Row>
+ <Row>
+  <!--tid--><Cell><Data ss:Type="Number">0</Data></Cell>
+  <!--name--><Cell><Data ss:Type="String">最大血量</Data></Cell>
+  <!--fundesc--><Cell/>
+  <!--argdesc--><Cell><Data ss:Type="String">对象</Data></Cell>
+  <!--retdesc--><Cell><Data ss:Type="String">数字</Data></Cell>
+  <!--lib--><Cell><Data ss:Type="String">战斗接口</Data></Cell>
+  <!--param--><Cell><Data ss:Type="String">Actor</Data></Cell>
+  <!--ret--><Cell><Data ss:Type="String">num</Data></Cell>
+  <!--erlangfun--><Cell><Data ss:Type="String">fight_env:max_hp</Data></Cell>
+  <!--luafun--><Cell/>
+  <!--csfun--><Cell/>
+  <!--javafun--><Cell/>
+ </Row>
+ <Row>
+  <!--tid--><Cell><Data ss:Type="Number">0</Data></Cell>
+  <!--name--><Cell><Data ss:Type="String">技能效果</Data></Cell>
+  <!--fundesc--><Cell><Data ss:Type="String">技能作用后效果计算</Data></Cell>
+  <!--argdesc--><Cell><Data ss:Type="String">数字,数字,数字</Data></Cell>
+  <!--retdesc--><Cell><Data ss:Type="String">数字</Data></Cell>
+  <!--lib--><Cell><Data ss:Type="String">战斗接口</Data></Cell>
+  <!--param--><Cell><Data ss:Type="String">$伤害类型$,num,num</Data></Cell>
+  <!--ret--><Cell><Data ss:Type="String">num</Data></Cell>
+  <!--erlangfun--><Cell><Data ss:Type="String">fight_data:get_skill_effect</Data></Cell>
+  <!--luafun--><Cell/>
+  <!--csfun--><Cell/>
+  <!--javafun--><Cell/>
+ </Row>
+ <Row>
+  <!--tid--><Cell><Data ss:Type="Number">0</Data></Cell>
+  <!--name--><Cell><Data ss:Type="String">获取目标</Data></Cell>
+  <!--fundesc--><Cell><Data ss:Type="String">获取技能作用目标</Data></Cell>
+  <!--argdesc--><Cell><Data ss:Type="String">数字,数字列表</Data></Cell>
+  <!--retdesc--><Cell><Data ss:Type="String">数字列表</Data></Cell>
+  <!--lib--><Cell><Data ss:Type="String">战斗接口</Data></Cell>
+  <!--param--><Cell><Data ss:Type="String">$技能目标$,num,num[]</Data></Cell>
+  <!--ret--><Cell><Data ss:Type="String">num[]</Data></Cell>
+  <!--erlangfun--><Cell><Data ss:Type="String">fight_data:get_targets</Data></Cell>
+  <!--luafun--><Cell/>
+  <!--csfun--><Cell/>
+  <!--javafun--><Cell/>
+ </Row>
+ <Row>
+ </Row>
+ <Row>
+ </Row>
+ <Row>
+ </Row>
+ <Row>
+ </Row>
+ <Row>
+ </Row>
+ <Row>
+ </Row>
+ <Row>
+ </Row>
+ <Row ss:StyleID="s4">
+  <!--tid--><Cell><Data ss:Type="String"># 获得条件图标处理器</Data></Cell>
+  <!--name--><Cell/>
+  <!--fundesc--><Cell/>
+  <!--argdesc--><Cell/>
+  <!--retdesc--><Cell/>
+  <!--lib--><Cell/>
+  <!--param--><Cell/>
+  <!--ret--><Cell/>
+  <!--erlangfun--><Cell/>
+  <!--luafun--><Cell/>
+  <!--csfun--><Cell/>
+  <!--javafun--><Cell/>
+ </Row>
+ <Row>
+  <!--tid--><Cell><Data ss:Type="Number">0</Data></Cell>
+  <!--name--><Cell><Data ss:Type="String">获得条件图标_推衍某条大道</Data></Cell>
+  <!--fundesc--><Cell><Data ss:Type="String">获得条件图标_推衍某条大道</Data></Cell>
+  <!--argdesc--><Cell/>
+  <!--retdesc--><Cell><Data ss:Type="String">图标名</Data></Cell>
+  <!--lib--><Cell><Data ss:Type="String">基础接口</Data></Cell>
+  <!--param--><Cell><Data ss:Type="String">ConditionData</Data></Cell>
+  <!--ret--><Cell><Data ss:Type="String">string</Data></Cell>
+  <!--erlangfun--><Cell/>
+  <!--luafun--><Cell><Data ss:Type="String">Jump.GetIconByTuiYanDaDao</Data></Cell>
+  <!--csfun--><Cell/>
+  <!--javafun--><Cell/>
+ </Row>
+ <Row>
+  <!--tid--><Cell><Data ss:Type="Number">0</Data></Cell>
+  <!--name--><Cell><Data ss:Type="String">获得条件图标_科技树</Data></Cell>
+  <!--fundesc--><Cell><Data ss:Type="String">获得条件图标_科技树</Data></Cell>
+  <!--argdesc--><Cell/>
+  <!--retdesc--><Cell><Data ss:Type="String">图标名</Data></Cell>
+  <!--lib--><Cell><Data ss:Type="String">基础接口</Data></Cell>
+  <!--param--><Cell><Data ss:Type="String">ConditionData</Data></Cell>
+  <!--ret--><Cell><Data ss:Type="String">string</Data></Cell>
+  <!--erlangfun--><Cell/>
+  <!--luafun--><Cell><Data ss:Type="String">Jump.GetIconByTech</Data></Cell>
+  <!--csfun--><Cell/>
+  <!--javafun--><Cell/>
+ </Row>
+ <Row>
+  <!--tid--><Cell><Data ss:Type="Number">0</Data></Cell>
+  <!--name--><Cell><Data ss:Type="String">获得条件图标_拥有物品</Data></Cell>
+  <!--fundesc--><Cell><Data ss:Type="String">获得条件图标_拥有物品</Data></Cell>
+  <!--argdesc--><Cell/>
+  <!--retdesc--><Cell><Data ss:Type="String">图标名</Data></Cell>
+  <!--lib--><Cell><Data ss:Type="String">基础接口</Data></Cell>
+  <!--param--><Cell><Data ss:Type="String">ConditionData</Data></Cell>
+  <!--ret--><Cell><Data ss:Type="String">string</Data></Cell>
+  <!--erlangfun--><Cell/>
+  <!--luafun--><Cell><Data ss:Type="String">Jump.GetIconByItem</Data></Cell>
+  <!--csfun--><Cell/>
+  <!--javafun--><Cell/>
+ </Row>
+ <Row>
+  <!--tid--><Cell><Data ss:Type="Number">0</Data></Cell>
+  <!--name--><Cell><Data ss:Type="String">文字消息飘窗</Data></Cell>
+  <!--fundesc--><Cell><Data ss:Type="String">文字消息飘窗</Data></Cell>
+  <!--argdesc--><Cell/>
+  <!--retdesc--><Cell><Data ss:Type="String">无</Data></Cell>
+  <!--lib--><Cell><Data ss:Type="String">基础接口</Data></Cell>
+  <!--param--><Cell><Data ss:Type="String">string</Data></Cell>
+  <!--ret--><Cell/>
+  <!--erlangfun--><Cell/>
+  <!--luafun--><Cell><Data ss:Type="String">MsgUIMgr.ShowMsg</Data></Cell>
+  <!--csfun--><Cell/>
+  <!--javafun--><Cell/>
+ </Row>
+</Table>
+<WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel"><Unsynced/><Selected/><FreezePanes/><FrozenNoSplit/>
+<SplitHorizontal>2</SplitHorizontal><TopRowBottomPane>2</TopRowBottomPane><SplitVertical>3</SplitVertical><LeftColumnRightPane>3</LeftColumnRightPane><ActivePane>0</ActivePane>
+<Panes><Pane><Number>3</Number></Pane><Pane><Number>1</Number></Pane><Pane><Number>2</Number></Pane><Pane><Number>0</Number></Pane></Panes>
+<ProtectObjects>False</ProtectObjects><ProtectScenarios>False</ProtectScenarios></WorksheetOptions>
+</Worksheet>
+<!--接口表:表格结束-->
+
+<!--函数库:表格开始-->
+<Worksheet ss:Name="函数库"><Table x:FullColumns="1" ss:DefaultRowHeight="15" ss:DefaultColumnWidth="84" ss:StyleID="Default">
+
+ <!--列:id--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:name--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:list--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+
+ <Row ss:StyleID="s1" ss:Height="33">
+  <Cell><Data ss:Type="String">id</Data></Cell>
+  <Cell><Data ss:Type="String">name&#10;@name</Data></Cell>
+  <Cell><Data ss:Type="String">list&#10;&gt;接口表#lib</Data></Cell>
+ </Row>
+ <Row ss:StyleID="s2">
+  <!--id--><Cell><Data ss:Type="String">编号</Data></Cell>
+  <!--name--><Cell><Data ss:Type="String">库名</Data></Cell>
+  <!--list--><Cell><Data ss:Type="String">编号列表</Data></Cell>
+ </Row>
+ <Row>
+  <!--id--><Cell><Data ss:Type="Number">1</Data></Cell>
+  <!--name--><Cell><Data ss:Type="String">基础接口</Data></Cell>
+  <!--list--><Cell/>
+ </Row>
+ <Row>
+  <!--id--><Cell/>
+  <!--name--><Cell><Data ss:Type="String">跳转接口</Data></Cell>
+  <!--list--><Cell/>
+ </Row>
+ <Row>
+  <!--id--><Cell><Data ss:Type="Number">3</Data></Cell>
+  <!--name--><Cell><Data ss:Type="String">战斗接口</Data></Cell>
+  <!--list--><Cell/>
+ </Row>
+ <Row>
+  <!--id--><Cell><Data ss:Type="Number">8</Data></Cell>
+  <!--name--><Cell><Data ss:Type="String">引导接口</Data></Cell>
+  <!--list--><Cell/>
+ </Row>
+ <Row>
+  <!--id--><Cell><Data ss:Type="Number">9</Data></Cell>
+  <!--name--><Cell><Data ss:Type="String">引导查询接口</Data></Cell>
+  <!--list--><Cell/>
+ </Row>
+ <Row>
+  <!--id--><Cell><Data ss:Type="Number">10</Data></Cell>
+  <!--name--><Cell><Data ss:Type="String">活动接口</Data></Cell>
+  <!--list--><Cell/>
+ </Row>
+ <Row>
+  <!--id--><Cell><Data ss:Type="Number">101</Data></Cell>
+  <!--name--><Cell><Data ss:Type="String">战力接口</Data></Cell>
+  <!--list--><Cell/>
+  <Cell><Data ss:Type="String">#战力计算使用</Data></Cell>
+ </Row>
+ <Row>
+  <!--id--><Cell><Data ss:Type="Number">201</Data></Cell>
+  <!--name--><Cell><Data ss:Type="String">修士验灵接口</Data></Cell>
+  <!--list--><Cell/>
+ </Row>
+</Table>
+<WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel"><Unsynced/><Selected/><FreezePanes/><FrozenNoSplit/>
+<SplitHorizontal>2</SplitHorizontal><TopRowBottomPane>2</TopRowBottomPane><SplitVertical>3</SplitVertical><LeftColumnRightPane>3</LeftColumnRightPane><ActivePane>0</ActivePane>
+<Panes><Pane><Number>3</Number></Pane><Pane><Number>1</Number></Pane><Pane><Number>2</Number></Pane><Pane><Number>0</Number></Pane></Panes>
+<ProtectObjects>False</ProtectObjects><ProtectScenarios>False</ProtectScenarios></WorksheetOptions>
+</Worksheet>
+<!--函数库:表格结束-->
+
+<!--接口类型转换表:表格开始-->
+<Worksheet ss:Name="接口类型转换表"><Table x:FullColumns="1" ss:DefaultRowHeight="15" ss:DefaultColumnWidth="84" ss:StyleID="Default">
+
+ <!--列:id--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:name--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:lua--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:erlang--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+ <!--列:java--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+
+ <Row ss:StyleID="s1" ss:Height="33">
+  <Cell><Data ss:Type="String">id&#10;@auto</Data></Cell>
+  <Cell><Data ss:Type="String">name&#10;@name</Data></Cell>
+  <Cell><Data ss:Type="String">lua&#10;@string</Data></Cell>
+  <Cell><Data ss:Type="String">erlang&#10;@string</Data></Cell>
+  <Cell><Data ss:Type="String">java&#10;@string</Data></Cell>
+ </Row>
+ <Row ss:StyleID="s2">
+  <!--id--><Cell><Data ss:Type="String">编号</Data></Cell>
+  <!--name--><Cell><Data ss:Type="String">类型名</Data></Cell>
+  <!--lua--><Cell><Data ss:Type="String">lua</Data></Cell>
+  <!--erlang--><Cell><Data ss:Type="String">erlang</Data></Cell>
+  <!--java--><Cell><Data ss:Type="String">java</Data></Cell>
+ </Row>
+ <Row>
+  <!--id--><Cell><Data ss:Type="Number">0</Data></Cell>
+  <!--name--><Cell><Data ss:Type="String">void</Data></Cell>
+  <!--lua--><Cell><Data ss:Type="String">void</Data></Cell>
+  <!--erlang--><Cell><Data ss:Type="String">void()</Data></Cell>
+  <!--java--><Cell><Data ss:Type="String">void</Data></Cell>
+ </Row>
+ <Row>
+  <!--id--><Cell><Data ss:Type="Number">0</Data></Cell>
+  <!--name--><Cell><Data ss:Type="String">bool</Data></Cell>
+  <!--lua--><Cell><Data ss:Type="String">boolean</Data></Cell>
+  <!--erlang--><Cell><Data ss:Type="String">boolean()</Data></Cell>
+  <!--java--><Cell><Data ss:Type="String">boolean</Data></Cell>
+ </Row>
+ <Row>
+  <!--id--><Cell><Data ss:Type="Number">0</Data></Cell>
+  <!--name--><Cell><Data ss:Type="String">num</Data></Cell>
+  <!--lua--><Cell><Data ss:Type="String">number</Data></Cell>
+  <!--erlang--><Cell><Data ss:Type="String">number()</Data></Cell>
+  <!--java--><Cell><Data ss:Type="String">double</Data></Cell>
+ </Row>
+ <Row>
+  <!--id--><Cell><Data ss:Type="Number">0</Data></Cell>
+  <!--name--><Cell><Data ss:Type="String">int</Data></Cell>
+  <!--lua--><Cell><Data ss:Type="String">number</Data></Cell>
+  <!--erlang--><Cell><Data ss:Type="String">integer()</Data></Cell>
+  <!--java--><Cell><Data ss:Type="String">long</Data></Cell>
+ </Row>
+ <Row>
+  <!--id--><Cell><Data ss:Type="Number">0</Data></Cell>
+  <!--name--><Cell><Data ss:Type="String">string</Data></Cell>
+  <!--lua--><Cell><Data ss:Type="String">string</Data></Cell>
+  <!--erlang--><Cell><Data ss:Type="String">string()</Data></Cell>
+  <!--java--><Cell><Data ss:Type="String">String</Data></Cell>
+ </Row>
+</Table>
+<WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel"><Unsynced/><Selected/><FreezePanes/><FrozenNoSplit/>
+<SplitHorizontal>2</SplitHorizontal><TopRowBottomPane>2</TopRowBottomPane><SplitVertical>3</SplitVertical><LeftColumnRightPane>3</LeftColumnRightPane><ActivePane>0</ActivePane>
+<Panes><Pane><Number>3</Number></Pane><Pane><Number>1</Number></Pane><Pane><Number>2</Number></Pane><Pane><Number>0</Number></Pane></Panes>
+<ProtectObjects>False</ProtectObjects><ProtectScenarios>False</ProtectScenarios></WorksheetOptions>
+</Worksheet>
+<!--接口类型转换表:表格结束-->
+
+</Workbook>

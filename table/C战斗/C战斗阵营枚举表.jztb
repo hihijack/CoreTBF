@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?><?mso-application progid="Excel.Sheet"?><!--Simplify-->
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns:dt="uuid:C2F41010-65B3-11d1-A29F-00AA00C14882" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet" xmlns:html="http://www.w3.org/TR/REC-html40">
+<Styles>
+ <Style ss:ID="Default" ss:Name="Normal"><Alignment ss:Vertical="Center" ss:Horizontal="Center" ss:WrapText="0" /><Borders /><Font ss:FontName="微软雅黑" x:CharSet="134" ss:Size="10" ss:Color="#000000" /><Interior /><NumberFormat /><Protection /></Style>
+ <Style ss:ID="s1"><Alignment ss:Horizontal="Center" ss:Vertical="Top" ss:WrapText="1" /><Borders><Border ss:Position = "Bottom" ss:LineStyle="Continuous" ss:Weight="1" /><Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" /><Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" /><Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" /></Borders><Font ss:FontName="微软雅黑" x:CharSet="134" ss:Size="10" ss:Color="#A5A5A5" xmlns:x="urn:schemas-microsoft-com:office:spreadsheet" /></Style>
+ <Style ss:ID="s2"><Alignment ss:Horizontal="Center" ss:Vertical="Top" ss:WrapText="1" /><Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" /><Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" /><Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" /><Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" /></Borders><Font ss:FontName="微软雅黑" x:CharSet="134" ss:Size="10" ss:Color="#000000" xmlns:x="urn:schemas-microsoft-com:office:spreadsheet" /><Interior ss:Color="#FFFF00" ss:Pattern="Solid" /><NumberFormat /><Protection /></Style>
+ <Style ss:ID="s3"><Alignment ss:Horizontal="Center" ss:Vertical="Center" ss:WrapText="0" /><Font ss:FontName="微软雅黑" x:CharSet="134" ss:Size="10" ss:Color="#FF0000"/></Style>
+ <Style ss:ID="s4"><Alignment ss:Horizontal="Center" ss:Vertical="Center" ss:WrapText="0" /><Font ss:FontName="微软雅黑" x:CharSet="134" ss:Size="10" ss:Color="#000000"/><Interior ss:Color="#DAF2D0" ss:Pattern="Solid"/></Style>
+ <Style ss:ID="numstr"><NumberFormat ss:Format="@"/></Style>
+</Styles>
+
+<!--C战斗阵营枚举表:表格开始-->
+<Worksheet ss:Name="C战斗阵营枚举表"><Table x:FullColumns="1" ss:DefaultRowHeight="15" ss:DefaultColumnWidth="84" ss:StyleID="Default">
+
+ <!--列:tid--><Column ss:AutoFitWidth="0" ss:Width="120"/>
+ <!--列:name--><Column ss:AutoFitWidth="0" ss:Width="100"/>
+ <!--列:code_name--><Column ss:AutoFitWidth="0" ss:Width="60"/>
+ <!--列:val--><Column ss:AutoFitWidth="0" ss:Width="84"/>
+
+ <Row ss:StyleID="s1" ss:Height="33">
+  <Cell><Data ss:Type="String">tid&#10;C:CFightCamp&#10;CS:CFightCamp&#10;@auto</Data></Cell>
+  <Cell><Data ss:Type="String">name&#10;@name</Data></Cell>
+  <Cell><Data ss:Type="String">code_name&#10;@CodeName</Data></Cell>
+  <Cell><Data ss:Type="String">val&#10;@int</Data></Cell>
+ </Row>
+ <Row ss:StyleID="s2">
+  <!--tid--><Cell><Data ss:Type="String">id</Data></Cell>
+  <!--name--><Cell><Data ss:Type="String">名称</Data></Cell>
+  <!--code_name--><Cell><Data ss:Type="String">程序名</Data></Cell>
+  <!--val--><Cell><Data ss:Type="String">值</Data></Cell>
+ </Row>
+ <Row>
+  <!--tid--><Cell><Data ss:Type="Number">0</Data></Cell>
+  <!--name--><Cell><Data ss:Type="String">友方</Data></Cell>
+  <!--code_name--><Cell><Data ss:Type="String">ALLY</Data></Cell>
+  <!--val--><Cell><Data ss:Type="Number">10</Data></Cell>
+ </Row>
+ <Row>
+  <!--tid--><Cell><Data ss:Type="Number">0</Data></Cell>
+  <!--name--><Cell><Data ss:Type="String">敌方</Data></Cell>
+  <!--code_name--><Cell><Data ss:Type="String">ENEMY</Data></Cell>
+  <!--val--><Cell><Data ss:Type="Number">12</Data></Cell>
+ </Row>
+ <Row>
+  <!--tid--><Cell><Data ss:Type="Number">0</Data></Cell>
+  <!--name--><Cell><Data ss:Type="String">双方</Data></Cell>
+  <!--code_name--><Cell><Data ss:Type="String">BOTH</Data></Cell>
+  <!--val--><Cell><Data ss:Type="Number">14</Data></Cell>
+ </Row>
+ <Row>
+  <!--tid--><Cell><Data ss:Type="Number">0</Data></Cell>
+  <!--name--><Cell><Data ss:Type="String">中立</Data></Cell>
+  <!--code_name--><Cell><Data ss:Type="String">NEUTRAL</Data></Cell>
+  <!--val--><Cell><Data ss:Type="Number">16</Data></Cell>
+ </Row>
+ <Row>
+  <!--tid--><Cell><Data ss:Type="Number">0</Data></Cell>
+  <!--name--><Cell><Data ss:Type="String">混乱</Data></Cell>
+  <!--code_name--><Cell><Data ss:Type="String">CHAOS</Data></Cell>
+  <!--val--><Cell><Data ss:Type="Number">18</Data></Cell>
+ </Row>
+</Table>
+<WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel"><Unsynced/><Selected/><FreezePanes/><FrozenNoSplit/>
+<SplitHorizontal>2</SplitHorizontal><TopRowBottomPane>2</TopRowBottomPane><SplitVertical>3</SplitVertical><LeftColumnRightPane>3</LeftColumnRightPane><ActivePane>0</ActivePane>
+<Panes><Pane><Number>3</Number></Pane><Pane><Number>1</Number></Pane><Pane><Number>2</Number></Pane><Pane><Number>0</Number></Pane></Panes>
+<ProtectObjects>False</ProtectObjects><ProtectScenarios>False</ProtectScenarios></WorksheetOptions>
+</Worksheet>
+<!--C战斗阵营枚举表:表格结束-->
+
+</Workbook>

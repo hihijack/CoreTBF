@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(touch test_write.txt)",
+      "Bash(rm test_write.txt)",
+      "Bash(.tools/MgTool.exe)",
+      "Bash(./MgTool.exe)",
+      "Bash(ls -lh *.proto proto/)",
+      "Bash(grep -h \"CS:\" *.jztb */*.jztb)"
+    ]
+  }
+}
