@@ -19,7 +19,7 @@ public class FightActionExchangeLoc : FightActionBase
         var caster = actionContent.caster;
         var target = actionContent.targets[0];
         var skillBaseData = skill.GetBaseData();
-        UIFightLog.Inst.AppendLog($"{caster.roleData.name}发动了{skillBaseData.name}");
+        UIFightLog.Inst.AppendLog($"{caster.roleData.ShowName}发动了{skillBaseData.name}");
 
         var t = caster.teamLoc;
         caster.teamLoc = target.teamLoc;

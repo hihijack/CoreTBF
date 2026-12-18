@@ -11,3 +11,39 @@ message CFightCamp
 	int32 tid= 1;// tid
 	int32 val = 2;// 值
 }
+
+//表格[专精表]
+message Specia
+{
+	int32 tid= 1;// tid
+}
+
+//表格[角色表]
+message RoleCfg
+{
+	int32 tid= 1;// tid
+	string show_name = 2;// 显示名
+	repeated int32 specia = 3;// 专精
+	string model = 4;// 模型
+	string headicon = 5;// 头像
+	int32 sen = 6;// 灵敏
+	int32 blief = 7;// 信仰
+	int32 magic = 8;// 魔力
+	int32 str = 9;// 气力
+	int32 physique = 10;// 体质
+	int32 hp = 11;// 基础血量
+	int32 atk_phy = 12;// 基础物理攻击
+	int32 atk_magic = 13;// 基础魔法攻击
+	int32 def = 14;// 防御
+	int32 res_fire = 15;// 火抗
+	int32 res_thunder = 16;// 雷抗
+	int32 res_ice = 17;// 冰抗
+	int32 res_poison = 18;// 毒抗
+	int32 res_magic = 19;// 魔法抗性
+	int32 tenacity = 20;// 韧性
+	int32 toughness = 21;// 强韧度
+	float speed = 22;// 速度
+	float ten_clear_stiff = 23;// 韧性清空硬直
+	repeated int32 skills = 24;// 技能
+	repeated int32 ai = 25;// ai
+}

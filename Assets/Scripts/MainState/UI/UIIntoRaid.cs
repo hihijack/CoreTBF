@@ -1,6 +1,7 @@
 ﻿using Data;
 using DG.Tweening;
 using System.Collections.Generic;
+using Table.Data;
 using UI;
 using UnityEngine;
 using UnityEngine.UI;
@@ -19,7 +20,7 @@ public class UIIntoRaid : UIBase
 
     List<UIItemCharacterSimple> lstUIItemCharacter;
     List<UIItemSkill> lstUIItemSkill;
-    RoleBaseData mCurSelectedRoledata;
+    RoleCfg mCurSelectedRoleCfg;
 
     public override void Init()
     {
@@ -37,7 +38,7 @@ public class UIIntoRaid : UIBase
         var lst = PlayerDataMgr.Inst.PlayerData.LstCharacterIDUnlocked;
         for (int i = 0; i < lst.Count; i++)
         {
-            var roleData = RoleDataer.Inst.Get(lst[i]);
+            var roleData = Tb.RoleCfgTable[lst[i]];
             var uiItem = UIItemBase.Create<UIItemCharacterSimple>(gridCharacters.transform, pfbCharacterItem);
             uiItem.Init(roleData, OnClickCharacterItem);
             uiItem.Refresh();
@@ -67,27 +68,27 @@ public class UIIntoRaid : UIBase
             item.SetSelected(false);
         }
         target.SetSelected(true);
-        mCurSelectedRoledata = target.Data;
+        mCurSelectedRoleCfg = target.Data;
         Refresh();
     }
 
     private void Refresh()
     {
-        imgCharacter.SetSprite(GameUtil.ToTitleCase(mCurSelectedRoledata.model) + "/idle");
+        imgCharacter.SetSprite(GameUtil.ToTitleCase(mCurSelectedRoleCfg.Model) + "/idle");
         imgCharacter.SetSpriteNativeSize(370, -1);
         imgCharacter.DOColor(new Color(1, 1, 1, 1), 0.2f).From(new Color(1,1,1,0));
         imgCharacter.rectTransform.DOLocalMoveX(-25f, 0.2f).From(0f);
-        txtName.text = mCurSelectedRoledata.name;
-        txtProp.text = mCurSelectedRoledata.GetPropDesc();
+        txtName.text = mCurSelectedRoleCfg.ShowName;
+        txtProp.text = GameUtil.GetBasePropDesc(mCurSelectedRoleCfg);
         //刷新技能
         foreach (var item in lstUIItemSkill)
         {
             item.Cache();
         }
         lstUIItemSkill.Clear();
-        for (int i = 0; i < mCurSelectedRoledata.skills.Length; i++)
+        for (int i = 0; i < mCurSelectedRoleCfg.Skills.Length; i++)
         {
-            var skillID = mCurSelectedRoledata.skills[i];
+            var skillID = mCurSelectedRoleCfg.Skills[i];
             if (skillID > 0)
             {
                 var skillData = SkillDataer.Inst.Get(skillID);
@@ -102,7 +103,7 @@ public class UIIntoRaid : UIBase
     private void OnBtnComfirm()
     {
         //TODO 角色列表
-        int[] roles = new int[]{mCurSelectedRoledata.ID, 2, 4};
+        int[] roles = new int[]{mCurSelectedRoleCfg.Tid, 2, 4};
         GameMgr.Inst.MainState.curInWorld = EWorld.OtherWorld;
         //往玩家物品添加30个食物
         PlayerDataMgr.Inst.PlayerData.ChangeItem(2, 30);

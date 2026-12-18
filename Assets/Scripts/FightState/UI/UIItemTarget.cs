@@ -27,8 +27,8 @@ public class UIItemTarget : MonoBehaviour
             return;
         }
 
-        GameUtil.SetSprite(headIcon, target.roleData.headicon);
-        txtName.text = target.roleData.name;
+        GameUtil.SetSprite(headIcon, target.roleData.Headicon);
+        txtName.text = target.roleData.ShowName;
     }
 
     public void BtnClick()

@@ -28,7 +28,7 @@ namespace UI
                 return;
             }
 
-            GameUtil.SetSprite(headIcon, target.roleData.headicon);
+            GameUtil.SetSprite(headIcon, target.roleData.Headicon);
 
             sldHP.value = (float)target.propData.HP / target.propData.MaxHP;
             sldTen.value = (float)target.propData.Tenacity / target.propData.TenacityMax;

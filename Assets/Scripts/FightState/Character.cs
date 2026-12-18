@@ -4,6 +4,7 @@ using Data;
 using DefaultNamespace;
 using DG.Tweening;
 using Sirenix.Serialization;
+using Table.Data;
 using UI;
 using UnityEngine;
 using UnityEngine.Accessibility;
@@ -62,7 +63,7 @@ public struct HealResult
 public class Character : ITriggedable
 {
     public RoleEntityCtl entityCtl;
-    public RoleBaseData roleData;
+    public RoleCfg roleData;
     public PropData propData;
 
     public List<Skill> lstSkill;
@@ -99,14 +100,14 @@ public class Character : ITriggedable
 
         set
         {
-            Debug.Log($"{roleData.name},State=>{value}");//##########
+            Debug.Log($"{roleData.Tid},State=>{value}");//##########
             state = value;
         }
     }
 
     public Character(CharacterForRaid charaSource)
     {
-        roleData = charaSource.roleData;
+        roleData = charaSource.tbRoleData;
 
         InitEntity(roleData);
 
@@ -125,7 +126,7 @@ public class Character : ITriggedable
 
     public Character(int dataID)
     {
-        roleData = RoleDataer.Inst.Get(dataID);
+        roleData = Tb.RoleCfgTable[dataID];
 
         InitEntity(roleData);
 
@@ -148,10 +149,10 @@ public class Character : ITriggedable
     /// <summary>
     /// 初始化属性数据
     /// </summary>
-    private void InitPropData(RoleBaseData roleData, PropData propDataSource)
+    private void InitPropData(RoleCfg roleCfg, PropData propDataSource)
     {
         propData = new PropData();
-        propData.Init(roleData);
+        propData.Init(roleCfg);
     }
 
     /// <summary>
@@ -160,7 +161,7 @@ public class Character : ITriggedable
     /// </summary>
     private float CalculateInitialStiffTime()
     {
-        float baseStiff = FightBalanceConfig.INITIAL_STIFF_COEFFICIENT / roleData.speed;
+        float baseStiff = FightBalanceConfig.INITIAL_STIFF_COEFFICIENT / roleData.Speed;
         float reaction = propData.GetPropVal(EPropCode.REACTION);
         float finalStiff = baseStiff - reaction / FightBalanceConfig.REACTION_COEFFICIENT;
         return Mathf.Max(finalStiff, FightBalanceConfig.INITIAL_STIFF_MIN);
@@ -170,10 +171,10 @@ public class Character : ITriggedable
     /// 使用静态角色数据初始化技能
     /// </summary>
     /// <param name="roleData"></param>
-    private void InitSkill(RoleBaseData roleData)
+    private void InitSkill(RoleCfg roleData)
     {
         lstSkill = new List<Skill>(8);
-        foreach (var skillID in roleData.skills)
+        foreach (var skillID in roleData.Skills)
         {
             var skillData = SkillDataer.Inst.Get(skillID);
             lstSkill.Add(new Skill(this, skillData));
@@ -192,9 +193,9 @@ public class Character : ITriggedable
         }
     }
 
-    public void InitEntity(RoleBaseData roleData)
+    public void InitEntity(RoleCfg roleData)
     {
-        var go = GoPool.Inst.PopOrInst(roleData.model, "Prefabs/Character");
+        var go = GoPool.Inst.PopOrInst(roleData.Model, "Prefabs/Character");
         entityCtl = GameUtil.GetOrAdd<RoleEntityCtl>(go);
         entityCtl.Init(this);
         entityCtl.SetSprite("idle");
@@ -491,6 +492,24 @@ public class Character : ITriggedable
 
         target.Hurted(dmgResult.dmg);
 
+        // 生命汲取：造成物理伤害时恢复攻击方生命值
+        if (dmgResult.eDmgPropType == EDmgPropType.Phy && dmgResult.dmg > 0)
+        {
+            int lifeSteal = propData.GetPropVal(EPropCode.LIFE_STEAL);
+            if (lifeSteal > 0)
+            {
+                // 恢复值为向上取整(伤害 * 生命汲取 / 100)
+                int healAmount = Mathf.CeilToInt(dmgResult.dmg * lifeSteal / 100f);
+                if (healAmount > 0)
+                {
+                    int oriHP = propData.HP;
+                    Healed(healAmount);
+                    var healResult = new HealResult() { heal = healAmount };
+                    FightState.Inst.eventRecorder.CacheEvent(new FightEventHPHeal(this, oriHP, propData.HP, healResult));
+                }
+            }
+        }
+
         if (target.IsEnableAction)
         {
             //硬直处理
@@ -568,7 +587,7 @@ public class Character : ITriggedable
             //使用固定伤害
             baseDmg = dmgData.val;
         }else{
-            baseDmg = Mathf.CeilToInt(dmgData.dmgPrecent * propData.GetPropVal(EPropCode.ATK));
+            baseDmg = Mathf.CeilToInt(dmgData.dmgPrecent * propData.GetPropVal(EPropCode.ATK_PHY));
         }
         //计算暴击
         if (dmgData.isEnableCirt)
@@ -664,6 +683,11 @@ public class Character : ITriggedable
             }
 
         }
+        //濒死恢复处理：满血时从濒死状态恢复
+        else if (State == ECharacterState.Dying && propData.HP >= propData.GetPropVal(EPropCode.HP_MAX))
+        {
+            ToRecoverFromDying();
+        }
     }
 
     /// <summary>
@@ -671,7 +695,7 @@ public class Character : ITriggedable
     /// </summary>
     private void ToDead()
     {
-        UIFightLog.Inst.AppendLog($"<Color=red>{roleData.name}死亡!</Color>");
+        UIFightLog.Inst.AppendLog($"<Color=red>{roleData.ShowName}死亡!</Color>");
         State = ECharacterState.Dead;
         //硬直清空
         mTimeStiff = 0f;
@@ -702,16 +726,24 @@ public class Character : ITriggedable
     /// </summary>
     private void ToDying()
     {
-        UIFightLog.Inst.AppendLog($"<Color=red>{roleData.name}已经濒死!失去行动能力</Color>");
+        UIFightLog.Inst.AppendLog($"<Color=red>{roleData.ShowName}已经濒死!失去行动能力</Color>");
         State = ECharacterState.Dying;
         //硬直清空
         mTimeStiff = 0f;
         mTimePower = 0f;
         mSkillPowering = null;
-        //hp上限为50%,并恢复满血
-        propData.ModifyPropMulVal(EPropCode.HP_MAX, -0.5f);
-        propData.HP = propData.GetPropVal(EPropCode.HP_MAX);
+        propData.HP = Mathf.CeilToInt(propData.GetPropVal(EPropCode.HP_MAX) * 0.5f);
         FightState.Inst.eventRecorder.CacheEvent(new FightEventToDying(this, propData.HP));
+    }
+
+    /// <summary>
+    /// 从濒死状态恢复
+    /// </summary>
+    private void ToRecoverFromDying()
+    {
+        UIFightLog.Inst.AppendLog($"<Color=green>{roleData.ShowName}从濒死状态恢复!重新获得行动能力</Color>");
+        State = ECharacterState.Wait;
+        FightState.Inst.eventRecorder.CacheEvent(new FightEventRecoverFromDying(this, propData.HP));
     }
 
     /// <summary>
@@ -724,7 +756,7 @@ public class Character : ITriggedable
         mTimePower = 0f;
         mSkillPowering = null;
         //硬直时间
-        mTimeStiff += roleData.tenClearStiff;
+        mTimeStiff += roleData.TenClearStiff;
 
         //添加BREAK BUFF
         //TODO 韧性清空BREAK持续时间
@@ -735,12 +767,12 @@ public class Character : ITriggedable
 
     private int CalDmg(float skillDmg)
     {
-        return Mathf.CeilToInt(skillDmg * propData.GetPropVal(EPropCode.ATK));
+        return Mathf.CeilToInt(skillDmg * propData.GetPropVal(EPropCode.ATK_PHY));
     }
 
     int CalHeal(float skillDmg)
     {
-        return Mathf.CeilToInt(skillDmg * propData.GetPropVal(EPropCode.ATK));
+        return Mathf.CeilToInt(skillDmg * propData.GetPropVal(EPropCode.ATK_PHY));
     }
 
     /// <summary>
@@ -758,7 +790,7 @@ public class Character : ITriggedable
     /// <param name="sourceContent"></param>
     public void OnDie(ActionContent sourceContent)
     {
-        Debug.Log("t>>死亡触发" + this.roleData.name);//##########
+        Debug.Log("t>>死亡触发" + this.roleData.ShowName);//##########
         foreach (var skill in lstSkill)
         {
             skill.OnDie(sourceContent);
@@ -791,7 +823,7 @@ public class Character : ITriggedable
     /// <param name="sourceContent"></param>
     public void OnHurtd(ActionContent sourceContent)
     {
-        Debug.Log("t>>受伤触发" + this.roleData.name);//##########
+        Debug.Log("t>>受伤触发" + this.roleData.ShowName);//##########
         foreach (var skill in lstSkill)
         {
             skill.OnHurtd(sourceContent);

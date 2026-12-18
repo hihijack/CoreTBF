@@ -1,6 +1,4 @@
-namespace DefaultNamespace
-{
-    /// <summary>角色属性代码枚举</summary>
+   /// <summary>角色属性代码枚举</summary>
     public enum EPropCode
     {
         /// <summary>当前血量</summary>
@@ -10,8 +8,13 @@ namespace DefaultNamespace
         HP_MAX,
 
         /// <summary>基础攻击</summary>
-        ATK,
+        ATK_PHY,
 
+        /// <summary>
+        /// 基础法术攻击
+        /// </summary>
+        ATK_MAGIC,
+        
         /// <summary>火伤害加成</summary>
         FIRE_ADD,
 
@@ -107,6 +110,35 @@ namespace DefaultNamespace
         /// <summary>
         /// 闪避
         /// </summary>
-        DODGE
+        DODGE,
+        
+        /// <summary>
+        /// 灵敏
+        /// </summary>
+        Sen,
+        
+        /// <summary>
+        /// 信仰
+        /// </summary>
+        Blief,
+        
+        /// <summary>
+        /// 魔力
+        /// </summary>
+        Magic,
+        
+        /// <summary>
+        /// 气力
+        /// </summary>
+        Str,
+        
+        /// <summary>
+        /// 体质
+        /// </summary>
+        Physique,
+        
+        /// <summary>
+        /// 治疗量基础
+        /// </summary>
+        Heal,
     }
-}

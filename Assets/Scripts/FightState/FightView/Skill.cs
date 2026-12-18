@@ -143,7 +143,7 @@ public class Skill : ITriggedable,ISkillProcOwner
         {
             if (proc.IsTried(content.tri) && proc.CheckConditon())
             {
-                Debug.Log("t>>" + owner.roleData.name + "被动触发:" + content.tri);//##########
+                Debug.Log("t>>" + owner.roleData.ShowName + "被动触发:" + content.tri);//##########
                 proc.Proc(content);
                 proc.CacheTarget(null);
             }

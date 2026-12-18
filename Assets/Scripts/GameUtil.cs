@@ -2,6 +2,7 @@
 using System.Text;
 using DefaultNamespace;
 using Sirenix.Utilities;
+using Table.Data;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -241,5 +242,21 @@ public static class GameUtil
             EDmgPropType.Magic => EPropCode.MAGIC_PENETRATE,
             _ => EPropCode.ARMOR_PENETRATE,
         };
+    }
+    
+    /// <summary>
+    /// 属性描述
+    /// </summary>
+    /// <param name="tbRoleData"></param>
+    /// <returns></returns>
+    public static string GetBasePropDesc(RoleCfg tbRoleData)
+    {
+        StringBuilder sb = new();
+        sb.AppendLine($"体质:{tbRoleData.Physique}");
+        sb.AppendLine($"气力:{tbRoleData.Str}");
+        sb.AppendLine($"魔力:{tbRoleData.Magic}");
+        sb.AppendLine($"灵敏:{tbRoleData.Sen}");
+        sb.AppendLine($"信仰:{tbRoleData.Blief}");
+        return sb.ToString();
     }
 }

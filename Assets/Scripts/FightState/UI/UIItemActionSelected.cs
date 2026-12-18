@@ -19,7 +19,7 @@ namespace UI
 
         private void Refresh()
         {
-            GameUtil.SetSprite(headIcon, _action.Caster.roleData.headicon);
+            GameUtil.SetSprite(headIcon, _action.Caster.roleData.Headicon);
             skillName.text = _action.skill.GetBaseData().name;
         }
     }

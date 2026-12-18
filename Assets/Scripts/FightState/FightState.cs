@@ -192,7 +192,7 @@ public class FightState : GameStateBase
     public void CaheAction(FightActionBase action)
     {
 
-        Debug.Log("CacheAction:" + action.Caster.roleData.name + "," + action.skill.GetBaseData().name);//###########
+        Debug.Log("CacheAction:" + action.Caster.roleData.ShowName + "," + action.skill.GetBaseData().name);//###########
 
         if (action == null)
         {

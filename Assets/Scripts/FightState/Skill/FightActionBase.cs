@@ -39,7 +39,7 @@ public class FightActionBase
     public virtual void Act()
     {
 
-        Debug.Log("释放技能:" + Caster.roleData.name + ",skill:" + skill.GetBaseData().name);//##########
+        Debug.Log("释放技能:" + Caster.roleData.ShowName + ",skill:" + skill.GetBaseData().name);//##########
 
         //预处理阶段
         PreAct();

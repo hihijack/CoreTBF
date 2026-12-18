@@ -82,13 +82,13 @@ public class FightActionAtk : FightActionBase
                 caster.State = ECharacterState.Stiff;
 
                 //根据技能类型选择速度属性
-                float speed;
+                float speed = 0;
                 if (skillBaseData.animType == EAnimType.Phy)
                 {
                     //体术使用攻击速度
                     speed = caster.propData.GetPropVal(EPropCode.ATTACK_SPEED);
                 }
-                else
+                else if (skillBaseData.animType == EAnimType.Mag)
                 {
                     //法术使用施法速度
                     speed = caster.propData.GetPropVal(EPropCode.CAST_SPEED);

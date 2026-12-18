@@ -2,6 +2,7 @@ using Data;
 using DefaultNamespace;
 using System;
 using System.Collections.Generic;
+using Table.Data;
 
 public enum ECharacterForRaidState
 {
@@ -12,23 +13,23 @@ public enum ECharacterForRaidState
 
 public class CharacterForRaid
 {
-    public RoleBaseData roleData;
+    public RoleCfg tbRoleData;
     public PropData propData;
     public ECharacterForRaidState state;
     public List<SkillBaseData> lstSkill;
 
     public CharacterForRaid(int tid)
-    {
-       roleData = RoleDataer.Inst.Get(tid);
+    { 
+        tbRoleData = Tb.RoleCfgTable[tid]; 
        propData = new PropData();
-       propData.Init(roleData);
+       propData.Init(tbRoleData);
 
        lstSkill = new List<SkillBaseData>(8);
         for (int i = 0; i < GameCfg.CHARA_SKILL_COUNT; i++)
         {
-            if (i < roleData.skills.Length)
+            if (i < tbRoleData.Skills.Length)
             {
-                var skillData = SkillDataer.Inst.Get(roleData.skills[i]);
+                var skillData = SkillDataer.Inst.Get(tbRoleData.Skills[i]);
                 lstSkill.Add(skillData);
             }
             else

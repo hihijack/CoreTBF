@@ -29,7 +29,7 @@ public class AI
     public AI(Character character)
     {
         _character = character;
-        arrSkillIndexToAction = character.roleData.aiSkillIndexs;
+        arrSkillIndexToAction = character.roleData.Ai;
         _index = -1;
         //_dicHatredRecord = new Dictionary<Character, int>();
     }
@@ -308,7 +308,7 @@ public class AI
             }
             if (targetChara != null)
             {
-                Debug.Log($"AI目标选择,{_character.roleData.name},{skill.GetBaseData().name}->{targetChara.roleData.name}");
+                Debug.Log($"AI目标选择,{_character.roleData.ShowName},{skill.GetBaseData().name}->{targetChara.roleData.ShowName}");
                 //找到目标
                 targets.Add(targetChara);
                 var targetTeamLoc = targetChara.teamLoc;
@@ -387,7 +387,7 @@ public class AI
         Character targetChara = null;
         foreach (var charaT in targets)
         {
-            if (charaT.roleData.ID == roleID)
+            if (charaT.roleData.Tid == roleID)
             {
                 targetChara = charaT;
                 break;

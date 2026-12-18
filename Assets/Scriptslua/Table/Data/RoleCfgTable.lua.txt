@@ -1,0 +1,109 @@
+-- file generator by Sheet tool
+-- export from： table\Main\角色表.jztb [角色表]
+---@class Tb.RoleCfg
+---@field public tid number  @id
+---@field public show_name string  @显示名
+---@field public specia number[]  @专精
+---@field public model string  @模型
+---@field public headicon string  @头像
+---@field public sen number  @灵敏
+---@field public blief number  @信仰
+---@field public magic number  @魔力
+---@field public str number  @气力
+---@field public physique number  @体质
+---@field public hp number  @基础血量
+---@field public atk_phy number  @基础物理攻击
+---@field public atk_magic number  @基础魔法攻击
+---@field public def number  @防御
+---@field public res_fire number  @火抗
+---@field public res_thunder number  @雷抗
+---@field public res_ice number  @冰抗
+---@field public res_poison number  @毒抗
+---@field public res_magic number  @魔法抗性
+---@field public tenacity number  @韧性
+---@field public toughness number  @强韧度
+---@field public speed number  @速度
+---@field public ten_clear_stiff number  @韧性清空硬直
+---@field public skills number[]  @技能
+---@field public ai number[]  @ai
+
+---@type table<number, Tb.RoleCfg>
+Tb.RoleCfgTable = {};
+
+local tbFuncMap = {
+	[1] = function() return Tb.RoleCfgTable_1 end,
+};
+
+local _m = setmetatable;
+local defaults = {
+	0, "", {}, "", "", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, {}, {}, 
+}
+local keyName = {
+	tid = 1,
+	show_name = 2,
+	specia = 3,
+	model = 4,
+	headicon = 5,
+	sen = 6,
+	blief = 7,
+	magic = 8,
+	str = 9,
+	physique = 10,
+	hp = 11,
+	atk_phy = 12,
+	atk_magic = 13,
+	def = 14,
+	res_fire = 15,
+	res_thunder = 16,
+	res_ice = 17,
+	res_poison = 18,
+	res_magic = 19,
+	tenacity = 20,
+	toughness = 21,
+	speed = 22,
+	ten_clear_stiff = 23,
+	skills = 24,
+	ai = 25,
+}
+
+---@private
+local keyList = {
+	{1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18}
+};
+
+local SplitTable = {};
+local mt = {
+	---这个key是具体某个配置的key
+	__index = function(tb, key)
+		--如果是拿主key，直接在主表找不用找分表
+		local keyIndex = tb[1]
+		local tbIndex = tb[2]
+		local tbKeyIndex = keyName[key]
+		if tbKeyIndex == nil then
+			return nil
+		end
+		if tbKeyIndex == 1 then
+			return keyList[keyIndex][tbIndex]
+		end
+		--先看看是哪个分表
+		local vs = rawget(SplitTable,keyIndex)
+		if vs == nil then
+			vs = tbFuncMap[keyIndex]()
+			rawset(SplitTable, keyIndex, vs)
+		end
+		local v1 = rawget(vs, tbIndex)
+		local v = rawget(v1, tbKeyIndex)
+		if v == nil then
+			v = defaults[tbKeyIndex]
+		end
+		return v
+	end,
+	__keyName = keyName
+}
+
+for i, v in ipairs(keyList) do
+	for j, k in ipairs(v) do
+		--i是第几个分表，j是对应分表的第几个下标索引
+		Tb.RoleCfgTable[k] = _m({i,j},mt)
+	end
+end

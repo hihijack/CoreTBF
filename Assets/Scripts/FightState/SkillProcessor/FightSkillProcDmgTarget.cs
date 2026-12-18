@@ -44,7 +44,7 @@ public class FightSkillProcDmgTarget : FightSkillProcessorBase
                 FightState.Inst.eventRecorder.CacheEvent(new FightEventHPHurted(target, oriHP, curHP, result));
                 FightState.Inst.eventRecorder.CacheEvent(new FightEventTenHurted(target, oriTenacity, curTenacity - oriTenacity));
 
-                Debug.Log($"Damage Prco:{selfCharacter.roleData.name}->{target.roleData.name}:{result.dmg}");//#########
+                Debug.Log($"Damage Prco:{selfCharacter.roleData.ShowName}->{target.roleData.ShowName}:{result.dmg}");//#########
 
                 if (result.dmg > 0 && target.IsAlive())
                 {

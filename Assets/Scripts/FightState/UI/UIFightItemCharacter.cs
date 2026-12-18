@@ -36,7 +36,7 @@ namespace UI
         public void SetData(Character character)
         {
             this.character = character;
-            var sprite = Resources.Load<Sprite>($"Sprites/{character.roleData.headicon}");
+            var sprite = Resources.Load<Sprite>($"Sprites/{character.roleData.Headicon}");
             headIcon.sprite = sprite;
             if (character.camp == ECamp.Enemy)
             {

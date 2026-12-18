@@ -1,0 +1,63 @@
+-- file generator by Sheet tool
+-- export from： table\C战斗\C战斗阵营枚举表.jztb [C战斗阵营枚举表]
+---@class Tb.CFightCamp
+---@field public tid number  @id
+---@field public val number  @值
+
+---@type table<number, Tb.CFightCamp>
+Tb.CFightCampTable = {};
+
+local tbFuncMap = {
+	[1] = function() return Tb.CFightCampTable_1 end,
+};
+
+local _m = setmetatable;
+local defaults = {
+	0, 0, 
+}
+local keyName = {
+	tid = 1,
+	val = 2,
+}
+
+---@private
+local keyList = {
+	{1,2,3,4,5}
+};
+
+local SplitTable = {};
+local mt = {
+	---这个key是具体某个配置的key
+	__index = function(tb, key)
+		--如果是拿主key，直接在主表找不用找分表
+		local keyIndex = tb[1]
+		local tbIndex = tb[2]
+		local tbKeyIndex = keyName[key]
+		if tbKeyIndex == nil then
+			return nil
+		end
+		if tbKeyIndex == 1 then
+			return keyList[keyIndex][tbIndex]
+		end
+		--先看看是哪个分表
+		local vs = rawget(SplitTable,keyIndex)
+		if vs == nil then
+			vs = tbFuncMap[keyIndex]()
+			rawset(SplitTable, keyIndex, vs)
+		end
+		local v1 = rawget(vs, tbIndex)
+		local v = rawget(v1, tbKeyIndex)
+		if v == nil then
+			v = defaults[tbKeyIndex]
+		end
+		return v
+	end,
+	__keyName = keyName
+}
+
+for i, v in ipairs(keyList) do
+	for j, k in ipairs(v) do
+		--i是第几个分表，j是对应分表的第几个下标索引
+		Tb.CFightCampTable[k] = _m({i,j},mt)
+	end
+end

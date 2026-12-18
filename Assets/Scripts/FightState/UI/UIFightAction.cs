@@ -2,6 +2,7 @@
 using DefaultNamespace;
 using System;
 using System.Text;
+using Table.Data;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -32,12 +33,12 @@ namespace UI
         private void Refresh()
         {
             //头像
-            GameUtil.SetSprite(headIcon, _character.roleData.headicon);
+            GameUtil.SetSprite(headIcon, _character.roleData.Headicon);
             //名字
-            txtName.text = _character.roleData.name;
+            txtName.text = _character.roleData.ShowName;
             //属性
             _sbProp.Clear();
-            _sbProp.AppendLine($"攻击力:{_character.roleData.atk}");
+            _sbProp.AppendLine($"攻击力:{_character.propData.GetPropVal(EPropCode.ATK_PHY)}");
             //_sbProp.AppendLine($"防御力:{_character.roleData.def}");
             //_sbProp.AppendLine($"抗火:{_character.roleData.resFire}");
             txtProp.text = _sbProp.ToString();

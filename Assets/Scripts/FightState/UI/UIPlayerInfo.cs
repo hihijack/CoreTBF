@@ -20,7 +20,7 @@ namespace UI
         {
             if (data != null)
             {
-                GameUtil.SetSprite(headIcon, data.roleData.headicon);
+                GameUtil.SetSprite(headIcon, data.roleData.Headicon);
                 sldHP.value = (float)data.propData.HP / data.propData.MaxHP;
                 sldTen.value = (float)data.propData.Tenacity / data.propData.TenacityMax;
                 txtHP.text = data.propData.HP + "/" + data.propData.MaxHP;

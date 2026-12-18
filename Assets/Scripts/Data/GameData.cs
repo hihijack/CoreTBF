@@ -3,6 +3,8 @@ using Mono.Data.SqliteClient;
 using SimpleJSON;
 using System;
 using System.Data;
+using Project;
+using UniCore;
 using UnityEngine;
 
 public class GameData : Singleton<GameData>
@@ -34,6 +36,9 @@ public class GameData : Singleton<GameData>
 
     public void Init()
     {
+        new TableCache().Init();
+        new TableIdxCache().Init();
+        
         _connection = new SqliteConnection(_sqlDBLocation);
 
         //var uri = new Uri(_sqlDBLocation);

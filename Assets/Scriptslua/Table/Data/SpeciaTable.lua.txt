@@ -1,0 +1,61 @@
+-- file generator by Sheet tool
+-- export from： table\Main\专精表.jztb [专精表]
+---@class Tb.Specia
+---@field public tid number  @id
+
+---@type table<number, Tb.Specia>
+Tb.SpeciaTable = {};
+
+local tbFuncMap = {
+	[1] = function() local t={}; for i=1,8 do t[i]={} end return t end,
+};
+
+local _m = setmetatable;
+local defaults = {
+	0, 
+}
+local keyName = {
+	tid = 1,
+}
+
+---@private
+local keyList = {
+	{1,2,3,4,5,6,7,8}
+};
+
+local SplitTable = {};
+local mt = {
+	---这个key是具体某个配置的key
+	__index = function(tb, key)
+		--如果是拿主key，直接在主表找不用找分表
+		local keyIndex = tb[1]
+		local tbIndex = tb[2]
+		local tbKeyIndex = keyName[key]
+		if tbKeyIndex == nil then
+			return nil
+		end
+		if tbKeyIndex == 1 then
+			return keyList[keyIndex][tbIndex]
+		end
+		--先看看是哪个分表
+		local vs = rawget(SplitTable,keyIndex)
+		if vs == nil then
+			vs = tbFuncMap[keyIndex]()
+			rawset(SplitTable, keyIndex, vs)
+		end
+		local v1 = rawget(vs, tbIndex)
+		local v = rawget(v1, tbKeyIndex)
+		if v == nil then
+			v = defaults[tbKeyIndex]
+		end
+		return v
+	end,
+	__keyName = keyName
+}
+
+for i, v in ipairs(keyList) do
+	for j, k in ipairs(v) do
+		--i是第几个分表，j是对应分表的第几个下标索引
+		Tb.SpeciaTable[k] = _m({i,j},mt)
+	end
+end

@@ -4,8 +4,10 @@ using UnityEngine.UI;
 using System;
 using Data;
 using System.Collections.Generic;
+using System.Text;
 using DefaultNamespace;
 using DG.Tweening;
+using Table.Data;
 using UI;
 
 public class UIRoleInfo : UIBase
@@ -47,12 +49,12 @@ public class UIRoleInfo : UIBase
         {
             return;
         }
-        txtName.text = mCurSelectedChara.roleData.name;
-        txtJobName.text = mCurSelectedChara.roleData.JobData.name;
+        txtName.text = mCurSelectedChara.tbRoleData.ShowName;
+        //txtJobName.text = mCurSelectedChara.tbRoleData.JobData.name;
         //TODO 特性
         
-        txtProp.text = mCurSelectedChara.roleData.GetPropDesc();
-        imgRole.SetSprite(GameUtil.ToTitleCase(mCurSelectedChara.roleData.model) + "/idle");
+        txtProp.text = GameUtil.GetBasePropDesc(mCurSelectedChara.tbRoleData);
+        imgRole.SetSprite(GameUtil.ToTitleCase(mCurSelectedChara.tbRoleData.Model) + "/idle");
         imgRole.SetSpriteNativeSize(-1, 192);
         imgRole.DOColor(new Color(1, 1, 1, 1), 0.2f).From(new Color(1, 1, 1, 0));
         imgRole.rectTransform.DOLocalMoveX(0f, 0.2f).From(218f);

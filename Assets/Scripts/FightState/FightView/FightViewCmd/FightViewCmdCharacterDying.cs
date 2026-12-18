@@ -18,7 +18,7 @@ public class FightViewCmdCharacterDying : FightViewCmdBase
     public override void Play()
     {
         base.Play();
-        Debug.Log("dying" + character.roleData.name);//#########
+        Debug.Log("dying" + character.roleData.ShowName);//#########
         character.entityCtl.SetSprite("dying");
         End();
     }

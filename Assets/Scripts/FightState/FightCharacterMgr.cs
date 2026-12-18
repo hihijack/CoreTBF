@@ -35,7 +35,7 @@ public class FightCharacterMgr
     {
         foreach (var chara in lstCharacters)
         {
-            if (chara.roleData.ID == roleID)
+            if (chara.roleData.Tid == roleID)
             {
                 return chara;
             }

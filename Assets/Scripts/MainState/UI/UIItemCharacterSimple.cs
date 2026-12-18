@@ -1,5 +1,6 @@
 ﻿using Data;
 using System;
+using Table.Data;
 using UnityEngine.UI;
 
 public class UIItemCharacterSimple : UIItemBase
@@ -8,11 +9,11 @@ public class UIItemCharacterSimple : UIItemBase
     public Image imgSelection;
     private Action<UIItemCharacterSimple> onClick;
 
-    public RoleBaseData Data { get; set; }
+    public RoleCfg Data { get; set; }
 
     Button btn;
 
-    public void Init(RoleBaseData data, Action<UIItemCharacterSimple> onClick)
+    public void Init(RoleCfg data, Action<UIItemCharacterSimple> onClick)
     {
         this.onClick = onClick;
         this.Data = data;
@@ -23,7 +24,7 @@ public class UIItemCharacterSimple : UIItemBase
     public override void Refresh()
     {
         base.Refresh();
-        imgHeadIcon.SetSprite(Data.headicon);
+        imgHeadIcon.SetSprite(Data.Headicon);
     }
 
     public override void Cache()

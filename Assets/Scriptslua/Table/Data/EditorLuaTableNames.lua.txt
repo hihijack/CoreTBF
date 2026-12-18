@@ -1,0 +1,9 @@
+-- file generator by Sheet tool
+Tb.LuaTableName = {
+	["C战斗阵营枚举表"] = "CFightCamp",
+	["专精表"] = "Specia",
+	["角色表"] = "RoleCfg",
+	["接口表"] = "",
+	["函数库"] = "",
+	["接口类型转换表"] = "",
+};

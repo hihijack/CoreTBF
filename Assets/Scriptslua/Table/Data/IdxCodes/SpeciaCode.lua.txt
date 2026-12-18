@@ -1,0 +1,21 @@
+-- from ../Main/专精表.jztb
+---代码名
+---@class Tb.SpeciaCode
+Tb.SpeciaCode = {
+	--- 无
+	none = 1,
+	--- 战士
+	warrior = 2,
+	--- 射手
+	acrher = 3,
+	--- 闪电
+	thunder = 4,
+	--- 冰霜
+	ice = 5,
+	--- 火焰
+	fire = 6,
+	--- 毒素
+	poison = 7,
+	--- 暗影
+	shadow = 8,
+};

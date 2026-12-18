@@ -1,0 +1,3 @@
+-- file generator by Sheet tool
+Tb.AssetConfigTable = {
+}

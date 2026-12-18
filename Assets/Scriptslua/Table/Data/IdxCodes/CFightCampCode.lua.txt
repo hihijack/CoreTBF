@@ -1,0 +1,15 @@
+-- from ../C战斗/C战斗阵营枚举表.jztb
+---代码名
+---@class Tb.CFightCampCode
+Tb.CFightCampCode = {
+	--- 友方
+	ALLY = 1,
+	--- 敌方
+	ENEMY = 2,
+	--- 双方
+	BOTH = 3,
+	--- 中立
+	NEUTRAL = 4,
+	--- 混乱
+	CHAOS = 5,
+};

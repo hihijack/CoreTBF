@@ -39,7 +39,7 @@ public class RoleEntityCtl : MonoBehaviour
 
     public void SetSprite(string name)
     {
-        var path = $"Sprites/{GameUtil.ToTitleCase(_character.roleData.model)}/{name}";
+        var path = $"Sprites/{GameUtil.ToTitleCase(_character.roleData.Model)}/{name}";
         var sprite = Resources.Load<Sprite>(path);
         if (sprite == null)
         {

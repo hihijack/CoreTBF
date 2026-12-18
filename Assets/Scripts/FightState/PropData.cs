@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.Net.Http.Headers;
 using Data;
 using DefaultNamespace;
+using Table.Data;
+using UI;
 using UnityEngine;
 
 public class PropData
@@ -35,24 +37,33 @@ public class PropData
         {
             return MP;
         }
-        return _mapProp.TryGetValue(propCode, out var prop) ? prop.GetValue() : 0;
+
+        var prop = GetOrCrateRoleProp(propCode);
+        return prop.GetValue();
+    }
+
+    private RoleProp GetOrCrateRoleProp(EPropCode propCode)
+    {
+        if (!_mapProp.TryGetValue(propCode, out var prop))
+        {
+            prop =  new RoleProp(0);
+            CRoleProp(propCode, prop);
+        }
+
+        return prop;
     }
 
     public void ModifyPropAddVal(EPropCode propCode, int value)
     {
-        if (_mapProp.TryGetValue(propCode, out var prop))
-        {
-            prop.ModifyAdd1Param(value);
-        }
+        var prop = GetOrCrateRoleProp(propCode);
+        prop.ModifyAdd1Param(value);
     }
 
 
     public void ModifyPropBasedVal(EPropCode propCode, int value)
     {
-        if (_mapProp.TryGetValue(propCode, out var prop))
-        {
-            prop.ModifyBaseVal(value);
-        }
+        var prop = GetOrCrateRoleProp(propCode);
+        prop.ModifyBaseVal(value);
     }
     
 
@@ -80,23 +91,14 @@ public class PropData
 
     public void ModifyPropMulVal(EPropCode propCode, float value)
     {
-        if (_mapProp.TryGetValue(propCode, out var prop))
-        {
-            prop.ModifyMultParam(value);
-        }
+        var prop = GetOrCrateRoleProp(propCode);
+        prop.ModifyMultParam(value);
     }
 
 
-    public int TenacityMax{
-        get {
-            return GetPropVal(EPropCode.TENACITY_MAX);
-        }
-    }
+    public int TenacityMax => GetPropVal(EPropCode.TENACITY_MAX);
 
-    public int MaxHP 
-    {   
-        get => GetPropVal(EPropCode.HP_MAX); 
-    }
+    public int MaxHP => GetPropVal(EPropCode.HP_MAX);
 
     /// <summary>
     /// 设置韧性为指定百分比.至少1点
@@ -139,27 +141,42 @@ public class PropData
         return (float)hp / GetPropVal(EPropCode.HP_MAX);
     }
 
-    public int Dodge{
-        get => GetPropVal(EPropCode.DODGE);
-    }
+    public int Dodge => GetPropVal(EPropCode.DODGE);
 
-    public void Init(RoleBaseData roleData)
+    public void Init(RoleCfg roleData)
     {
-        CRoleProp(EPropCode.HP_MAX, roleData.hp);
-        CRoleProp(EPropCode.ATK, roleData.atk);
-        CRoleProp(EPropCode.ARMOR, roleData.def);
-        CRoleProp(EPropCode.TENACITY_MAX, roleData.tenacity);
-        CRoleProp(EPropCode.TOUGHNESS, roleData.toughness);
-        CRoleProp(EPropCode.DODGE, roleData.dodge);
-        HP = roleData.hp;
+        CRoleProp(EPropCode.HP_MAX, new RolePropHpMax(roleData.Hp, this));
+        CRoleProp(EPropCode.ATK_PHY, new RolePropAtk(0, this));
+        CRoleProp(EPropCode.ATK_MAGIC, new RolePropAtkMagic(0, this));
+        CRoleProp(EPropCode.ARMOR, roleData.Def);
+        CRoleProp(EPropCode.TENACITY_MAX, roleData.Tenacity);
+        CRoleProp(EPropCode.TOUGHNESS, roleData.Toughness);
+        CRoleProp(EPropCode.Sen, roleData.Sen);
+        CRoleProp(EPropCode.Blief, roleData.Blief);
+        CRoleProp(EPropCode.Magic, roleData.Magic);
+        CRoleProp(EPropCode.Str, roleData.Str);
+        CRoleProp(EPropCode.Physique, roleData.Physique);
+        CRoleProp(EPropCode.ATTACK_SPEED, new RolePropAtkSpeed(0, this));
+        CRoleProp(EPropCode.CAST_SPEED, new RolePropAtkSpeed(0, this));
+        CRoleProp(EPropCode.FIRE_RESIST, roleData.ResFire);
+        CRoleProp(EPropCode.THUNDER_RESIST, roleData.ResThunder);
+        CRoleProp(EPropCode.ICE_RESIST, roleData.ResIce);
+        CRoleProp(EPropCode.MAGIC_RESIST, roleData.ResMagic);
+        
+        HP = GetPropVal(EPropCode.HP_MAX);
         MP = 0;
-        Tenacity = roleData.tenacity;
+        Tenacity = GetPropVal(EPropCode.TENACITY_MAX);
     }
 
     private void CRoleProp(EPropCode code, int baseValue)
     {
         var propData = new RoleProp(baseValue);
         _mapProp[code] = propData;
+    }
+    
+    private void CRoleProp(EPropCode code, RoleProp roleProp)
+    {
+        _mapProp[code] = roleProp;
     }
 
     internal void ModifyHP(int v)
